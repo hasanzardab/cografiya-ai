@@ -1,0 +1,152 @@
+package az.cografiya.ai.ui
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Quiz
+import androidx.compose.material.icons.filled.SmartToy
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import az.cografiya.ai.AppViewModel
+import az.cografiya.ai.ui.components.AskSheetHost
+import az.cografiya.ai.ui.components.LoadingBox
+import az.cografiya.ai.ui.screens.HomeScreen
+import az.cografiya.ai.ui.screens.KnowledgeScreen
+import az.cografiya.ai.ui.screens.MentorScreen
+import az.cografiya.ai.ui.screens.MistakesScreen
+import az.cografiya.ai.ui.screens.ResultScreen
+import az.cografiya.ai.ui.screens.RunnerScreen
+import az.cografiya.ai.ui.screens.TestsScreen
+import az.cografiya.ai.ui.screens.TopicScreen
+import android.net.Uri
+
+private data class Tab(val route: String, val label: String, val icon: ImageVector)
+
+private val TABS = listOf(
+    Tab("home", "Ana səhifə", Icons.Filled.Home),
+    Tab("tests", "Testlər", Icons.Filled.Quiz),
+    Tab("knowledge", "Məlumat", Icons.Filled.MenuBook),
+    Tab("mentor", "AI Mentor", Icons.Filled.SmartToy),
+)
+
+@Composable
+fun AppRoot(vm: AppViewModel = viewModel()) {
+    val content by vm.content.collectAsStateWithLifecycle()
+    val error by vm.loadError.collectAsStateWithLifecycle()
+    if (content == null) {
+        if (error != null) androidx.compose.material3.Text("Xəta: $error") else LoadingBox()
+        return
+    }
+
+    val nav = rememberNavController()
+    val entry by nav.currentBackStackEntryAsState()
+    val route = entry?.destination?.route
+    val showBar = TABS.any { it.route == route }
+
+    fun go(started: Boolean) { if (started) nav.navigate("run") { launchSingleTop = true } }
+    fun openTopic(id: String) { nav.navigate("topic/${Uri.encode(id)}") }
+
+    Scaffold(
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        bottomBar = {
+            if (showBar) {
+                NavigationBar {
+                    TABS.forEach { t ->
+                        NavigationBarItem(
+                            selected = route == t.route,
+                            onClick = {
+                                nav.navigate(t.route) {
+                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                            icon = { Icon(t.icon, contentDescription = t.label) },
+                            label = { Text(t.label) },
+                        )
+                    }
+                }
+            }
+        },
+    ) { pad: PaddingValues ->
+        NavHost(nav, startDestination = "home", modifier = Modifier.padding(pad).consumeWindowInsets(pad)) {
+            composable("home") {
+                HomeScreen(
+                    vm,
+                    onQuick = { go(vm.startQuick(10)) },
+                    onWeakTopic = { cat -> go(vm.startCategoryQuiz(cat, 5)) },
+                    onOpenResult = { id -> nav.navigate("result/$id") },
+                    onMistakes = { nav.navigate("mistakes") },
+                )
+            }
+            composable("tests") {
+                TestsScreen(
+                    vm,
+                    onStart = { test, practice, timed -> go(vm.startTest(test, practice, timed)) },
+                    onMistakes = { nav.navigate("mistakes") },
+                )
+            }
+            composable("knowledge") { KnowledgeScreen(vm, onOpen = ::openTopic) }
+            composable("mentor") {
+                MentorScreen(
+                    vm,
+                    onMakeTest = { cat -> go(vm.startCategoryQuiz(cat, 10)) },
+                    onOpenTopic = ::openTopic,
+                )
+            }
+            composable("run") {
+                RunnerScreen(
+                    vm,
+                    onFinished = { id -> nav.navigate("result/$id") { popUpTo("run") { inclusive = true } } },
+                    onExit = { nav.popBackStack() },
+                )
+            }
+            composable("result/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { e ->
+                ResultScreen(
+                    vm, e.arguments?.getString("id").orEmpty(),
+                    onHome = { nav.popBackStack("home", inclusive = false) },
+                    onRetry = { nav.navigate("run") { launchSingleTop = true } },
+                    onMistakes = { nav.navigate("mistakes") },
+                )
+            }
+            composable("topic/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { e ->
+                TopicScreen(
+                    vm, Uri.decode(e.arguments?.getString("id").orEmpty()),
+                    onBack = { nav.popBackStack() },
+                    onQuiz = { cat -> go(vm.startCategoryQuiz(cat, 5)) },
+                )
+            }
+            composable("mistakes") {
+                MistakesScreen(vm, onBack = { nav.popBackStack() }, onStart = { nav.navigate("run") { launchSingleTop = true } })
+            }
+        }
+    }
+
+    // Test və oxu ekranlarından açılan kontekstli sual paneli (hər yerdə eyni)
+    AskSheetHost(
+        vm,
+        onMakeTest = { cat -> vm.closePanel(); go(vm.startCategoryQuiz(cat, 10)) },
+        onOpenTopic = { id -> vm.closePanel(); openTopic(id) },
+    )
+}

@@ -1,0 +1,129 @@
+package az.cografiya.ai.data
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+val AppJson = Json {
+    ignoreUnknownKeys = true
+    coerceInputValues = true
+    encodeDefaults = true
+}
+
+// ---------- Test bazası (assets/tests.json) ----------
+@Serializable
+data class TestsFile(val version: Int = 1, val tests: List<TestDef> = emptyList())
+
+@Serializable
+data class TestDef(
+    val id: String,
+    val kind: String,              // "MİQ" | "KSQ" | "BSQ" | "Mövzu"
+    val code: String = "",
+    val title: String,
+    val level: String = "Orta",    // "Asan" | "Orta" | "Peşəkar"
+    val desc: String = "",
+    val passScore: Int = 0,        // keçid balı (düzgün cavab sayı)
+    val timeSec: Int = 0,          // 0 = limitsiz
+    val questions: List<Question> = emptyList(),
+)
+
+@Serializable
+data class Question(
+    val id: String,
+    val text: String,
+    val options: List<String>,
+    val answer: Int,
+    val explanation: String? = null,
+    val topic: String = "umumi",   // kateqoriya id-si (knowledge.json categories)
+    val figure: Figure? = null,    // sxem / xəritə
+)
+
+@Serializable
+data class Figure(val type: String = "image", val src: String, val caption: String? = null)
+
+// ---------- Məlumat bazası (assets/knowledge.json) ----------
+@Serializable
+data class KnowledgeFile(
+    val version: Int = 1,
+    val categories: List<Category> = emptyList(),
+    val topics: List<Topic> = emptyList(),
+)
+
+@Serializable
+data class Category(val id: String, val title: String)
+
+@Serializable
+data class Topic(
+    val id: String,
+    val title: String,
+    val section: String = "",
+    val category: String = "umumi",
+    val grade: String = "",
+    val readMin: Int = 5,
+    val summary: String = "",
+    val blocks: List<Block> = emptyList(),
+)
+
+/** type: h | p | list | term | table | image */
+@Serializable
+data class Block(
+    val type: String,
+    val text: String? = null,
+    val items: List<String>? = null,
+    val headers: List<String>? = null,
+    val rows: List<List<String>>? = null,
+    val src: String? = null,
+    val alt: String? = null,
+    val caption: String? = null,
+    val term: String? = null,
+    val definition: String? = null,
+)
+
+// ---------- İstifadəçi vəziyyəti ----------
+@Serializable
+data class AnswerRecord(val questionId: String, val topic: String, val chosen: Int, val correct: Boolean)
+
+@Serializable
+data class TestResult(
+    val id: String,
+    val testId: String?,
+    val title: String,
+    val timestamp: Long,
+    val total: Int,
+    val correct: Int,
+    val durationSec: Int,
+    val answers: List<AnswerRecord>,
+) {
+    val percent: Int get() = if (total == 0) 0 else Math.round(correct * 100f / total)
+}
+
+@Serializable
+data class MistakeEntry(
+    val questionId: String,
+    val count: Int = 1,
+    val lastWrong: Long = 0L,
+    val mastered: Boolean = false,
+)
+
+@Serializable
+data class ChatMessage(val role: String, val text: String, val ts: Long = 0L, val topicId: String? = null)
+
+@Serializable
+data class UserState(
+    val goal: String = "MİQ",
+    val results: List<TestResult> = emptyList(),
+    val mistakes: List<MistakeEntry> = emptyList(),
+    val activeDays: List<String> = emptyList(),      // ISO tarixlər (yyyy-MM-dd)
+    val readProgress: Map<String, Float> = emptyMap(),
+    val fontScale: Float = 1f,
+    val chat: List<ChatMessage> = emptyList(),
+)
+
+/** Yüklənmiş məzmun + sürətli axtarış indeksləri. */
+class Content(val tests: List<TestDef>, val categories: List<Category>, val topics: List<Topic>) {
+    val questionIndex: Map<String, Question> = tests.flatMap { it.questions }.associateBy { it.id }
+    val allQuestions: List<Question> = tests.flatMap { it.questions }
+    val topicById: Map<String, Topic> = topics.associateBy { it.id }
+    private val catTitles: Map<String, String> = categories.associate { it.id to it.title }
+    fun categoryTitle(id: String): String = catTitles[id] ?: "Ümumi"
+    fun testOf(q: Question): TestDef? = tests.firstOrNull { t -> t.questions.any { it.id == q.id } }
+}

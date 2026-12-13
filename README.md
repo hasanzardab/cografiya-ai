@@ -1,22 +1,49 @@
-# Coğrafiya AI
+# Coğrafiya AI (Android · Kotlin · Compose · Material 3)
 
-Offline TXT bilik bazası + (sonradan) Gemini AI müəllim. HTML/CSS/JS + Capacitor.
+KSQ / BSQ / MİQ və məktəb coğrafiyası üzrə test, məlumat bazası və AI Mentor tətbiqi.
 
-## Kompüterdə sınamaq
+## Qovluq strukturu
 ```
-npm install
-npm start
+.github/workflows/android-build.yml   unit test + assembleDebug + APK artifact (+ imzalı release)
+settings.gradle.kts, build.gradle.kts, gradle.properties
+app/build.gradle.kts                  AGP 8.5.2, Kotlin 2.0.20, Compose BOM 2024.09.03, minSdk 26
+app/src/main/AndroidManifest.xml, res/
+app/src/main/assets/tests.json        8 test, 119 sual (cografiya.org-dan)
+app/src/main/assets/knowledge.json    29 mövzu + kateqoriyalar
+app/src/main/java/az/cografiya/ai/
+  data/    Models.kt, Repository.kt          (JSON modellər, SharedPreferences vəziyyəti)
+  logic/   TestEngine, Analytics, AiPrompts, LocalAi, Txt   (təmiz Kotlin, unit test olunur)
+  ai/      AiClient (SSE), ChatSession (axın + oflayn ehtiyat)
+  ui/      AppNav (4 tab), screens/*, components/* (AskSheet, FigureViewer...)
+  AppViewModel.kt, MainActivity.kt
+app/src/test/                          unit testlər (məntiq, SSE parser, assets tamlığı)
+tools/                                 saytın məlumatını assets/-ə çevirən skriptlər
+docs/sample-data/                      JSON format nümunələri (term, table, figure sahələri)
 ```
-Brauzerdə göstərilən ünvanı aç (adətən http://localhost:3000).
-`www/index.html`-i birbaşa iki dəfə klikləməklə açmaq işləməyəcək (brauzer fayl oxumağa icazə vermir), `npm start` lazımdır.
 
-## Yeni mövzu əlavə etmək
-1. TXT faylını `www/database/sinifX/` qovluğuna at.
-2. `www/database/index.json` faylına bir sətir əlavə et (path, grade, title, source).
+## Build
+GitHub-a yüklə → **Actions → Android Build** → `CografiyaAI-debug-apk` artefaktı.
+Gradle wrapper repoda yoxdur; workflow `gradle/actions/setup-gradle` ilə Gradle 8.9 qurur.
+Lokal: Android Studio ilə aç (wrapper avtomatik yaranır) və ya `gradle assembleDebug`.
 
-## APK
-Layihəni GitHub-a yüklə. Actions bölməsində "Build Android APK" işləyəcək,
-bitəndən sonra `CografiyaAI-debug-apk` artefaktını yüklə (içində app-debug.apk).
+## AI
+`BuildConfig.AI_ENDPOINT` susmaya görə cografiya.org-un `cografiya-ai` Supabase funksiyasıdır (SSE: `{t:"meta"|"d"|"done"|"err"}`).
+Dəyişmək üçün: GitHub **Variables → AI_ENDPOINT** və ya `-PAI_ENDPOINT=...`. APK-da heç bir gizli açar yoxdur.
+Funksiya IP başına dəqiqədə 12 sual limitlidir; sorğu uğursuz olarsa tətbiq məlumat bazasından **oflayn cavab** verir.
 
-## AI müəllim
-`www/js/config.js` içində `API_URL` boşdur. Gemini açarı APK-ya yazılmır, ayrıca backend qurulandan sonra ünvanı bura yazılacaq.
+## Məlumatı yeniləmək
+```
+node tools/export_exams.js && python3 tools/build_assets.py
+```
+`tools/exams-data.js` və `tools/articles.json` saytdan kopyalanan mənbələrdir. Suallarda `topic` sahəsi açar sözlərlə təxmin edilib (səhv dəftəri və "zəif mövzu" bunun üzərindədir); JSON-da əl ilə düzəldə bilərsən.
+
+## Release imzası
+```
+keytool -genkeypair -v -keystore release.keystore -alias cografiya -keyalg RSA -keysize 2048 -validity 10000
+base64 -w0 release.keystore      # çıxışı KEYSTORE_BASE64 secret-inə yaz
+```
+Repo **Secrets**: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`. Release job `v*` tag-ı və ya əl ilə işə salınanda çıxır (APK + AAB). Keystore-u heç vaxt commit etmə (`.gitignore`-dadır) və itirmə: Play Store yeniləmələri ona bağlıdır.
+
+## Məlum məhdudiyyətlər
+- Test suallarında şəkil (`figure`) dəstəyi var, lakin saytın bazasında hələ sxemli sual yoxdur.
+- Test nəticələri və səhv dəftəri yalnız cihazda saxlanır (hesab/sinxronizasiya yoxdur).
