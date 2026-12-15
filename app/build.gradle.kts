@@ -33,6 +33,13 @@ android {
     }
 
     signingConfigs {
+        // Sabit debug açarı: GitHub Actions hər build-də yeni açar yaratmasın deyə (əks halda üzərinə quraşdırma «ziddiyət» xətası verir).
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         create("release") {
             val path = secret("KEYSTORE_PATH")
             if (path != null) {
