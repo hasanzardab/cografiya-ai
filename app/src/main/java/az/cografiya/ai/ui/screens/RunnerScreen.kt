@@ -1,6 +1,8 @@
 package az.cografiya.ai.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -12,6 +14,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -54,6 +58,12 @@ fun RunnerScreen(vm: AppViewModel, onFinished: (String) -> Unit, onExit: () -> U
     val revealed = session.instant && chosen != null
     val scroll = rememberScrollState()
     LaunchedEffect(session.index) { scroll.scrollTo(0) }
+    val haptic = LocalHapticFeedback.current
+    LaunchedEffect(q.id, revealed) {
+        if (revealed) haptic.performHapticFeedback(
+            if (chosen == q.answer) HapticFeedbackType.TextHandleMove else HapticFeedbackType.LongPress,
+        )
+    }
 
     Scaffold(
         topBar = {
@@ -91,7 +101,8 @@ fun RunnerScreen(vm: AppViewModel, onFinished: (String) -> Unit, onExit: () -> U
             Modifier.padding(pad).verticalScroll(scroll).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            LinearProgressIndicator(progress = { (session.index + 1f) / session.questions.size }, modifier = Modifier.fillMaxWidth())
+            val prog by animateFloatAsState((session.index + 1f) / session.questions.size, label = "progress")
+            LinearProgressIndicator(progress = { prog }, modifier = Modifier.fillMaxWidth())
             MdText(q.text, style = MaterialTheme.typography.titleMedium)
             q.figure?.let { FigureViewer(it) }
             q.options.forEachIndexed { i, opt ->
@@ -135,18 +146,20 @@ fun RunnerScreen(vm: AppViewModel, onFinished: (String) -> Unit, onExit: () -> U
 @Composable
 private fun OptionCard(label: String, text: String, state: OptState, enabled: Boolean, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
-    val container = when (state) {
+    val containerTarget = when (state) {
         OptState.Correct -> cs.primaryContainer
         OptState.Wrong -> cs.errorContainer
         OptState.Selected -> cs.secondaryContainer
         else -> cs.surface
     }
-    val border = when (state) {
+    val borderTarget = when (state) {
         OptState.Correct -> cs.primary
         OptState.Wrong -> cs.error
         OptState.Selected -> cs.secondary
         else -> cs.outlineVariant
     }
+    val container by animateColorAsState(containerTarget, label = "optContainer")
+    val border by animateColorAsState(borderTarget, label = "optBorder")
     Card(
         onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = container, disabledContainerColor = container),
