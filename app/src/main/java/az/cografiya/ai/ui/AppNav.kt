@@ -101,7 +101,6 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                 HomeScreen(
                     vm,
                     onQuick = { go(vm.startQuick(10)) },
-                    onWeakTopic = { cat -> go(vm.startCategoryQuiz(cat, 5)) },
                     onOpenResult = { id -> nav.navigate("result/$id") },
                     onMistakes = { nav.navigate("mistakes") },
                     onOpenTopic = ::openTopic,
