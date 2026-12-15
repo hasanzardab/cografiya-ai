@@ -104,8 +104,18 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                     onWeakTopic = { cat -> go(vm.startCategoryQuiz(cat, 5)) },
                     onOpenResult = { id -> nav.navigate("result/$id") },
                     onMistakes = { nav.navigate("mistakes") },
+                    onOpenTopic = ::openTopic,
+                    onAllTopics = {
+                        nav.navigate("knowledge") {
+                            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onSettings = { nav.navigate("settings") },
                 )
             }
+            composable("settings") { az.cografiya.ai.ui.screens.SettingsScreen(vm, onBack = { nav.popBackStack() }) }
             composable("tests") {
                 TestsScreen(
                     vm,
