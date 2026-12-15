@@ -98,14 +98,21 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    // ---------- Giriş (yalnız cihazda; server yoxdur) ----------
+    // ---------- Giriş (cografiya.org ilə eyni Supabase hesabı və ya qonaq) ----------
     private val _sessionEntered = MutableStateFlow(false)
     val sessionEntered: StateFlow<Boolean> = _sessionEntered.asStateFlow()
 
-    /** username == null → qeydiyyatsız (qonaq). remember == false → yalnız bu açılış üçün. */
-    fun enter(username: String?, remember: Boolean) {
+    /** Qonaq: account == null. remember == false → hesab yalnız bu açılış üçün (diskdə saxlanmır). */
+    fun enter(account: az.cografiya.ai.data.SupabaseAuth.Account?, remember: Boolean) {
         _sessionEntered.value = true
-        repo.update { it.copy(entered = remember, username = username.orEmpty()) }
+        repo.update {
+            it.copy(
+                entered = remember,
+                username = account?.name.orEmpty(),
+                email = if (remember) account?.email.orEmpty() else "",
+                refreshToken = if (remember) account?.refreshToken.orEmpty() else "",
+            )
+        }
     }
     fun setDarkMode(dark: Boolean?) = repo.update { it.copy(darkMode = dark) }
 
