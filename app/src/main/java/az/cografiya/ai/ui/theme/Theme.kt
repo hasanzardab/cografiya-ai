@@ -56,9 +56,9 @@ private val AppTypography = Typography(
 )
 
 @Composable
-fun CografiyaTheme(content: @Composable () -> Unit) {
+fun CografiyaTheme(darkOverride: Boolean? = null, content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = if (isSystemInDarkTheme()) Dark else Light,
+        colorScheme = if (darkOverride ?: isSystemInDarkTheme()) Dark else Light,
         typography = AppTypography,
         shapes = Shapes(
             small = RoundedCornerShape(10.dp), medium = RoundedCornerShape(16.dp), large = RoundedCornerShape(22.dp),
