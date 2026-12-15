@@ -1,0 +1,116 @@
+package az.cografiya.ai.data
+
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
+import java.net.HttpURLConnection
+import java.net.URL
+import java.net.URLEncoder
+
+/**
+ * cografiya.org ilə eyni Supabase Auth (GoTrue) hesabları. Sayt kimi e-poçt + parol işlədir.
+ * Burada yalnız açıq (publishable/anon) açar var; service_role açarını heç vaxt tətbiqə qoymayın.
+ */
+object SupabaseAuth {
+    private const val URL_BASE = "https://rhdfijmephdocxksfsix.supabase.co"
+    private const val ANON_KEY = "sb_publishable_GLEkQjz6m-XjYBF4u6lySA_feJMRsU8"
+    // E-poçt linkləri (təsdiq, parol yeniləmə) saytda açılır; bu ünvan Supabase Redirect URLs siyahısındadır.
+    private const val SITE_URL = "https://cografiya.org/"
+
+    val GRADES = listOf("6-cı sinif", "7-ci sinif", "8-ci sinif", "9-cu sinif", "10-cu sinif", "11-ci sinif", "Abituriyent", "MİQ-ə hazırlaşıram")
+
+    data class Account(val email: String, val name: String, val refreshToken: String)
+
+    sealed interface SignUpResult {
+        data class SignedIn(val account: Account) : SignUpResult
+        data object ConfirmEmail : SignUpResult
+    }
+
+    class AuthException(message: String) : Exception(message)
+
+    suspend fun signIn(email: String, password: String): Result<Account> = runCatching {
+        val (code, body) = post("/auth/v1/token?grant_type=password", buildJsonObject { put("email", email); put("password", password) })
+        if (code !in 200..299) throw AuthException(errorText(code, body))
+        account(parse(body), email)
+    }.mapNetwork()
+
+    suspend fun signUp(email: String, password: String, fullName: String, grade: String): Result<SignUpResult> = runCatching {
+        val redirect = URLEncoder.encode(SITE_URL + "giris.html", "UTF-8")
+        val (code, body) = post("/auth/v1/signup?redirect_to=$redirect", buildJsonObject {
+            put("email", email); put("password", password)
+            put("data", buildJsonObject { put("full_name", fullName); put("grade", grade) })
+        })
+        if (code !in 200..299) throw AuthException(errorText(code, body))
+        val o = parse(body)
+        // E-poçt təsdiqi açıqdırsa, mövcud e-poçt üçün identities boş qayıdır (saytdakı məntiq).
+        val identities = (o["user"] as? JsonObject ?: o)["identities"]
+        if (identities != null && runCatching { identities.jsonArray.isEmpty() }.getOrDefault(false)) {
+            throw AuthException("Bu e-poçt ilə artıq qeydiyyatdan keçilib.")
+        }
+        if (o["access_token"] != null) SignUpResult.SignedIn(account(o, email)) else SignUpResult.ConfirmEmail
+    }.mapNetwork()
+
+    suspend fun recover(email: String): Result<Unit> = runCatching {
+        val redirect = URLEncoder.encode(SITE_URL + "parol-yenile.html", "UTF-8")
+        val (code, body) = post("/auth/v1/recover?redirect_to=$redirect", buildJsonObject { put("email", email) })
+        if (code !in 200..299) throw AuthException(errorText(code, body))
+    }.mapNetwork()
+
+    // ---------- daxili ----------
+    private fun <T> Result<T>.mapNetwork(): Result<T> = recoverCatching { e ->
+        if (e is AuthException) throw e
+        throw AuthException("İnternet bağlantısını yoxlayın.")
+    }
+
+    private fun parse(body: String): JsonObject = AppJson.parseToJsonElement(body).jsonObject
+
+    private fun account(o: JsonObject, fallbackEmail: String): Account {
+        val user = o["user"] as? JsonObject ?: o
+        val meta = user["user_metadata"] as? JsonObject
+        val email = user["email"]?.jsonPrimitive?.contentOrNull ?: fallbackEmail
+        val name = meta?.get("full_name")?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() } ?: email
+        return Account(email, name, o["refresh_token"]?.jsonPrimitive?.contentOrNull.orEmpty())
+    }
+
+    /** Xəta mətnlərini Azərbaycan dilinə çevirir (saytdakı authErr ilə eyni). */
+    internal fun errorText(code: Int, body: String): String {
+        val o = runCatching { parse(body) }.getOrNull()
+        val m = listOf("msg", "message", "error_description", "error_code")
+            .mapNotNull { o?.get(it)?.let { v -> (v as? JsonPrimitive)?.contentOrNull } }.joinToString(" ").lowercase()
+        return when {
+            m.contains("error sending") || m.contains("sending confirmation") || m.contains("sending recovery") -> "Təsdiq məktubu göndərilə bilmədi. Bir az sonra yenidən yoxlayın."
+            m.contains("invalid login credentials") -> "E-poçt və ya parol yanlışdır."
+            m.contains("email not confirmed") -> "E-poçt hələ təsdiqlənməyib. Gələn qutudakı təsdiq linkinə keçin."
+            m.contains("already registered") || m.contains("user_already_exists") -> "Bu e-poçt ilə artıq qeydiyyatdan keçilib."
+            m.contains("at least") || m.contains("weak_password") -> "Parol ən azı 8 simvol olmalıdır."
+            m.contains("rate limit") || m.contains("too many") || code == 429 -> "Çox cəhd edildi. Bir az gözləyib yenidən yoxlayın."
+            m.contains("valid email") || m.contains("invalid format") -> "E-poçt ünvanı düzgün deyil."
+            else -> "Xəta baş verdi. Yenidən cəhd edin."
+        }
+    }
+
+    private suspend fun post(path: String, json: JsonObject): Pair<Int, String> = withContext(Dispatchers.IO) {
+        val c = URL(URL_BASE + path).openConnection() as HttpURLConnection
+        try {
+            c.requestMethod = "POST"
+            c.connectTimeout = 10_000
+            c.readTimeout = 20_000
+            c.doOutput = true
+            c.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+            c.setRequestProperty("apikey", ANON_KEY)
+            c.outputStream.use { it.write(json.toString().toByteArray(Charsets.UTF_8)) }
+            val code = c.responseCode
+            val stream = if (code in 200..299) c.inputStream else c.errorStream
+            code to (stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty())
+        } finally {
+            c.disconnect()
+        }
+    }
+}
