@@ -118,6 +118,8 @@ data class UserState(
     val chat: List<ChatMessage> = emptyList(),
     val entered: Boolean = false,                    // giriş ekranı keçilib (qonaq və ya «məni xatırla»)
     val username: String = "",
+    val email: String = "",                          // Supabase hesabı (boşdursa qonaq)
+    val refreshToken: String = "",
     val darkMode: Boolean? = null,                   // null = sistem
 )
 
