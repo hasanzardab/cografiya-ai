@@ -121,7 +121,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun setFontScale(v: Float) = repo.update { it.copy(fontScale = v.coerceIn(0.8f, 1.6f)) }
     fun setReadProgress(topicId: String, p: Float) = repo.update {
         val old = it.readProgress[topicId] ?: 0f
-        if (p > old + 0.04f || (p >= 0.999f && old < 0.999f)) it.copy(readProgress = it.readProgress + (topicId to p.coerceAtMost(1f))) else it
+        val moved = if (p > old + 0.04f || (p >= 0.999f && old < 0.999f)) it.copy(readProgress = it.readProgress + (topicId to p.coerceAtMost(1f))) else it
+        if (moved.lastTopicId != topicId) moved.copy(lastTopicId = topicId) else moved
+    }
+
+    /** Hesabdan çıxış: giriş ekranı yenidən açılır. */
+    fun signOut() {
+        _sessionEntered.value = false
+        repo.update { it.copy(entered = false, username = "", email = "", refreshToken = "") }
     }
 
     // ---------- Test sessiyası ----------
