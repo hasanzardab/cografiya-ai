@@ -2,6 +2,7 @@ package az.cografiya.ai.ui.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -12,6 +13,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,15 +43,18 @@ fun HomeScreen(
     val doneToday = today.toString() in st.activeDays
     val openMistakes = st.mistakes.count { !it.mastered }
 
+    Column(Modifier.fillMaxSize()) {
+    WaveHeader(streak, doneToday)
     LazyColumn(
-        Modifier.fillMaxSize().statusBarsPadding(),
+        Modifier.weight(1f).fillMaxWidth(),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
-            Column {
-                Text("Coğrafiya AI", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                Text("İmtahana hazırlıq paneli", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                StatCard("${st.results.size}", "Test", Modifier.weight(1f))
+                StatCard("${Analytics.averagePercent(st.results)}%", "Orta bal", Modifier.weight(1f))
+                StatCard("${Analytics.totalAnswered(st.results)}", "Sual", Modifier.weight(1f))
             }
         }
         item {
@@ -92,17 +98,10 @@ fun HomeScreen(
             }
         }
         item {
-            Button(onClick = onQuick, modifier = Modifier.fillMaxWidth().height(56.dp)) {
+            Button(onClick = onQuick, shape = RoundedCornerShape(28.dp), modifier = Modifier.fillMaxWidth().height(56.dp)) {
                 Icon(Icons.Filled.Bolt, null)
                 Spacer(Modifier.width(8.dp))
                 Text("Sürətli 10 sual (${st.goal})", style = MaterialTheme.typography.titleMedium)
-            }
-        }
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatCard("${st.results.size}", "Test", Modifier.weight(1f))
-                StatCard("${Analytics.averagePercent(st.results)}%", "Orta bal", Modifier.weight(1f))
-                StatCard("${Analytics.totalAnswered(st.results)}", "Sual", Modifier.weight(1f))
             }
         }
         if (openMistakes > 0) {
@@ -129,6 +128,43 @@ fun HomeScreen(
                     Text("${r.percent}%", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                 }
             }
+        }
+    }
+    }
+}
+
+@Composable
+private fun WaveHeader(streak: Int, doneToday: Boolean) {
+    val primary = MaterialTheme.colorScheme.primary
+    val accent = MaterialTheme.colorScheme.tertiary
+    Column(
+        Modifier.fillMaxWidth()
+            .drawBehind {
+                val w = size.width
+                val h = size.height
+                val back = Path().apply {
+                    moveTo(0f, 0f); lineTo(w, 0f); lineTo(w, h * 0.80f)
+                    cubicTo(w * 0.70f, h * 1.00f, w * 0.35f, h * 0.62f, 0f, h * 0.92f); close()
+                }
+                val front = Path().apply {
+                    moveTo(0f, 0f); lineTo(w, 0f); lineTo(w, h * 0.68f)
+                    cubicTo(w * 0.65f, h * 0.92f, w * 0.30f, h * 0.50f, 0f, h * 0.80f); close()
+                }
+                drawPath(back, accent)
+                drawPath(front, primary)
+            }
+            .statusBarsPadding()
+            .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 52.dp),
+    ) {
+        Text("Coğrafiya AI", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onPrimary)
+        Text("İmtahana hazırlıq paneli", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f))
+        Spacer(Modifier.height(10.dp))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(Icons.Filled.LocalFireDepartment, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(20.dp))
+            Text(
+                if (doneToday) "$streak gün ardıcıl · bu gün tamamlandı" else "$streak gün ardıcıl",
+                style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimary,
+            )
         }
     }
 }
