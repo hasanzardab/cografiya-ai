@@ -19,7 +19,8 @@ class AppRepository(private val context: Context) {
         fun read(name: String) = context.assets.open(name).bufferedReader(Charsets.UTF_8).use { it.readText() }
         val tests = AppJson.decodeFromString<TestsFile>(read("tests.json")).tests
         val kb = AppJson.decodeFromString<KnowledgeFile>(read("knowledge.json"))
-        Content(tests, kb.categories, kb.topics)
+        val facts = runCatching { AppJson.decodeFromString<FactsFile>(read("facts.json")).items }.getOrDefault(emptyList())
+        Content(tests, kb.categories, kb.topics, facts)
     }
 
     fun update(transform: (UserState) -> UserState) {
