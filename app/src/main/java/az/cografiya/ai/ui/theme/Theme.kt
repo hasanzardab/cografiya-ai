@@ -20,9 +20,14 @@ private val Light = lightColorScheme(
     secondary = Color(0xFF0E7490), onSecondary = Color.White,
     secondaryContainer = Color(0xFFCFFAFE), onSecondaryContainer = Color(0xFF083344),
     tertiary = Color(0xFFB45309), tertiaryContainer = Color(0xFFFEF3C7), onTertiaryContainer = Color(0xFF451A03),
-    background = Color(0xFFF6F8FB), onBackground = Color(0xFF0B1220),
-    surface = Color.White, onSurface = Color(0xFF0B1220),
-    surfaceVariant = Color(0xFFE8EEF0), onSurfaceVariant = Color(0xFF475569),
+    // Gündüz rejimi: açıq mavi fon
+    background = Color(0xFFDCEEFB), onBackground = Color(0xFF0B1220),
+    surface = Color(0xFFDCEEFB), onSurface = Color(0xFF0B1220),
+    surfaceVariant = Color(0xFFC5E0F5), onSurfaceVariant = Color(0xFF3B556B),
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFF4FAFF),
+    surfaceContainer = Color(0xFFEAF5FD), surfaceContainerHigh = Color(0xFFE0EFFA),
+    surfaceContainerHighest = Color(0xFFD3E8F8),
+    outline = Color(0xFF6B8CA6), outlineVariant = Color(0xFFB0CDE3),
     errorContainer = Color(0xFFFEE2E2), onErrorContainer = Color(0xFF7F1D1D),
 )
 
@@ -31,9 +36,14 @@ private val Dark = darkColorScheme(
     primaryContainer = Color(0xFF065F46), onPrimaryContainer = Color(0xFFD1FAE5),
     secondary = Color(0xFF67E8F9), secondaryContainer = Color(0xFF155E75), onSecondaryContainer = Color(0xFFCFFAFE),
     tertiary = Color(0xFFFBBF24), tertiaryContainer = Color(0xFF78350F), onTertiaryContainer = Color(0xFFFEF3C7),
-    background = Color(0xFF0B1220), onBackground = Color(0xFFE5E7EB),
-    surface = Color(0xFF111A2B), onSurface = Color(0xFFE5E7EB),
-    surfaceVariant = Color(0xFF1E293B), onSurfaceVariant = Color(0xFF94A3B8),
+    // Gecə rejimi: qara fon, boz səthlər
+    background = Color(0xFF000000), onBackground = Color(0xFFE5E7EB),
+    surface = Color(0xFF121212), onSurface = Color(0xFFE5E7EB),
+    surfaceVariant = Color(0xFF2A2A2C), onSurfaceVariant = Color(0xFFA1A1A6),
+    surfaceContainerLowest = Color(0xFF000000), surfaceContainerLow = Color(0xFF1C1C1E),
+    surfaceContainer = Color(0xFF1C1C1E), surfaceContainerHigh = Color(0xFF2A2A2C),
+    surfaceContainerHighest = Color(0xFF343437),
+    outline = Color(0xFF8E8E93), outlineVariant = Color(0xFF3A3A3C),
     errorContainer = Color(0xFF7F1D1D), onErrorContainer = Color(0xFFFEE2E2),
 )
 
