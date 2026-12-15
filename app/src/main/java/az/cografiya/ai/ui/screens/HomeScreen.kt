@@ -156,8 +156,8 @@ private fun WaveHeader(streak: Int, doneToday: Boolean) {
             .statusBarsPadding()
             .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 52.dp),
     ) {
-        Text("Coğrafiya AI", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onPrimary)
-        Text("İmtahana hazırlıq paneli", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f))
+        Text("Xoş gəlmisiniz", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onPrimary)
+        Text("Coğrafiyanı kəşf etməyə başla", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f))
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Icon(Icons.Filled.LocalFireDepartment, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(20.dp))
