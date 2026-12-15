@@ -54,6 +54,12 @@ private val TABS = listOf(
 fun AppRoot(vm: AppViewModel = viewModel()) {
     val content by vm.content.collectAsStateWithLifecycle()
     val error by vm.loadError.collectAsStateWithLifecycle()
+    val userState by vm.state.collectAsStateWithLifecycle()
+    val sessionEntered by vm.sessionEntered.collectAsStateWithLifecycle()
+    if (!userState.entered && !sessionEntered) {
+        az.cografiya.ai.ui.screens.LoginScreen(vm)
+        return
+    }
     if (content == null) {
         if (error != null) androidx.compose.material3.Text("Xəta: $error") else LoadingBox()
         return
