@@ -11,7 +11,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Public
@@ -49,7 +48,6 @@ private fun SoftCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = nul
 fun HomeScreen(
     vm: AppViewModel,
     onQuick: () -> Unit,
-    onWeakTopic: (String) -> Unit,
     onOpenResult: (String) -> Unit,
     onMistakes: () -> Unit,
     onOpenTopic: (String) -> Unit,
@@ -59,8 +57,6 @@ fun HomeScreen(
     val st by vm.state.collectAsStateWithLifecycle()
     val content by vm.content.collectAsStateWithLifecycle()
     val c = content ?: return
-    val stats = remember(st.results) { Analytics.topicStats(st.results) }
-    val weak = remember(stats) { Analytics.weakest(stats) }
     val today = LocalDate.now()
     val streak = Analytics.streak(st.activeDays, today)
     val doneToday = today.toString() in st.activeDays
@@ -180,23 +176,6 @@ fun HomeScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("MİQ", "KSQ", "BSQ").forEach { g ->
                         FilterChip(selected = st.goal == g, onClick = { vm.setGoal(g) }, label = { Text(g) })
-                    }
-                }
-            }
-        }
-        // Zəif mövzu
-        item {
-            SoftCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Icon(Icons.Filled.Lightbulb, null, tint = MaterialTheme.colorScheme.tertiary)
-                        Text("Zəif mövzu", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    }
-                    if (weak == null) {
-                        Text("Zəif mövzunu müəyyən etmək üçün bir neçə test həll et.", style = MaterialTheme.typography.bodyMedium)
-                    } else {
-                        Text("${c.categoryTitle(weak.topic)} — dəqiqlik ${(weak.accuracy * 100).toInt()}% (${weak.correct}/${weak.total})", style = MaterialTheme.typography.bodyMedium)
-                        Button(onClick = { onWeakTopic(weak.topic) }) { Text("Sürətli təkrar (5 sual)") }
                     }
                 }
             }
