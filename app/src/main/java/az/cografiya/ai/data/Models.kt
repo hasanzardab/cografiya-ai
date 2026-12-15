@@ -116,6 +116,9 @@ data class UserState(
     val readProgress: Map<String, Float> = emptyMap(),
     val fontScale: Float = 1f,
     val chat: List<ChatMessage> = emptyList(),
+    val entered: Boolean = false,                    // giriş ekranı keçilib (qonaq və ya «məni xatırla»)
+    val username: String = "",
+    val darkMode: Boolean? = null,                   // null = sistem
 )
 
 /** Yüklənmiş məzmun + sürətli axtarış indeksləri. */
