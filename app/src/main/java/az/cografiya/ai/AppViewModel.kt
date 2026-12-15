@@ -98,6 +98,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    // ---------- Giriş (yalnız cihazda; server yoxdur) ----------
+    private val _sessionEntered = MutableStateFlow(false)
+    val sessionEntered: StateFlow<Boolean> = _sessionEntered.asStateFlow()
+
+    /** username == null → qeydiyyatsız (qonaq). remember == false → yalnız bu açılış üçün. */
+    fun enter(username: String?, remember: Boolean) {
+        _sessionEntered.value = true
+        repo.update { it.copy(entered = remember, username = username.orEmpty()) }
+    }
+    fun setDarkMode(dark: Boolean?) = repo.update { it.copy(darkMode = dark) }
+
     // ---------- Ayarlar ----------
     fun setGoal(goal: String) = repo.update { it.copy(goal = goal) }
     fun setFontScale(v: Float) = repo.update { it.copy(fontScale = v.coerceIn(0.8f, 1.6f)) }
