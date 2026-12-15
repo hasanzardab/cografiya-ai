@@ -121,10 +121,18 @@ data class UserState(
     val email: String = "",                          // Supabase hesabı (boşdursa qonaq)
     val refreshToken: String = "",
     val darkMode: Boolean? = null,                   // null = sistem
+    val lastTopicId: String = "",                    // «Davam et» kartı üçün son oxunan mövzu
 )
 
+// ---------- Günün faktı (assets/facts.json, cografiya.org ilə eyni siyahı) ----------
+@Serializable
+data class Fact(val id: String = "", val tag: String = "", val text: String, val date: String = "")
+
+@Serializable
+data class FactsFile(val items: List<Fact> = emptyList())
+
 /** Yüklənmiş məzmun + sürətli axtarış indeksləri. */
-class Content(val tests: List<TestDef>, val categories: List<Category>, val topics: List<Topic>) {
+class Content(val tests: List<TestDef>, val categories: List<Category>, val topics: List<Topic>, val facts: List<Fact> = emptyList()) {
     val questionIndex: Map<String, Question> = tests.flatMap { it.questions }.associateBy { it.id }
     val allQuestions: List<Question> = tests.flatMap { it.questions }
     val topicById: Map<String, Topic> = topics.associateBy { it.id }
