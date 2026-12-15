@@ -1,6 +1,5 @@
 package az.cografiya.ai.ui.screens
 
-import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,6 +15,9 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -40,26 +42,82 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import az.cografiya.ai.AppViewModel
+import az.cografiya.ai.data.SupabaseAuth
+import kotlinx.coroutines.launch
 
 private val BlueA = Color(0xFF3B82F6)
 private val BlueB = Color(0xFF1D4ED8)
 
 /**
- * Giriş ekranı. Hələlik server yoxdur: «Daxil ol» yalnız adı cihazda saxlayır, parol saxlanmır və yoxlanmır.
- * Sosial düymələr gələcək üçün yer tutucudur.
+ * Giriş / qeydiyyat ekranı. Hesablar cografiya.org ilə eynidir (Supabase Auth, e-poçt + parol).
+ * «Qeydiyyatsız davam et» hesabsız, yalnız cihazda işləyir.
  */
 @Composable
 fun LoginScreen(vm: AppViewModel) {
-    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    var user by rememberSaveable { mutableStateOf("") }
+    var register by rememberSaveable { mutableStateOf(false) }
+    var name by rememberSaveable { mutableStateOf("") }
+    var email by rememberSaveable { mutableStateOf("") }
+    var grade by rememberSaveable { mutableStateOf("") }
     var pass by rememberSaveable { mutableStateOf("") }
+    var pass2 by rememberSaveable { mutableStateOf("") }
     var show by rememberSaveable { mutableStateOf(false) }
     var keep by rememberSaveable { mutableStateOf(true) }
-    var error by rememberSaveable { mutableStateOf<String?>(null) }
-    val soon = { Toast.makeText(ctx, "Tezliklə əlavə olunacaq", Toast.LENGTH_SHORT).show() }
+    var busy by remember { mutableStateOf(false) }
+    var msg by rememberSaveable { mutableStateOf<String?>(null) }
+    var msgOk by rememberSaveable { mutableStateOf(false) }
+    var gradeOpen by remember { mutableStateOf(false) }
     val ring = MaterialTheme.colorScheme.outlineVariant
     val soft = MaterialTheme.colorScheme.surfaceContainerHigh
+
+    fun fail(t: String) { msg = t; msgOk = false }
+    fun ok(t: String) { msg = t; msgOk = true }
+
+    fun submit() {
+        val mail = email.trim()
+        if (register) {
+            if (name.isBlank() || mail.isBlank() || grade.isBlank() || pass.isBlank()) return fail("Bütün xanaları doldurun.")
+            if (pass.length < 8) return fail("Parol ən azı 8 simvol olmalıdır.")
+            if (pass != pass2) return fail("Parollar eyni deyil.")
+            busy = true; msg = null
+            scope.launch {
+                SupabaseAuth.signUp(mail, pass, name.trim(), grade)
+                    .onSuccess {
+                        when (it) {
+                            is SupabaseAuth.SignUpResult.SignedIn -> vm.enter(it.account, keep)
+                            SupabaseAuth.SignUpResult.ConfirmEmail -> {
+                                pass = ""; pass2 = ""; register = false
+                                ok("Təsdiq linki e-poçtunuza göndərildi. Linkə keçdikdən sonra daxil ola bilərsiniz.")
+                            }
+                        }
+                    }
+                    .onFailure { fail(it.message ?: "Xəta baş verdi.") }
+                busy = false
+            }
+        } else {
+            if (mail.isBlank() || pass.isBlank()) return fail("E-poçt və parolu daxil edin.")
+            busy = true; msg = null
+            scope.launch {
+                SupabaseAuth.signIn(mail, pass)
+                    .onSuccess { vm.enter(it, keep) }
+                    .onFailure { fail(it.message ?: "Xəta baş verdi.") }
+                busy = false
+            }
+        }
+    }
+
+    fun forgot() {
+        val mail = email.trim()
+        if (mail.isBlank()) return fail("E-poçt ünvanını yazın, sonra yenidən bu düyməyə basın.")
+        busy = true; msg = null
+        scope.launch {
+            SupabaseAuth.recover(mail)
+                .onSuccess { ok("Bu e-poçt qeydiyyatlıdırsa, parolu yeniləmək üçün link göndərildi.") }
+                .onFailure { fail(it.message ?: "Xəta baş verdi.") }
+            busy = false
+        }
+    }
 
     Box(
         Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
@@ -81,21 +139,24 @@ fun LoginScreen(vm: AppViewModel) {
                 .verticalScroll(rememberScrollState()).padding(horizontal = 28.dp, vertical = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Spacer(Modifier.height(40.dp))
+            Spacer(Modifier.height(if (register) 8.dp else 32.dp))
             Box(
-                Modifier.size(120.dp).shadow(14.dp, RoundedCornerShape(36.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainerLowest, RoundedCornerShape(36.dp)),
+                Modifier.size(if (register) 88.dp else 112.dp).shadow(14.dp, RoundedCornerShape(32.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerLowest, RoundedCornerShape(32.dp)),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(
-                    Modifier.size(76.dp).clip(RoundedCornerShape(24.dp)).background(Brush.linearGradient(listOf(BlueA, BlueB))),
+                    Modifier.size(if (register) 56.dp else 72.dp).clip(RoundedCornerShape(22.dp)).background(Brush.linearGradient(listOf(BlueA, BlueB))),
                     contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Filled.Public, null, tint = Color.White, modifier = Modifier.size(46.dp)) }
+                ) { Icon(Icons.Filled.Public, null, tint = Color.White, modifier = Modifier.size(if (register) 34.dp else 44.dp)) }
             }
-            Spacer(Modifier.height(24.dp))
-            Text("Xoş gəldiniz", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onBackground)
-            Text("Davam etmək üçün daxil olun", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, letterSpacing = 1.sp)
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(18.dp))
+            Text(if (register) "Qeydiyyat" else "Xoş gəldiniz", fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onBackground)
+            Text(
+                if (register) "cografiya.org hesabı yaradın" else "Davam etmək üçün daxil olun",
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, letterSpacing = 1.sp,
+            )
+            Spacer(Modifier.height(22.dp))
 
             val fieldShape = RoundedCornerShape(28.dp)
             val fieldColors = OutlinedTextFieldDefaults.colors(
@@ -103,17 +164,39 @@ fun LoginScreen(vm: AppViewModel) {
                 unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                 focusedBorderColor = BlueA, unfocusedBorderColor = Color.Transparent,
             )
+            val fm = Modifier.fillMaxWidth().shadow(6.dp, fieldShape)
+
+            if (register) {
+                OutlinedTextField(
+                    value = name, onValueChange = { name = it; msg = null }, placeholder = { Text("Ad və soyad") },
+                    leadingIcon = { Icon(Icons.Filled.Person, null) }, singleLine = true, shape = fieldShape, colors = fieldColors, modifier = fm,
+                )
+                Spacer(Modifier.height(12.dp))
+            }
             OutlinedTextField(
-                value = user, onValueChange = { user = it; error = null },
-                placeholder = { Text("İstifadəçi adı və ya e-poçt") },
-                leadingIcon = { Icon(Icons.Filled.Person, null) },
-                singleLine = true, shape = fieldShape, colors = fieldColors,
-                modifier = Modifier.fillMaxWidth().shadow(6.dp, fieldShape),
+                value = email, onValueChange = { email = it; msg = null }, placeholder = { Text("E-poçt") },
+                leadingIcon = { Icon(Icons.Filled.Email, null) }, singleLine = true, shape = fieldShape, colors = fieldColors,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), modifier = fm,
             )
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(12.dp))
+            if (register) {
+                Box(fm) {
+                    OutlinedTextField(
+                        value = grade, onValueChange = {}, readOnly = true, placeholder = { Text("Sinif / hədəf") },
+                        leadingIcon = { Icon(Icons.Filled.School, null) }, trailingIcon = { Icon(Icons.Filled.ArrowDropDown, null) },
+                        singleLine = true, shape = fieldShape, colors = fieldColors, modifier = Modifier.fillMaxWidth(),
+                    )
+                    Box(Modifier.matchParentSize().clip(fieldShape).clickable { gradeOpen = true })
+                    DropdownMenu(expanded = gradeOpen, onDismissRequest = { gradeOpen = false }) {
+                        SupabaseAuth.GRADES.forEach { g ->
+                            DropdownMenuItem(text = { Text(g) }, onClick = { grade = g; gradeOpen = false; msg = null })
+                        }
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+            }
             OutlinedTextField(
-                value = pass, onValueChange = { pass = it; error = null },
-                placeholder = { Text("Parol") },
+                value = pass, onValueChange = { pass = it; msg = null }, placeholder = { Text(if (register) "Parol (ən azı 8 simvol)" else "Parol") },
                 leadingIcon = { Icon(Icons.Filled.Lock, null) },
                 trailingIcon = {
                     IconButton(onClick = { show = !show }) {
@@ -122,62 +205,77 @@ fun LoginScreen(vm: AppViewModel) {
                 },
                 visualTransformation = if (show) VisualTransformation.None else PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                singleLine = true, shape = fieldShape, colors = fieldColors,
-                modifier = Modifier.fillMaxWidth().shadow(6.dp, fieldShape),
+                singleLine = true, shape = fieldShape, colors = fieldColors, modifier = fm,
             )
-            error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp).align(Alignment.Start)) }
+            if (register) {
+                Spacer(Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = pass2, onValueChange = { pass2 = it; msg = null }, placeholder = { Text("Parolu təkrarlayın") },
+                    leadingIcon = { Icon(Icons.Filled.Lock, null) },
+                    visualTransformation = if (show) VisualTransformation.None else PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    singleLine = true, shape = fieldShape, colors = fieldColors, modifier = fm,
+                )
+            }
+            msg?.let {
+                Text(
+                    it, style = MaterialTheme.typography.bodySmall,
+                    color = if (msgOk) Color(0xFF15803D) else MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(top = 8.dp).align(Alignment.Start),
+                )
+            }
 
-            Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = keep, onCheckedChange = { keep = it }, colors = CheckboxDefaults.colors(checkedColor = BlueA))
                 Text("Məni xatırla", style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.weight(1f))
-                Text("Parolu unutmusunuz?", color = BlueA, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.clickable(onClick = soon))
+                if (!register) {
+                    Text("Parolu unutmusunuz?", color = BlueA, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.clickable(enabled = !busy) { forgot() })
+                }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(10.dp))
 
             val btnShape = RoundedCornerShape(30.dp)
             Box(
                 Modifier.fillMaxWidth().height(58.dp).shadow(12.dp, btnShape, ambientColor = BlueA, spotColor = BlueA)
-                    .clip(btnShape).background(Brush.horizontalGradient(listOf(BlueA, BlueB)))
-                    .clickable {
-                        if (user.isBlank() || pass.isBlank()) error = "İstifadəçi adı və parolu daxil edin"
-                        else vm.enter(user.trim(), keep)
-                    },
+                    .clip(btnShape).background(Brush.horizontalGradient(listOf(BlueA, BlueB)).let { if (busy) Brush.horizontalGradient(listOf(BlueA.copy(alpha = 0.6f), BlueB.copy(alpha = 0.6f))) else it })
+                    .clickable(enabled = !busy) { submit() },
                 contentAlignment = Alignment.Center,
             ) {
-                Text("Daxil ol", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                Box(Modifier.align(Alignment.CenterEnd).padding(end = 10.dp).size(38.dp).background(Color.White.copy(alpha = 0.2f), CircleShape), contentAlignment = Alignment.Center) {
+                Text(
+                    if (busy) "Gözləyin…" else if (register) "Qeydiyyatdan keç" else "Daxil ol",
+                    color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+                )
+                if (!busy) Box(Modifier.align(Alignment.CenterEnd).padding(end = 10.dp).size(38.dp).background(Color.White.copy(alpha = 0.2f), CircleShape), contentAlignment = Alignment.Center) {
                     Icon(Icons.Filled.ArrowForward, null, tint = Color.White)
                 }
             }
 
-            Spacer(Modifier.height(22.dp))
+            Spacer(Modifier.height(14.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                HorizontalDivider(Modifier.weight(1f), color = BlueA.copy(alpha = 0.5f))
-                Text("  VƏ YA BUNLARLA DAVAM ET  ", fontSize = 11.sp, letterSpacing = 2.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                HorizontalDivider(Modifier.weight(1f), color = BlueA.copy(alpha = 0.5f))
-            }
-            Spacer(Modifier.height(16.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                listOf("G" to Color(0xFFDB4437), "D" to Color(0xFF5865F2), "f" to Color(0xFF1877F2)).forEach { (t, c) ->
-                    Box(
-                        Modifier.size(width = 74.dp, height = 62.dp).shadow(6.dp, RoundedCornerShape(20.dp))
-                            .background(MaterialTheme.colorScheme.surfaceContainerLowest, RoundedCornerShape(20.dp))
-                            .clickable(onClick = soon),
-                        contentAlignment = Alignment.Center,
-                    ) { Text(t, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = c) }
-                }
+                Text(if (register) "Hesabınız var? " else "Hesabınız yoxdur? ", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    if (register) "Daxil olun" else "Qeydiyyatdan keçin", color = BlueA, fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.clickable(enabled = !busy) { register = !register; msg = null },
+                )
             }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(16.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                HorizontalDivider(Modifier.weight(1f), color = BlueA.copy(alpha = 0.5f))
+                Text("  VƏ YA  ", fontSize = 11.sp, letterSpacing = 2.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                HorizontalDivider(Modifier.weight(1f), color = BlueA.copy(alpha = 0.5f))
+            }
+            Spacer(Modifier.height(14.dp))
             OutlinedButton(
-                onClick = { vm.enter(null, true) },
+                onClick = { vm.enter(null, true) }, enabled = !busy,
                 shape = btnShape, border = BorderStroke(1.5.dp, BlueA),
                 modifier = Modifier.fillMaxWidth().height(52.dp),
             ) { Text("Qeydiyyatsız davam et", color = BlueA, fontWeight = FontWeight.Bold) }
 
-            Spacer(Modifier.height(22.dp))
+            Spacer(Modifier.height(20.dp))
             Text("ÖYRƏN  •  TƏKRARLA  •  KƏŞF ET", fontSize = 11.sp, letterSpacing = 2.sp, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
