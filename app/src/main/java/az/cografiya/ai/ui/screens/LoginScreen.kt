@@ -45,8 +45,8 @@ import az.cografiya.ai.AppViewModel
 import az.cografiya.ai.data.SupabaseAuth
 import kotlinx.coroutines.launch
 
-private val BlueA = Color(0xFF3B82F6)
-private val BlueB = Color(0xFF1D4ED8)
+internal val BlueA = Color(0xFF3B82F6)
+internal val BlueB = Color(0xFF1D4ED8)
 
 /**
  * Giriş / qeydiyyat ekranı. Hesablar cografiya.org ilə eynidir (Supabase Auth, e-poçt + parol).
