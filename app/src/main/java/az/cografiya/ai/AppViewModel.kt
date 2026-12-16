@@ -34,6 +34,7 @@ data class Session(
     val index: Int = 0,
     val chosen: Map<Int, Int> = emptyMap(),
     val startedAt: Long = System.currentTimeMillis(),
+    val code: String = "",               // testin qısa kodu (KSQ, BSQ 1...)
 ) {
     val current: Question get() = questions[index]
     val isLast: Boolean get() = index == questions.lastIndex
@@ -132,14 +133,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ---------- Test sessiyası ----------
-    private fun begin(title: String, testId: String?, qs: List<Question>, instant: Boolean, timeSec: Int): Boolean {
+    private fun begin(title: String, testId: String?, qs: List<Question>, instant: Boolean, timeSec: Int, code: String = ""): Boolean {
         if (qs.isEmpty()) return false
-        _session.value = Session(title, testId, qs, instant, timeSec)
+        _session.value = Session(title, testId, qs, instant, timeSec, code = code)
         return true
     }
 
     fun startTest(test: TestDef, instant: Boolean, timed: Boolean): Boolean =
-        begin(test.title, test.id, test.questions, instant, TestEngine.timeLimit(test, test.questions.size, timed))
+        begin(test.title, test.id, test.questions, instant, TestEngine.timeLimit(test, test.questions.size, timed), test.code)
 
     /** "Sürətli 10 sual": hədəf (MİQ/KSQ/BSQ) üzrə təsadüfi 10 sual. */
     fun startQuick(count: Int = 10): Boolean {
@@ -169,8 +170,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun choose(option: Int) = _session.update { s ->
         if (s == null || (s.instant && s.chosen.containsKey(s.index))) s
+        else if (!s.instant && s.chosen[s.index] == option) s.copy(chosen = s.chosen - s.index)   // imtahan rejimi: eyni variantı təkrar basmaq seçimi ləğv edir
         else s.copy(chosen = s.chosen + (s.index to option))
     }
+
+    fun goTo(i: Int) = _session.update { s -> if (s != null && i in s.questions.indices) s.copy(index = i) else s }
 
     fun previous() = _session.update { s -> if (s != null && s.index > 0) s.copy(index = s.index - 1) else s }
 
