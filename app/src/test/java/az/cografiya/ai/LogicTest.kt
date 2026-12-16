@@ -147,7 +147,7 @@ class AssetsTest {
         assertEquals(kb.topics.size, kb.topics.map { it.id }.distinct().size)
     }
 
-    /** Oflayn xəritələr: assets/maps/*.html mövcuddur, istinad etdiyi yerli fayllar yerindədir, xarici ünvan yoxdur. */
+    /** Oflayn xəritələr: assets/maps qovluğundakı html faylları mövcuddur, istinad etdiyi yerli fayllar yerindədir, xarici ünvan yoxdur. */
     @Test fun offlineMapsAreSelfContained() {
         val maps = AppJson.decodeFromString<MapsFile>(read("maps.json")).items
         assertTrue(maps.isNotEmpty())
