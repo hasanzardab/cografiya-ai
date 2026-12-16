@@ -8,7 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Quiz
-import androidx.compose.material.icons.filled.SmartToy
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -29,11 +29,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import az.cografiya.ai.AppViewModel
-import az.cografiya.ai.ui.components.AskSheetHost
 import az.cografiya.ai.ui.components.LoadingBox
 import az.cografiya.ai.ui.screens.HomeScreen
 import az.cografiya.ai.ui.screens.KnowledgeScreen
-import az.cografiya.ai.ui.screens.MentorScreen
+import az.cografiya.ai.ui.screens.MapViewerScreen
+import az.cografiya.ai.ui.screens.MapsScreen
 import az.cografiya.ai.ui.screens.MistakesScreen
 import az.cografiya.ai.ui.screens.ResultScreen
 import az.cografiya.ai.ui.screens.RunnerScreen
@@ -47,7 +47,7 @@ private val TABS = listOf(
     Tab("home", "Ana səhifə", Icons.Filled.Home),
     Tab("tests", "Testlər", Icons.Filled.Quiz),
     Tab("knowledge", "Məlumat", Icons.Filled.MenuBook),
-    Tab("mentor", "AI Mentor", Icons.Filled.SmartToy),
+    Tab("maps", "Xəritələr", Icons.Filled.Map),
 )
 
 @Composable
@@ -130,12 +130,9 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                 )
             }
             composable("knowledge") { KnowledgeScreen(vm, onOpen = ::openTopic) }
-            composable("mentor") {
-                MentorScreen(
-                    vm,
-                    onMakeTest = { cat -> go(vm.startCategoryQuiz(cat, 10)) },
-                    onOpenTopic = ::openTopic,
-                )
+            composable("maps") { MapsScreen(vm, onOpen = { id -> nav.navigate("map/${Uri.encode(id)}") }) }
+            composable("map/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { e ->
+                MapViewerScreen(vm, Uri.decode(e.arguments?.getString("id").orEmpty()), onBack = { nav.popBackStack() })
             }
             composable("run") {
                 RunnerScreen(
@@ -171,11 +168,4 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
             }
         }
     }
-
-    // Test və oxu ekranlarından açılan kontekstli sual paneli (hər yerdə eyni)
-    AskSheetHost(
-        vm,
-        onMakeTest = { cat -> vm.closePanel(); go(vm.startCategoryQuiz(cat, 10)) },
-        onOpenTopic = { id -> vm.closePanel(); openTopic(id) },
-    )
 }

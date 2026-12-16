@@ -20,7 +20,8 @@ class AppRepository(private val context: Context) {
         val tests = AppJson.decodeFromString<TestsFile>(read("tests.json")).tests
         val kb = AppJson.decodeFromString<KnowledgeFile>(read("knowledge.json"))
         val facts = runCatching { AppJson.decodeFromString<FactsFile>(read("facts.json")).items }.getOrDefault(emptyList())
-        Content(tests, kb.categories, kb.topics, facts)
+        val maps = runCatching { AppJson.decodeFromString<MapsFile>(read("maps.json")).items }.getOrDefault(emptyList())
+        Content(tests, kb.categories, kb.topics, facts, maps)
     }
 
     fun update(transform: (UserState) -> UserState) {

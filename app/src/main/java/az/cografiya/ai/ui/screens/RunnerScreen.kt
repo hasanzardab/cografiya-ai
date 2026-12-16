@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -20,9 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
-import az.cografiya.ai.logic.AiPrompts
 import az.cografiya.ai.logic.Txt
-import az.cografiya.ai.ui.components.ExplainCard
 import az.cografiya.ai.ui.components.FigureViewer
 import az.cografiya.ai.ui.components.MdText
 import az.cografiya.ai.ui.components.formatClock
@@ -80,11 +77,6 @@ fun RunnerScreen(vm: AppViewModel, onFinished: (String) -> Unit, onExit: () -> U
                     if (session.timeSec > 0) {
                         Text(formatClock(left), fontWeight = FontWeight.Bold, color = if (left < 60) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
                     }
-                    if (session.instant) {
-                        IconButton(onClick = { vm.openPanel(vm.questionPanel(q, chosen, revealed)) }) {
-                            Icon(Icons.Filled.AutoAwesome, "AI-yə soruş", tint = MaterialTheme.colorScheme.primary)
-                        }
-                    }
                 },
             )
         },
@@ -122,13 +114,14 @@ fun RunnerScreen(vm: AppViewModel, onFinished: (String) -> Unit, onExit: () -> U
                 OptionCard(Txt.optionLabel(i), opt, state, enabled = !revealed) { vm.choose(i) }
             }
             if (revealed) {
-                val explain = remember(q.id) { vm.newSession() }
-                ExplainCard(
-                    staticExplanation = q.explanation,
-                    session = explain,
-                    onAskAi = { explain.ask(AiPrompts.explainRequest(q, chosen), AiPrompts.questionContext(q, chosen, true), category = q.topic) },
-                    onMore = { vm.openPanel(vm.questionPanel(q, chosen, true)) },
-                )
+                q.explanation?.takeIf { it.isNotBlank() }?.let { ex ->
+                    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("İzah", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                            MdText(ex, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                        }
+                    }
+                }
             }
         }
     }

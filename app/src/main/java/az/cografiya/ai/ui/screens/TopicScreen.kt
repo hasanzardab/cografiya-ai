@@ -20,10 +20,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
-import az.cografiya.ai.PanelContext
 import az.cografiya.ai.data.Block
 import az.cografiya.ai.data.Topic
-import az.cografiya.ai.logic.AiPrompts
 import az.cografiya.ai.ui.components.MdText
 import coil.compose.AsyncImage
 
@@ -68,19 +66,6 @@ fun TopicScreen(vm: AppViewModel, topicId: String, onBack: () -> Unit, onQuiz: (
             Surface(tonalElevation = 3.dp) {
                 Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilledTonalButton(onClick = { onQuiz(topic.category) }, modifier = Modifier.weight(1f)) { Text("5 sual yoxla") }
-                    Button(
-                        onClick = {
-                            vm.openPanel(
-                                PanelContext(
-                                    label = "Mövzu kontekstdədir: ${topic.title}",
-                                    context = AiPrompts.topicContext(topic),
-                                    topicId = topic.id, category = topic.category,
-                                    suggestions = listOf("Bu mövzunu qısa xülasə et", "Əsas terminləri izah et", "İmtahanda nə çıxa bilər?"),
-                                ),
-                            )
-                        },
-                        modifier = Modifier.weight(1f),
-                    ) { Text("AI-yə soruş") }
                 }
             }
         },

@@ -18,7 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -52,8 +51,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import az.cografiya.ai.ai.ChatSession
-import az.cografiya.ai.ai.UiMsg
 import az.cografiya.ai.data.Figure
 import az.cografiya.ai.logic.Txt
 import coil.compose.AsyncImage
@@ -145,96 +142,6 @@ fun FigureViewer(figure: Figure, modifier: Modifier = Modifier) {
                 IconButton(onClick = { open = false }, modifier = Modifier.align(Alignment.TopEnd).padding(12.dp)) {
                     Icon(Icons.Filled.Close, contentDescription = "Bağla", tint = Color.White)
                 }
-            }
-        }
-    }
-}
-
-@Composable
-fun TypingDots() {
-    Text("Yazır…", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-}
-
-/** Söhbət balonu. AI cavabının altında: "Bu mövzudan test yarat" və "Məlumat bazasında aç". */
-@Composable
-fun MessageBubble(
-    msg: UiMsg,
-    modifier: Modifier = Modifier,
-    onMakeTest: ((String) -> Unit)? = null,       // category
-    onOpenTopic: ((String) -> Unit)? = null,      // topicId
-    onRelated: ((String) -> Unit)? = null,        // əlaqəli mövzu başlığı üzrə yeni sual
-) {
-    val isUser = msg.role == "user"
-    Column(modifier.fillMaxWidth(), horizontalAlignment = if (isUser) Alignment.End else Alignment.Start) {
-        Surface(
-            shape = MaterialTheme.shapes.large,
-            color = if (isUser) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
-            contentColor = if (isUser) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-            tonalElevation = if (isUser) 0.dp else 1.dp,
-            modifier = Modifier.widthIn(max = 320.dp),
-        ) {
-            Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
-                if (msg.text.isEmpty() && msg.streaming) TypingDots() else MdText(msg.text)
-                if (msg.offline) {
-                    Text("Oflayn cavab", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary, modifier = Modifier.padding(top = 4.dp))
-                }
-            }
-        }
-        if (!isUser && !msg.streaming && msg.text.isNotBlank()) {
-            Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (msg.category != null && onMakeTest != null) {
-                    Button(onClick = { onMakeTest(msg.category) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 4.dp)) {
-                        Text("Bu mövzudan test yarat", style = MaterialTheme.typography.labelMedium)
-                    }
-                }
-                if (msg.topicId != null && onOpenTopic != null) {
-                    OutlinedButton(onClick = { onOpenTopic(msg.topicId) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 4.dp)) {
-                        Text("Məlumat bazasında aç", style = MaterialTheme.typography.labelMedium)
-                    }
-                }
-            }
-            if (msg.related.isNotEmpty() && onRelated != null) {
-                LazyRow(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    items(msg.related) { r ->
-                        androidx.compose.material3.AssistChip(onClick = { onRelated(r) }, label = { Text(r, maxLines = 1) })
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** Cavabdan sonra açılan "Niyə belədir? (AI)" kartı. */
-@Composable
-fun ExplainCard(
-    staticExplanation: String?,
-    session: ChatSession,
-    onAskAi: () -> Unit,
-    onMore: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val msgs by session.msgs.collectAsStateWithLifecycle()
-    val answer = msgs.lastOrNull { it.role == "assistant" }
-    Card(
-        modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-    ) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Filled.AutoAwesome, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
-                Text("Niyə belədir? (AI)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-            }
-            if (!staticExplanation.isNullOrBlank()) MdText(staticExplanation, color = MaterialTheme.colorScheme.onPrimaryContainer)
-            if (answer == null) {
-                Button(onClick = onAskAi) { Text("AI ilə ətraflı izah et") }
-            } else {
-                Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
-                    Column(Modifier.padding(12.dp).fillMaxWidth()) {
-                        if (answer.text.isEmpty() && answer.streaming) TypingDots() else MdText(answer.text)
-                        if (answer.offline) Text("Oflayn cavab", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
-                    }
-                }
-                OutlinedButton(onClick = onMore) { Text("Daha çox soruş") }
             }
         }
     }

@@ -1,7 +1,5 @@
 package az.cografiya.ai
 
-import az.cografiya.ai.ai.AiEvent
-import az.cografiya.ai.ai.AiStream
 import az.cografiya.ai.data.AnswerRecord
 import az.cografiya.ai.data.AppJson
 import az.cografiya.ai.data.Block
@@ -12,9 +10,7 @@ import az.cografiya.ai.data.TestDef
 import az.cografiya.ai.data.TestResult
 import az.cografiya.ai.data.TestsFile
 import az.cografiya.ai.data.Topic
-import az.cografiya.ai.logic.AiPrompts
 import az.cografiya.ai.logic.Analytics
-import az.cografiya.ai.logic.LocalAi
 import az.cografiya.ai.logic.TestEngine
 import az.cografiya.ai.logic.Txt
 import org.junit.Assert.assertEquals
@@ -122,62 +118,6 @@ class TestEngineTest {
 class TextAndPromptTest {
     @Test fun splitBold() {
         assertEquals(listOf("a " to false, "b" to true, " c" to false), Txt.splitBold("a **b** c"))
-    }
-
-    @Test fun composeKeepsMessageUnderServerLimit() {
-        val long = "x".repeat(5000)
-        val msg = AiPrompts.compose(long, "Niyə belədir?")
-        assertTrue(msg.length <= 1200)
-        assertTrue(msg.endsWith("Niyə belədir?"))
-    }
-
-    @Test fun questionContextMarksChoiceAndAnswer() {
-        val ctx = AiPrompts.questionContext(q("a", answer = 2), chosen = 0, revealed = true)
-        assertTrue(ctx.contains("[Şagirdin seçimi] A"))
-        assertTrue(ctx.contains("[Düzgün cavab] C"))
-        assertFalse(AiPrompts.questionContext(q("a"), null, false).contains("Düzgün cavab"))
-    }
-}
-
-class AiStreamTest {
-    @Test fun parsesDeltaAndDone() {
-        assertEquals(AiEvent.Delta("Salam"), AiStream.parseLine("""data: {"t":"d","x":"Salam"}"""))
-        assertEquals(AiEvent.Done, AiStream.parseLine("""data: {"t":"done"}"""))
-    }
-
-    @Test fun parsesMetaRelated() {
-        val e = AiStream.parseLine("""data: {"t":"meta","sources":[],"related":["Litosfer","Relyef"]}""")
-        assertEquals(AiEvent.Related(listOf("Litosfer", "Relyef")), e)
-    }
-
-    @Test fun parsesErrorAndIgnoresNoise() {
-        assertEquals(AiEvent.Error("xəta"), AiStream.parseLine("""data: {"t":"err","x":"xəta"}"""))
-        assertNull(AiStream.parseLine(": ping"))
-        assertNull(AiStream.parseLine("data: not-json"))
-    }
-
-    @Test fun errorMessageFromServerBody() {
-        assertEquals("Çox tez-tez sual verirsiniz.", AiStream.errorMessage("""{"error":"Çox tez-tez sual verirsiniz."}""", 429))
-        assertTrue(AiStream.errorMessage(null, 429).contains("məşğul"))
-    }
-}
-
-class LocalAiTest {
-    private val topics = listOf(
-        Topic("saat", "Saat qurşaqları", blocks = listOf(Block("p", text = "Yer kürəsi 24 saat ərzində öz oxu ətrafında fırlanır və 24 saat qurşağı əmələ gəlir."))),
-        Topic("suxur", "Süxurlar", blocks = listOf(Block("p", text = "Maqmatik, çökmə və metamorfik süxurlar mənşəyinə görə fərqlənir."))),
-    )
-
-    @Test fun findsBestTopicDespiteSuffixes() {
-        val ai = LocalAi(topics)
-        assertEquals("saat", ai.bestTopicId("saat qurşağı necə yaranır?"))
-        assertEquals("suxur", ai.bestTopicId("Süxurların növləri"))
-    }
-
-    @Test fun answersOfflineAndHandlesNoMatch() {
-        val ai = LocalAi(topics)
-        assertTrue(ai.answer("maqmatik süxur nədir").text.contains("Oflayn"))
-        assertNull(ai.answer("zzzz qqqq").topicId)
     }
 }
 

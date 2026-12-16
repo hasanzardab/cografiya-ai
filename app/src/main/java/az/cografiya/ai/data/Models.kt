@@ -105,9 +105,6 @@ data class MistakeEntry(
 )
 
 @Serializable
-data class ChatMessage(val role: String, val text: String, val ts: Long = 0L, val topicId: String? = null)
-
-@Serializable
 data class UserState(
     val goal: String = "MİQ",
     val results: List<TestResult> = emptyList(),
@@ -115,7 +112,6 @@ data class UserState(
     val activeDays: List<String> = emptyList(),      // ISO tarixlər (yyyy-MM-dd)
     val readProgress: Map<String, Float> = emptyMap(),
     val fontScale: Float = 1f,
-    val chat: List<ChatMessage> = emptyList(),
     val entered: Boolean = false,                    // giriş ekranı keçilib (qonaq və ya «məni xatırla»)
     val username: String = "",
     val email: String = "",                          // Supabase hesabı (boşdursa qonaq)
@@ -123,6 +119,22 @@ data class UserState(
     val darkMode: Boolean? = null,                   // null = sistem
     val lastTopicId: String = "",                    // «Davam et» kartı üçün son oxunan mövzu
 )
+
+// ---------- Xəritələr (assets/maps.json, cografiya.org ilə eyni format) ----------
+/** url = saytın interaktiv xəritə səhifəsi (nisbi); src = birbaşa şəkil ünvanı (varsa baxış/yükləmə/paylaşma şəkil üzərindən işləyir). */
+@Serializable
+data class MapItem(
+    val id: String,
+    val title: String,
+    val description: String = "",
+    val tag: String = "",
+    val url: String? = null,
+    val src: String? = null,
+    val icon: String = "",
+)
+
+@Serializable
+data class MapsFile(val items: List<MapItem> = emptyList())
 
 // ---------- Günün faktı (assets/facts.json, cografiya.org ilə eyni siyahı) ----------
 @Serializable
@@ -132,7 +144,7 @@ data class Fact(val id: String = "", val tag: String = "", val text: String, val
 data class FactsFile(val items: List<Fact> = emptyList())
 
 /** Yüklənmiş məzmun + sürətli axtarış indeksləri. */
-class Content(val tests: List<TestDef>, val categories: List<Category>, val topics: List<Topic>, val facts: List<Fact> = emptyList()) {
+class Content(val tests: List<TestDef>, val categories: List<Category>, val topics: List<Topic>, val facts: List<Fact> = emptyList(), val maps: List<MapItem> = emptyList()) {
     val questionIndex: Map<String, Question> = tests.flatMap { it.questions }.associateBy { it.id }
     val allQuestions: List<Question> = tests.flatMap { it.questions }
     val topicById: Map<String, Topic> = topics.associateBy { it.id }

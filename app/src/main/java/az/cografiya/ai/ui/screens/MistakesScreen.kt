@@ -53,7 +53,6 @@ fun MistakesScreen(vm: AppViewModel, onBack: () -> Unit, onStart: () -> Unit) {
                         MdText(q.text, style = MaterialTheme.typography.titleSmall)
                         Text("Düzgün cavab: ${Txt.optionLabel(q.answer)}) ${q.options[q.answer]}", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                         q.explanation?.let { MdText(it, style = MaterialTheme.typography.bodySmall) }
-                        TextButton(onClick = { vm.openPanel(vm.questionPanel(q, null, true)) }) { Text("AI-yə soruş") }
                     }
                 }
             }

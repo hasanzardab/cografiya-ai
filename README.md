@@ -1,6 +1,6 @@
 # Coğrafiya AI (Android · Kotlin · Compose · Material 3)
 
-KSQ / BSQ / MİQ və məktəb coğrafiyası üzrə test, məlumat bazası və AI Mentor tətbiqi.
+KSQ / BSQ / MİQ və məktəb coğrafiyası üzrə test, məlumat bazası və xəritələr tətbiqi.
 
 ## Qovluq strukturu
 ```

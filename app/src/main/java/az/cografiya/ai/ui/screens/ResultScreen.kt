@@ -129,7 +129,6 @@ fun ResultScreen(vm: AppViewModel, resultId: String, onHome: () -> Unit, onRetry
                     }
                     Text("Düzgün cavab: ${Txt.optionLabel(q.answer)}) ${q.options[q.answer]}", color = Ok, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                     q.explanation?.let { MdText(it, style = MaterialTheme.typography.bodySmall) }
-                    TextButton(onClick = { vm.openPanel(vm.questionPanel(q, a.chosen, true)) }) { Text("Niyə belədir? (AI)") }
                 }
             }
             item { Spacer(Modifier.height(12.dp)) }

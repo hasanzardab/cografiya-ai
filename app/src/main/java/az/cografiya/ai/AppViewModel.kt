@@ -3,19 +3,12 @@ package az.cografiya.ai
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import az.cografiya.ai.ai.AiClient
-import az.cografiya.ai.ai.ChatSession
-import az.cografiya.ai.ai.RemoteAiClient
-import az.cografiya.ai.ai.UiMsg
 import az.cografiya.ai.data.AppRepository
-import az.cografiya.ai.data.ChatMessage
 import az.cografiya.ai.data.Content
 import az.cografiya.ai.data.Question
 import az.cografiya.ai.data.TestDef
 import az.cografiya.ai.data.UserState
-import az.cografiya.ai.logic.AiPrompts
 import az.cografiya.ai.logic.Analytics
-import az.cografiya.ai.logic.LocalAi
 import az.cografiya.ai.logic.TestEngine
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -40,15 +33,6 @@ data class Session(
     val isLast: Boolean get() = index == questions.lastIndex
 }
 
-/** Kontekstli sual panelinin konteksti (sual, seçilmiş variant, mövzu...). */
-data class PanelContext(
-    val label: String,
-    val context: String,
-    val topicId: String? = null,
-    val category: String? = null,
-    val suggestions: List<String> = emptyList(),
-)
-
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = AppRepository(app)
     val state: StateFlow<UserState> = repo.state
@@ -58,32 +42,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val _loadError = MutableStateFlow<String?>(null)
     val loadError: StateFlow<String?> = _loadError.asStateFlow()
 
-    private val ai: AiClient = RemoteAiClient(BuildConfig.AI_ENDPOINT)
-    private var local: LocalAi? = null
-
-    private fun newSessionInternal(initial: List<UiMsg> = emptyList(), onSettled: (List<UiMsg>) -> Unit = {}) =
-        ChatSession(viewModelScope, ai, { local }, { id -> _content.value?.topicById?.get(id) }, initial, onSettled)
-
-    /** Sətiriçi (məs. izah kartı) üçün müstəqil söhbət. */
-    fun newSession(): ChatSession = newSessionInternal()
-
-    /** AI Mentor tam çat ekranı (yaddaşda saxlanır). */
-    val mentor: ChatSession = newSessionInternal(
-        initial = repo.state.value.chat.mapIndexed { i, m ->
-            UiMsg(i + 1L, m.role, m.text, topicId = m.topicId)
-        },
-        onSettled = { msgs ->
-            val saved = msgs.filter { !it.streaming && it.text.isNotBlank() }.takeLast(40)
-                .map { ChatMessage(it.role, it.text, System.currentTimeMillis(), it.topicId) }
-            repo.update { it.copy(chat = saved) }
-        },
-    )
-
-    /** Test/oxu içində açılan yarım-ekran sual paneli. */
-    val panel: ChatSession = newSessionInternal()
-    private val _panelCtx = MutableStateFlow<PanelContext?>(null)
-    val panelContext: StateFlow<PanelContext?> = _panelCtx.asStateFlow()
-
     private val _session = MutableStateFlow<Session?>(null)
     val session: StateFlow<Session?> = _session.asStateFlow()
 
@@ -91,7 +49,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 val c = repo.loadContent()
-                local = LocalAi(c.topics)
                 _content.value = c
             } catch (e: Exception) {
                 _loadError.value = e.message ?: "Məlumat yüklənmədi"
@@ -200,19 +157,4 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun discardSession() { _session.value = null }
-
-    // ---------- Kontekstli sual paneli ----------
-    fun openPanel(ctx: PanelContext) { panel.clear(); _panelCtx.value = ctx }
-    fun closePanel() { panel.stop(); _panelCtx.value = null }
-    fun askPanel(text: String) {
-        val ctx = _panelCtx.value ?: return
-        panel.ask(text, ctx.context, ctx.topicId, ctx.category)
-    }
-
-    fun questionPanel(q: Question, chosen: Int?, revealed: Boolean) = PanelContext(
-        label = "Sual və ${if (chosen != null && chosen >= 0) "seçdiyin variant" else "variantlar"} kontekstdədir",
-        context = AiPrompts.questionContext(q, chosen, revealed),
-        category = q.topic,
-        suggestions = listOf("Bunu sadə dildə izah et", "Başqa nümunə ver", "Yadda saxlamaq üçün qayda"),
-    )
 }

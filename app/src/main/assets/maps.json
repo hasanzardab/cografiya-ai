@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "id": "vulkanlar",
+      "title": "Dünyanın Vulkanları",
+      "description": "Fəaliyyətdə olan və sönmüş vulkanlar: üzərinə klikləyib məlumat alın.",
+      "tag": "İnteraktiv xəritə",
+      "url": "xerite-vulkanlar.html",
+      "image": "img/maps/vulkan.svg",
+      "icon": "mountain"
+    },
+    {
+      "id": "yataq-xeritesi",
+      "title": "Faydalı Qazıntı Yataqları Xəritəsi",
+      "description": "Azərbaycanın rayonlar üzrə faydalı qazıntı yataqları və Xəzərdəki neft-qaz yataqları.",
+      "tag": "İnteraktiv xəritə",
+      "url": "xerite-az-faydali-qazinti.html",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Caspian_Sea_and_Oil_platform.jpg?width=800",
+      "icon": "pickaxe",
+      "imageFallback": "img/maps/yataq.svg"
+    },
+    {
+      "id": "iqtisadi-anamorfoz",
+      "title": "İqtisadi Rayonların Anamorfoz Xəritəsi",
+      "description": "14 iqtisadi rayon seçilmiş göstəriciyə görə böyüyür və ya kiçilir.",
+      "tag": "İnteraktiv xəritə",
+      "url": "xerite-az-iqtisadi-anamorfoz.html",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Global_population_cartogram.png?width=800",
+      "icon": "chart-pie",
+      "imageFallback": "img/maps/anamorfoz.svg"
+    },
+    {
+      "id": "azerbaycan-xerite",
+      "title": "Azərbaycan - Rayonlar Xəritəsi",
+      "description": "Rayonlara klikləyin: sahə, əhali və coğrafi məlumatlar.",
+      "tag": "İnteraktiv xəritə",
+      "url": "xerite-azerbaycan.html",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Talysh_mountains.jpg?width=800",
+      "icon": "map",
+      "imageFallback": "img/maps/rayonlar.svg"
+    },
+    {
+      "id": "fesiller",
+      "title": "Fəsillər Simulyasiyası",
+      "description": "Yerin Günəş ətrafında hərəkəti və fəsillərin dəyişməsi.",
+      "tag": "Simulyasiya",
+      "url": "simulyasiya-fesiller.html",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/North_season.jpg?width=800",
+      "icon": "sun-snow",
+      "imageFallback": "https://img.cografiya.org/xerite/img/solar/earth.jpg"
+    },
+    {
+      "id": "gunes-sistemi",
+      "title": "Günəş Sistemi",
+      "description": "Planetlərin interaktiv 3D modeli.",
+      "tag": "Simulyasiya",
+      "url": "simulyasiya-gunes-sistemi.html",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Montage_of_Our_Solar_System.jpg?width=800",
+      "icon": "orbit",
+      "imageFallback": "https://img.cografiya.org/xerite/img/solar/saturn.jpg"
+    },
+    {
+      "id": "tutulma",
+      "title": "Günəş və Ay Tutulması",
+      "description": "Tutulmaların necə baş verdiyini izləyin.",
+      "tag": "Simulyasiya",
+      "url": "simulyasiya-tutulma.html",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2024_Total_Solar_Eclipse_Corona.jpg?width=800",
+      "icon": "moon",
+      "imageFallback": "https://img.cografiya.org/xerite/img/solar/moon.jpg"
+    }
+  ]
+}
