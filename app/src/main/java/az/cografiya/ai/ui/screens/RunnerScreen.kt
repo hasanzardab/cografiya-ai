@@ -43,8 +43,6 @@ fun RunnerScreen(vm: AppViewModel, onFinished: (String) -> Unit, onExit: () -> U
     }
     val finish = { done = true; vm.finish(onFinished) }
 
-    BackHandler { confirmExit = true }
-
     var left by remember(session.startedAt) { mutableIntStateOf(session.timeSec) }
     if (session.timeSec > 0) {
         LaunchedEffect(session.startedAt) {
@@ -52,6 +50,14 @@ fun RunnerScreen(vm: AppViewModel, onFinished: (String) -> Unit, onExit: () -> U
             finish()
         }
     }
+
+    // İmtahan rejimi (saytdakı kimi): cavablar yalnız sonda göstərilir
+    if (!session.instant) {
+        ExamRunner(vm, session, left, finish, onExit)
+        return
+    }
+
+    BackHandler { confirmExit = true }
 
     val q = session.current
     val chosen = session.chosen[session.index]
