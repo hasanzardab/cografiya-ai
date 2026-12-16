@@ -687,7 +687,11 @@
       "Qışı quraq keçən mülayim-isti iqlim yarımtipinə rast gəlir"
      ],
      "answer": 2,
-     "topic": "xerite"
+     "topic": "xerite",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual1.png"
+     }
     },
     {
      "id": "miq_q2",
@@ -700,7 +704,11 @@
       "2, 6"
      ],
      "answer": 0,
-     "topic": "xerite"
+     "topic": "xerite",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual2.png"
+     }
     },
     {
      "id": "miq_q3",
@@ -739,7 +747,11 @@
       "2, 5"
      ],
      "answer": 0,
-     "topic": "atmosfer"
+     "topic": "atmosfer",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual5.png"
+     }
     },
     {
      "id": "miq_q6",
@@ -752,7 +764,11 @@
       "I – 2, II – 5"
      ],
      "answer": 0,
-     "topic": "xerite"
+     "topic": "xerite",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual6.png"
+     }
     },
     {
      "id": "miq_q7",
@@ -830,7 +846,11 @@
       "Yay gündönümündə Bakıda günorta vaxtı şaquli dirəyin kölgəsi daha qısa olardı"
      ],
      "answer": 0,
-     "topic": "azerbaycan"
+     "topic": "azerbaycan",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual12.png"
+     }
     },
     {
      "id": "miq_q13",
@@ -856,7 +876,11 @@
       "2, 3, 4"
      ],
      "answer": 0,
-     "topic": "xerite"
+     "topic": "xerite",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual14.png"
+     }
     },
     {
      "id": "miq_q15",
@@ -895,7 +919,11 @@
       "I – 1, II – 2, III – 3, IV – 4"
      ],
      "answer": 1,
-     "topic": "hidrosfer"
+     "topic": "hidrosfer",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual17.png"
+     }
     },
     {
      "id": "miq_q18",
@@ -908,7 +936,11 @@
       "Yerin xəyali oxunun orbit müstəvisinə meylliyi 55° meyilli olsaydı 5 rəqəmi ilə göstərilən ölkədə Günəş zenitdə olardı"
      ],
      "answer": 2,
-     "topic": "umumi"
+     "topic": "umumi",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual18.png"
+     }
     },
     {
      "id": "miq_q19",
@@ -934,7 +966,11 @@
       "1-b, 2-a, 3-c, 4-d"
      ],
      "answer": 0,
-     "topic": "xerite"
+     "topic": "xerite",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual20.png"
+     }
     },
     {
      "id": "miq_q21",
@@ -973,7 +1009,11 @@
       "1-ab, 2-de, 3-cf"
      ],
      "answer": 0,
-     "topic": "xerite"
+     "topic": "xerite",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual23.png"
+     }
     },
     {
      "id": "miq_q24",
@@ -999,7 +1039,11 @@
       "IV və V"
      ],
      "answer": 1,
-     "topic": "atmosfer"
+     "topic": "atmosfer",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual25.png"
+     }
     },
     {
      "id": "miq_q26",
@@ -1051,7 +1095,11 @@
       "1, 4, 5"
      ],
      "answer": 0,
-     "topic": "umumi"
+     "topic": "umumi",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual29.png"
+     }
     },
     {
      "id": "miq_q30",
@@ -1103,7 +1151,11 @@
       "2, 4, 6"
      ],
      "answer": 2,
-     "topic": "umumi"
+     "topic": "umumi",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual33.png"
+     }
     },
     {
      "id": "miq_q34",
@@ -1116,7 +1168,11 @@
       "1-Amundsen, 2-Ross"
      ],
      "answer": 2,
-     "topic": "xerite"
+     "topic": "xerite",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual34.png"
+     }
     },
     {
      "id": "miq_q35",
@@ -1168,7 +1224,11 @@
       "1-e, 2-b, 3-a, 4-c, 5-d"
      ],
      "answer": 2,
-     "topic": "kosmos"
+     "topic": "kosmos",
+     "figure": {
+      "type": "image",
+      "src": "https://img.cografiya.org/miq1/sual38.png"
+     }
     },
     {
      "id": "miq_q39",
