@@ -147,24 +147,19 @@ class AssetsTest {
         assertEquals(kb.topics.size, kb.topics.map { it.id }.distinct().size)
     }
 
-    /** Oflayn xəritələr: assets/maps qovluğundakı html faylları mövcuddur, istinad etdiyi yerli fayllar yerindədir, xarici ünvan yoxdur. */
-    @Test fun offlineMapsAreSelfContained() {
+    /** Xəritələr: id-lər təkrarlanmır; şəkil xəritələrinin faylı assets/maps-də var, keçid xəritələrinin ünvanı yazılıb. */
+    @Test fun mapsAreWellFormed() {
         val maps = AppJson.decodeFromString<MapsFile>(read("maps.json")).items
         assertTrue(maps.isNotEmpty())
         assertEquals("Xəritə id-ləri təkrarlanmamalıdır", maps.size, maps.map { it.id }.distinct().size)
         val root = File("src/main/assets")
-        val ref = Regex("""(?:src|href)=["']([^"'#]+)["']|fetch\(['"]([^'"]+)['"]\)|["'](img/[\w./-]+)["']""")
         maps.forEach { m ->
-            val local = m.local ?: return@forEach
-            val page = File(root, local)
-            assertTrue("${m.id}: $local tapılmadı", page.isFile)
-            val html = page.readText(Charsets.UTF_8)
-            val stripped = html.replace("http://www.w3.org/2000/svg", "")
-            assertFalse("${m.id}: xarici ünvan var (internetsiz işləməz)", Regex("""https?://""").containsMatchIn(stripped))
-            ref.findAll(html).forEach { r ->
-                val rel = r.groupValues.drop(1).first { it.isNotBlank() }
-                if (rel.endsWith(".html") || rel.startsWith("data:") || rel.startsWith("javascript:")) return@forEach
-                assertTrue("${m.id}: $rel tapılmadı", File(page.parentFile, rel).isFile)
+            val src = m.src
+            if (src != null) {
+                val rel = src.removePrefix("file:///android_asset/")
+                assertTrue("${m.id}: $rel tapılmadı", File(root, rel).isFile)
+            } else {
+                assertTrue("${m.id}: url yazılmayıb", !m.url.isNullOrBlank())
             }
         }
     }

@@ -72,6 +72,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             )
         }
     }
+    private val _authMessage = MutableStateFlow<String?>(null)
+    val authMessage: StateFlow<String?> = _authMessage.asStateFlow()
+    fun clearAuthMessage() { _authMessage.value = null }
+
+    /** Google girişindən qayıdan ünvan (az.cografiya.ai://auth-callback?code=...). */
+    fun handleAuthCallback(uri: android.net.Uri) {
+        viewModelScope.launch {
+            az.cografiya.ai.data.SupabaseAuth.completeOAuth(getApplication<Application>(), uri)
+                .onSuccess { (account, remember) -> enter(account, remember) }
+                .onFailure { _authMessage.value = it.message ?: "Google ilə giriş alınmadı." }
+        }
+    }
+
     fun setDarkMode(dark: Boolean?) = repo.update { it.copy(darkMode = dark) }
 
     // ---------- Ayarlar ----------

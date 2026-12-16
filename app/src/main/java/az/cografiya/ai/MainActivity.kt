@@ -1,5 +1,6 @@
 package az.cografiya.ai
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -17,6 +18,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (savedInstanceState == null) handleIntent(intent)
         setContent {
             val st by vm.state.collectAsStateWithLifecycle()
             CografiyaTheme(darkOverride = st.darkMode) {
@@ -24,5 +26,16 @@ class MainActivity : ComponentActivity() {
                 UpdatePrompt()
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIntent(intent)
+    }
+
+    private fun handleIntent(intent: Intent?) {
+        val uri = intent?.data
+        if (az.cografiya.ai.data.SupabaseAuth.isOAuthCallback(uri)) vm.handleAuthCallback(uri!!)
     }
 }

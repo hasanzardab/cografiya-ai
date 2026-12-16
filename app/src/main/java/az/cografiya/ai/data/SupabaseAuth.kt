@@ -1,5 +1,10 @@
 package az.cografiya.ai.data
 
+import android.content.Context
+import android.net.Uri
+import android.util.Base64
+import java.security.MessageDigest
+import java.security.SecureRandom
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
@@ -23,6 +28,9 @@ object SupabaseAuth {
     private const val ANON_KEY = "sb_publishable_GLEkQjz6m-XjYBF4u6lySA_feJMRsU8"
     // E-poçt linkləri (təsdiq, parol yeniləmə) saytda açılır; bu ünvan Supabase Redirect URLs siyahısındadır.
     private const val SITE_URL = "https://cografiya.org/"
+
+    /** Google girişindən sonra Supabase istifadəçini bu ünvana qaytarır (AndroidManifest-də qeydiyyatdadır). */
+    const val OAUTH_REDIRECT = "az.cografiya.ai://auth-callback"
 
     val GRADES = listOf("6-cı sinif", "7-ci sinif", "8-ci sinif", "9-cu sinif", "10-cu sinif", "11-ci sinif", "Abituriyent", "MİQ-ə hazırlaşıram")
 
@@ -55,6 +63,44 @@ object SupabaseAuth {
             throw AuthException("Bu e-poçt ilə artıq qeydiyyatdan keçilib.")
         }
         if (o["access_token"] != null) SignUpResult.SignedIn(account(o, email)) else SignUpResult.ConfirmEmail
+    }.mapNetwork()
+
+    // ---------- Google ilə giriş (OAuth + PKCE) ----------
+    private const val OAUTH_PREFS = "cografiya_oauth"
+
+    /** Brauzerdə açılacaq Google giriş ünvanını qaytarır; PKCE doğrulayıcısını müvəqqəti saxlayır. */
+    fun googleSignInUri(context: Context, remember: Boolean): Uri {
+        val bytes = ByteArray(48).also { SecureRandom().nextBytes(it) }
+        val verifier = Base64.encodeToString(bytes, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
+        val challenge = Base64.encodeToString(
+            MessageDigest.getInstance("SHA-256").digest(verifier.toByteArray(Charsets.US_ASCII)),
+            Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING,
+        )
+        context.getSharedPreferences(OAUTH_PREFS, Context.MODE_PRIVATE).edit()
+            .putString("verifier", verifier).putBoolean("remember", remember).apply()
+        return Uri.parse("$URL_BASE/auth/v1/authorize").buildUpon()
+            .appendQueryParameter("provider", "google")
+            .appendQueryParameter("redirect_to", OAUTH_REDIRECT)
+            .appendQueryParameter("code_challenge", challenge)
+            .appendQueryParameter("code_challenge_method", "s256")
+            .build()
+    }
+
+    fun isOAuthCallback(uri: Uri?): Boolean = uri != null && uri.scheme == "az.cografiya.ai" && uri.host == "auth-callback"
+
+    /** Brauzerdən qayıdan ünvanı emal edir: kodu sessiya ilə dəyişir. İkinci dəyər «Məni xatırla» seçimidir. */
+    suspend fun completeOAuth(context: Context, uri: Uri): Result<Pair<Account, Boolean>> = runCatching {
+        val prefs = context.getSharedPreferences(OAUTH_PREFS, Context.MODE_PRIVATE)
+        val verifier = prefs.getString("verifier", null)
+        val remember = prefs.getBoolean("remember", true)
+        prefs.edit().clear().apply()
+        val err = uri.getQueryParameter("error_description") ?: uri.getQueryParameter("error")
+        if (err != null) throw AuthException("Google ilə giriş alınmadı.")
+        val code = uri.getQueryParameter("code")
+        if (code.isNullOrBlank() || verifier.isNullOrBlank()) throw AuthException("Google ilə giriş alınmadı. Yenidən cəhd edin.")
+        val (status, body) = post("/auth/v1/token?grant_type=pkce", buildJsonObject { put("auth_code", code); put("code_verifier", verifier) })
+        if (status !in 200..299) throw AuthException("Google ilə giriş alınmadı. Yenidən cəhd edin.")
+        account(parse(body), "") to remember
     }.mapNetwork()
 
     suspend fun recover(email: String): Result<Unit> = runCatching {

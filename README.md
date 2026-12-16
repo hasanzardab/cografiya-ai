@@ -10,8 +10,8 @@ app/build.gradle.kts                  AGP 8.5.2, Kotlin 2.0.20, Compose BOM 2024
 app/src/main/AndroidManifest.xml, res/
 app/src/main/assets/tests.json        8 test, 119 sual (cografiya.org-dan)
 app/src/main/assets/knowledge.json    29 mövzu + kateqoriyalar
-app/src/main/assets/maps.json         xəritə siyahısı (local = oflayn səhifənin yolu)
-app/src/main/assets/maps/             11 OFLAYN xəritə/simulyasiya (HTML) + lib/ (three.js, topojson, dünya konturu), data/regions, img/solar
+app/src/main/assets/maps.json         xəritə siyahısı (src = şəkil xəritəsi, url = cografiya.org keçidi)
+app/src/main/assets/maps/             xəritə şəkilləri (JPG), internetsiz açılır
 app/src/main/java/az/cografiya/ai/
   data/    Models.kt, Repository.kt          (JSON modellər, SharedPreferences vəziyyəti)
   logic/   TestEngine, Analytics, AiPrompts, LocalAi, Txt   (təmiz Kotlin, unit test olunur)
@@ -19,7 +19,7 @@ app/src/main/java/az/cografiya/ai/
   ui/      AppNav (4 tab), screens/*, components/* (AskSheet, FigureViewer...)
   AppViewModel.kt, MainActivity.kt
 app/src/test/                          unit testlər (məntiq, SSE parser, assets tamlığı)
-tools/                                 saytın məlumatını assets/-ə çevirən skriptlər (build_assets.py, build_offline_maps.py)
+tools/                                 saytın məlumatını assets/-ə çevirən skriptlər (build_assets.py)
 docs/sample-data/                      JSON format nümunələri (term, table, figure sahələri)
 ```
 
@@ -33,17 +33,20 @@ Lokal: Android Studio ilə aç (wrapper avtomatik yaranır) və ya `gradle assem
 Dəyişmək üçün: GitHub **Variables → AI_ENDPOINT** və ya `-PAI_ENDPOINT=...`. APK-da heç bir gizli açar yoxdur.
 Funksiya IP başına dəqiqədə 12 sual limitlidir; sorğu uğursuz olarsa tətbiq məlumat bazasından **oflayn cavab** verir.
 
-## Oflayn xəritələr
-Xəritələr bölməsindəki bütün xəritə və simulyasiyalar APK-nın içindədir və internetsiz açılır:
-vulkanlar, faydalı qazıntı, iqtisadi anamorfoz, Azərbaycan / Türkiyə / Rusiya / İran / Gürcüstan inzibati xəritələri,
-fəsillər, Günəş sistemi, tutulma. `MapViewerScreen` onları `WebViewAssetLoader` ilə
-`https://appassets.androidplatform.net/assets/maps/...` ünvanında (sanal, şəbəkəsiz) açır; Tailwind/CDN/Supabase/AI çat kimi sayt hissələri çıxarılıb.
-Saytda xəritə dəyişəndə:
+## Xəritələr
+Xəritələr bölməsində yalnız şəkil xəritələri var (`assets/maps/*.jpg`, internetsiz açılır, böyüdülür, Şəkillər qovluğuna yüklənir) və
+**cografiya.org/xeriteler** keçidi (interaktiv xəritə və simulyasiyalar saytda). Yeni xəritə əlavə etmək üçün şəkli `assets/maps/` qovluğuna qoyun və `maps.json`-a yazın:
 ```
-python3 tools/build_offline_maps.py /yol/cografiyaorg-main
+{ "id": "...", "title": "...", "description": "...", "tag": "...", "src": "file:///android_asset/maps/<fayl>.jpg", "icon": "map" }
 ```
-Yeni xəritə əlavə etmək üçün `maps.json`-a `"local": "maps/<fayl>.html"` yazın (skriptdəki siyahıya da əlavə edin). `AssetsTest.offlineMapsAreSelfContained`
-yerli faylların olmasını və heç bir `http(s)://` istinadı qalmamasını yoxlayır.
+`AssetsTest.mapsAreWellFormed` id-lərin təkrarlanmadığını və faylların yerində olduğunu yoxlayır.
+
+## Google (Gmail) ilə giriş
+Tətbiq Supabase OAuth + PKCE işlədir: «Google (Gmail) ilə davam et» brauzeri açır, giriş bitəndə `az.cografiya.ai://auth-callback` ünvanı ilə tətbiqə qayıdır.
+Bunun işləməsi üçün bir dəfə (Supabase panelində):
+1. **Authentication → Providers → Google** aç, Google Cloud Console-da yaratdığın OAuth *Web* client-in Client ID və Secret-ini yaz.
+   Google tərəfdə *Authorized redirect URI*: `https://rhdfijmephdocxksfsix.supabase.co/auth/v1/callback`
+2. **Authentication → URL Configuration → Redirect URLs** siyahısına əlavə et: `az.cografiya.ai://auth-callback`
 
 ## Məlumatı yeniləmək
 ```

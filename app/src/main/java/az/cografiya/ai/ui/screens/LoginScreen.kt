@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,6 +36,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -42,6 +46,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import az.cografiya.ai.AppViewModel
+import az.cografiya.ai.R
+import az.cografiya.ai.ui.components.GeoBackdrop
+import android.content.Intent
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
 import az.cografiya.ai.data.SupabaseAuth
 import kotlinx.coroutines.launch
 
@@ -49,12 +59,14 @@ internal val BlueA = Color(0xFF3B82F6)
 internal val BlueB = Color(0xFF1D4ED8)
 
 /**
- * Giriş / qeydiyyat ekranı. Hesablar cografiya.org ilə eynidir (Supabase Auth, e-poçt + parol).
+ * Giriş / qeydiyyat ekranı. Hesablar cografiya.org ilə eynidir (Supabase Auth: e-poçt + parol və ya Google/Gmail).
  * «Qeydiyyatsız davam et» hesabsız, yalnız cihazda işləyir.
  */
 @Composable
 fun LoginScreen(vm: AppViewModel) {
     val scope = rememberCoroutineScope()
+    val ctx = LocalContext.current
+    val authMsg by vm.authMessage.collectAsStateWithLifecycle()
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     var register by rememberSaveable { mutableStateOf(false) }
     var name by rememberSaveable { mutableStateOf("") }
@@ -107,6 +119,15 @@ fun LoginScreen(vm: AppViewModel) {
         }
     }
 
+    LaunchedEffect(authMsg) { authMsg?.let { fail(it); vm.clearAuthMessage() } }
+
+    fun google() {
+        msg = null
+        val uri = SupabaseAuth.googleSignInUri(ctx, keep)
+        runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+            .onFailure { fail("Brauzer tapılmadı. Google ilə giriş üçün brauzer lazımdır.") }
+    }
+
     fun forgot() {
         val mail = email.trim()
         if (mail.isBlank()) return fail("E-poçt ünvanını yazın, sonra yenidən bu düyməyə basın.")
@@ -119,20 +140,8 @@ fun LoginScreen(vm: AppViewModel) {
         }
     }
 
-    Box(
-        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
-            .drawBehind {
-                drawCircle(soft, radius = size.width * 0.45f, center = Offset(0f, 0f))
-                drawCircle(ring, radius = size.width * 0.45f, center = Offset(0f, 0f), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx()))
-                drawCircle(soft, radius = size.width * 0.22f, center = Offset(size.width, size.height * 0.28f))
-                drawCircle(soft, radius = size.width * 0.5f, center = Offset(size.width, size.height))
-            },
-    ) {
-        IconButton(
-            onClick = { vm.setDarkMode(!dark) },
-            modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(12.dp)
-                .shadow(6.dp, RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerLowest, RoundedCornerShape(16.dp)),
-        ) { Icon(if (dark) Icons.Filled.LightMode else Icons.Filled.DarkMode, "Tema") }
+    Box(Modifier.fillMaxSize()) {
+        GeoBackdrop(dark)
 
         Column(
             Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()
@@ -141,14 +150,14 @@ fun LoginScreen(vm: AppViewModel) {
         ) {
             Spacer(Modifier.height(if (register) 8.dp else 32.dp))
             Box(
-                Modifier.size(if (register) 88.dp else 112.dp).shadow(14.dp, RoundedCornerShape(32.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainerLowest, RoundedCornerShape(32.dp)),
+                Modifier.size(if (register) 96.dp else 124.dp).shadow(14.dp, CircleShape)
+                    .background(Color.White, CircleShape).padding(5.dp).clip(CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Box(
-                    Modifier.size(if (register) 56.dp else 72.dp).clip(RoundedCornerShape(22.dp)).background(Brush.linearGradient(listOf(BlueA, BlueB))),
-                    contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Filled.Public, null, tint = Color.White, modifier = Modifier.size(if (register) 34.dp else 44.dp)) }
+                Image(
+                    painter = painterResource(R.drawable.app_logo), contentDescription = "Coğrafiya.org",
+                    contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize(),
+                )
             }
             Spacer(Modifier.height(18.dp))
             Text(if (register) "Qeydiyyat" else "Xoş gəldiniz", fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onBackground)
@@ -269,6 +278,25 @@ fun LoginScreen(vm: AppViewModel) {
                 HorizontalDivider(Modifier.weight(1f), color = BlueA.copy(alpha = 0.5f))
             }
             Spacer(Modifier.height(14.dp))
+            Button(
+                onClick = { google() }, enabled = !busy,
+                shape = btnShape,
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color(0xFF1F2937)),
+                border = BorderStroke(1.dp, Color(0xFFDADCE0)),
+                modifier = Modifier.fillMaxWidth().height(52.dp),
+            ) {
+                Box(Modifier.size(24.dp).background(Color.White, CircleShape), contentAlignment = Alignment.Center) {
+                    Text(
+                        buildAnnotatedString {
+                            withStyle(SpanStyle(color = Color(0xFF4285F4))) { append("G") }
+                        },
+                        fontSize = 20.sp, fontWeight = FontWeight.ExtraBold,
+                    )
+                }
+                Spacer(Modifier.width(10.dp))
+                Text("Google (Gmail) ilə davam et", fontWeight = FontWeight.Bold)
+            }
+            Spacer(Modifier.height(10.dp))
             OutlinedButton(
                 onClick = { vm.enter(null, true) }, enabled = !busy,
                 shape = btnShape, border = BorderStroke(1.5.dp, BlueA),
@@ -278,5 +306,12 @@ fun LoginScreen(vm: AppViewModel) {
             Spacer(Modifier.height(20.dp))
             Text("ÖYRƏN  •  TƏKRARLA  •  KƏŞF ET", fontSize = 11.sp, letterSpacing = 2.sp, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+
+        // Düymə sütunun ÜSTÜNDƏ çəkilməlidir, əks halda toxunuşu sütun tutur və işləmir
+        IconButton(
+            onClick = { vm.setDarkMode(!dark) },
+            modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(12.dp)
+                .shadow(6.dp, RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerLowest, RoundedCornerShape(16.dp)),
+        ) { Icon(if (dark) Icons.Filled.LightMode else Icons.Filled.DarkMode, "Tema") }
     }
 }
