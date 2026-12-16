@@ -7,51 +7,73 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
 import az.cografiya.ai.data.TestDef
+import az.cografiya.ai.logic.TestEngine
 import az.cografiya.ai.ui.components.SectionTitle
 
-/** Test mərkəzi: yığcam test kartları. */
+/** İmtahan portalı (saytdakı quizzes.html kimi): test kartları → giriş səhifəsi → imtahan. */
 @Composable
-fun TestsScreen(vm: AppViewModel, onStart: (TestDef, Boolean, Boolean) -> Unit, onMistakes: () -> Unit) {
+fun TestsScreen(vm: AppViewModel, onOpen: (TestDef) -> Unit, onMistakes: () -> Unit) {
     val content by vm.content.collectAsStateWithLifecycle()
     val st by vm.state.collectAsStateWithLifecycle()
     val c = content ?: return
-    // Rejim, vaxt, çətinlik və növ seçimləri ləğv edildi: həmişə məşq rejimi, vaxtsız, bütün testlər.
-    val practice = true
-    val timed = false
     val tests = c.tests
 
     LazyColumn(
         Modifier.fillMaxSize().statusBarsPadding(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        item {
+            Column {
+                Text("KSQ · BSQ · MİQ", fontSize = 11.sp, letterSpacing = 1.5.sp, fontWeight = FontWeight.Black, color = BlueA)
+                Text("Testlər (${tests.size})", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
+                Text("Rəsmi formatlı testləri vaxtla həll edin.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
         item {
             val open = st.mistakes.count { !it.mastered }
             if (open > 0) OutlinedButton(onClick = onMistakes, modifier = Modifier.fillMaxWidth()) { Text("Səhv dəftəri ($open)") }
         }
-        item { SectionTitle("Testlər (${tests.size})") }
         items(tests, key = { it.id }) { t ->
-            val best = st.results.filter { it.testId == t.id }.maxOfOrNull { it.percent }
-            ElevatedCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        AssistChip(onClick = {}, label = { Text(t.kind, style = MaterialTheme.typography.labelMedium) }, modifier = Modifier.height(28.dp))
-                        AssistChip(onClick = {}, label = { Text(t.level, style = MaterialTheme.typography.labelMedium) }, modifier = Modifier.height(28.dp))
-                        Spacer(Modifier.weight(1f))
-                        Button(
-                            onClick = { onStart(t, practice, timed) },
-                            contentPadding = PaddingValues(horizontal = 18.dp, vertical = 0.dp),
-                            modifier = Modifier.height(36.dp),
-                        ) { Text("Başla") }
+            val mine = st.results.filter { it.testId == t.id }
+            val best = mine.maxByOrNull { it.correct }
+            val passed = mine.any { TestEngine.isPassed(t, it) }
+            ExamCard(Modifier.fillMaxWidth(), onClick = { onOpen(t) }) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        IconTile(testIcon(t))
+                        Column(Modifier.weight(1f)) {
+                            Text("${t.code} · ${t.kind}".uppercase(), fontSize = 10.sp, letterSpacing = 0.8.sp, fontWeight = FontWeight.Black, color = BlueA)
+                            Text(t.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        }
+                        LevelBadge(t.level)
                     }
-                    Text(t.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1)
-                    val min = if (t.timeSec > 0) "${t.timeSec / 60} dəq" else "vaxtsız"
-                    Text("${t.questions.size} sual · $min" + (best?.let { " · ən yaxşı: $it%" } ?: ""), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (t.desc.isNotBlank()) {
+                        Text(t.desc, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        StatTile("${t.questions.size}", "sual", Modifier.weight(1f))
+                        StatTile(limitLabel(t.timeSec), "vaxt", Modifier.weight(1f))
+                        StatTile("${t.passScore}/${t.questions.size}", "keçid balı", Modifier.weight(1f))
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (best != null) {
+                            Text(
+                                (if (passed) "✓ Keçid balı əldə edilib · " else "") + "Ən yaxşı: ${best.correct}/${best.total} · ${mine.size} cəhd",
+                                fontSize = 11.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f),
+                                color = if (passed) Color(0xFF059669) else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        } else Spacer(Modifier.weight(1f))
+                        Text("İmtahana bax →", color = BlueA, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    }
                 }
             }
         }
