@@ -56,6 +56,8 @@ for key, e in exams.items():
             "topic": forced or guess(text + " " + q.get('exp', ''))
         }
         if q.get('exp'): item["explanation"] = latex(q['exp'])
+        if q.get('img'):  # sual şəkli (xəritə/sxem/diaqram) -> tətbiqdə Question.figure
+            item["figure"] = {"type": "image", "src": q['img']}
         qs.append(item)
     tests.append({
         "id": key, "kind": kind, "code": e.get('code', key.upper()), "title": e.get('title', key),
