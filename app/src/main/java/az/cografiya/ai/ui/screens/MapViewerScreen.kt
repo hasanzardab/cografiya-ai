@@ -12,6 +12,8 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
@@ -34,6 +36,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
@@ -45,16 +48,20 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.webkit.WebViewAssetLoader
 import az.cografiya.ai.AppViewModel
 import coil.compose.AsyncImage
 import coil.compose.AsyncImagePainter
 
 private const val SITE = "https://cografiya.org/"
 
+/** assets/ qovluğu bu sanal ünvanda açılır (WebViewAssetLoader): səhifələr internetsiz, eyni mənşədən (fetch/WebGL işləyir) yüklənir. */
+private const val ASSET_HOST = "https://appassets.androidplatform.net/assets/"
+
 private fun fileName(title: String): String =
     title.replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-').ifBlank { "xerite" }
 
-/** Xəritəyə baxış: böyütmək/kiçiltmək, yükləmək, paylaşmaq, brauzerdə açmaq. Şəkil xəritələri (src) və saytın interaktiv xəritələri (url) dəstəklənir. */
+/** Xəritəyə baxış: böyütmək/kiçiltmək, yükləmək, paylaşmaq, brauzerdə açmaq. Şəkil xəritələri (src), tətbiqin içindəki OFLAYN xəritələr (local, assets/maps) və saytın onlayn səhifələri (url) dəstəklənir. */
 @OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -64,7 +71,10 @@ fun MapViewerScreen(vm: AppViewModel, mapId: String, onBack: () -> Unit) {
     if (item == null) { LaunchedEffect(Unit) { onBack() }; return }
     val ctx = LocalContext.current
     val isImage = item.src != null
+    // Oflayn xəritə: tətbiqin içindəki səhifə. Paylaşma/brauzer üçün isə saytın ünvanı saxlanılır.
+    val localPage = item.local?.takeIf { it.isNotBlank() }
     val link = item.src ?: (SITE + item.url.orEmpty().trimStart('/'))
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
 
     var web by remember { mutableStateOf<WebView?>(null) }
     var progress by remember { mutableIntStateOf(0) }
@@ -187,11 +197,21 @@ fun MapViewerScreen(vm: AppViewModel, mapId: String, onBack: () -> Unit) {
                             settings.displayZoomControls = false
                             settings.useWideViewPort = true
                             settings.loadWithOverviewMode = true
-                            webViewClient = WebViewClient()
+                            if (localPage != null) {
+                                val loader = WebViewAssetLoader.Builder()
+                                    .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(c))
+                                    .build()
+                                webViewClient = object : WebViewClient() {
+                                    override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
+                                        loader.shouldInterceptRequest(request.url)
+                                }
+                            } else {
+                                webViewClient = WebViewClient()
+                            }
                             webChromeClient = object : WebChromeClient() {
                                 override fun onProgressChanged(view: WebView?, newProgress: Int) { progress = newProgress }
                             }
-                            loadUrl(link)
+                            loadUrl(if (localPage != null) ASSET_HOST + localPage + (if (dark) "#dark" else "") else link)
                             web = this
                         }
                     },

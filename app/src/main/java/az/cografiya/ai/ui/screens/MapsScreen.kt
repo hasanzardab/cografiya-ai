@@ -42,7 +42,7 @@ fun MapsScreen(vm: AppViewModel, onOpen: (String) -> Unit) {
             Column {
                 Text("İNTERAKTİV XƏRİTƏLƏR", fontSize = 11.sp, letterSpacing = 1.5.sp, fontWeight = FontWeight.Black, color = BlueA)
                 Text("Xəritələr (${maps.size})", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
-                Text("Aç, böyüt, yüklə və paylaş.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Aç, böyüt, yüklə və paylaş. Xəritələr internetsiz də işləyir.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         if (maps.isEmpty()) item { Text("Xəritə siyahısı boşdur.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -52,7 +52,10 @@ fun MapsScreen(vm: AppViewModel, onOpen: (String) -> Unit) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         IconTile(mapEmoji(m))
                         Column(Modifier.weight(1f)) {
-                            if (m.tag.isNotBlank()) Text(m.tag.uppercase(), fontSize = 10.sp, letterSpacing = 0.8.sp, fontWeight = FontWeight.Black, color = BlueA)
+                            if (m.tag.isNotBlank() || m.local != null) {
+                                val label = listOf(m.tag, if (m.local != null) "oflayn" else "").filter { it.isNotBlank() }.joinToString(" · ")
+                                Text(label.uppercase(), fontSize = 10.sp, letterSpacing = 0.8.sp, fontWeight = FontWeight.Black, color = BlueA)
+                            }
                             Text(m.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         }
                     }

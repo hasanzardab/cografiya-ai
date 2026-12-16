@@ -7,7 +7,8 @@
       "tag": "İnteraktiv xəritə",
       "url": "xerite-vulkanlar.html",
       "image": "img/maps/vulkan.svg",
-      "icon": "mountain"
+      "icon": "mountain",
+      "local": "maps/xerite-vulkanlar.html"
     },
     {
       "id": "yataq-xeritesi",
@@ -17,7 +18,8 @@
       "url": "xerite-az-faydali-qazinti.html",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Caspian_Sea_and_Oil_platform.jpg?width=800",
       "icon": "pickaxe",
-      "imageFallback": "img/maps/yataq.svg"
+      "imageFallback": "img/maps/yataq.svg",
+      "local": "maps/xerite-az-faydali-qazinti.html"
     },
     {
       "id": "iqtisadi-anamorfoz",
@@ -27,7 +29,8 @@
       "url": "xerite-az-iqtisadi-anamorfoz.html",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Global_population_cartogram.png?width=800",
       "icon": "chart-pie",
-      "imageFallback": "img/maps/anamorfoz.svg"
+      "imageFallback": "img/maps/anamorfoz.svg",
+      "local": "maps/xerite-az-iqtisadi-anamorfoz.html"
     },
     {
       "id": "azerbaycan-xerite",
@@ -37,7 +40,44 @@
       "url": "xerite-azerbaycan.html",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Talysh_mountains.jpg?width=800",
       "icon": "map",
-      "imageFallback": "img/maps/rayonlar.svg"
+      "imageFallback": "img/maps/rayonlar.svg",
+      "local": "maps/xerite-azerbaycan.html"
+    },
+    {
+      "id": "turkiye-xerite",
+      "title": "Türkiyə - İnzibati Xəritə",
+      "description": "Türkiyənin 81 vilayətinə klikləyin: sahə, əhali və coğrafi məlumatlar.",
+      "tag": "İnteraktiv xəritə",
+      "url": "xerite-turkiye.html",
+      "icon": "map",
+      "local": "maps/xerite-turkiye.html"
+    },
+    {
+      "id": "rusiya-xerite",
+      "title": "Rusiya - İnzibati Xəritə",
+      "description": "Rusiyanın 83 federal subyektinə klikləyin: sahə, əhali və coğrafi məlumatlar.",
+      "tag": "İnteraktiv xəritə",
+      "url": "xerite-rusiya.html",
+      "icon": "map",
+      "local": "maps/xerite-rusiya.html"
+    },
+    {
+      "id": "iran-xerite",
+      "title": "İran - İnzibati Xəritə",
+      "description": "İranın 31 ostanına klikləyin: sahə, əhali və coğrafi məlumatlar.",
+      "tag": "İnteraktiv xəritə",
+      "url": "xerite-iran.html",
+      "icon": "map",
+      "local": "maps/xerite-iran.html"
+    },
+    {
+      "id": "gurcustan-xerite",
+      "title": "Gürcüstan - İnzibati Xəritə",
+      "description": "Gürcüstanın 12 bölgəsinə klikləyin: sahə, əhali və coğrafi məlumatlar.",
+      "tag": "İnteraktiv xəritə",
+      "url": "xerite-gurcustan.html",
+      "icon": "map",
+      "local": "maps/xerite-gurcustan.html"
     },
     {
       "id": "fesiller",
@@ -47,7 +87,8 @@
       "url": "simulyasiya-fesiller.html",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/North_season.jpg?width=800",
       "icon": "sun-snow",
-      "imageFallback": "https://img.cografiya.org/xerite/img/solar/earth.jpg"
+      "imageFallback": "https://img.cografiya.org/xerite/img/solar/earth.jpg",
+      "local": "maps/simulyasiya-fesiller.html"
     },
     {
       "id": "gunes-sistemi",
@@ -57,7 +98,8 @@
       "url": "simulyasiya-gunes-sistemi.html",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Montage_of_Our_Solar_System.jpg?width=800",
       "icon": "orbit",
-      "imageFallback": "https://img.cografiya.org/xerite/img/solar/saturn.jpg"
+      "imageFallback": "https://img.cografiya.org/xerite/img/solar/saturn.jpg",
+      "local": "maps/simulyasiya-gunes-sistemi.html"
     },
     {
       "id": "tutulma",
@@ -67,7 +109,8 @@
       "url": "simulyasiya-tutulma.html",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2024_Total_Solar_Eclipse_Corona.jpg?width=800",
       "icon": "moon",
-      "imageFallback": "https://img.cografiya.org/xerite/img/solar/moon.jpg"
+      "imageFallback": "https://img.cografiya.org/xerite/img/solar/moon.jpg",
+      "local": "maps/simulyasiya-tutulma.html"
     }
   ]
 }

@@ -121,7 +121,11 @@ data class UserState(
 )
 
 // ---------- Xəritələr (assets/maps.json, cografiya.org ilə eyni format) ----------
-/** url = saytın interaktiv xəritə səhifəsi (nisbi); src = birbaşa şəkil ünvanı (varsa baxış/yükləmə/paylaşma şəkil üzərindən işləyir). */
+/**
+ * url = saytın interaktiv xəritə səhifəsi (nisbi; paylaşma/brauzerdə açma üçün);
+ * src = birbaşa şəkil ünvanı (varsa baxış/yükləmə/paylaşma şəkil üzərindən işləyir);
+ * local = tətbiqin içindəki oflayn səhifə (assets/ altında, məs. "maps/xerite-vulkanlar.html"); varsa internetsiz açılır.
+ */
 @Serializable
 data class MapItem(
     val id: String,
@@ -130,6 +134,7 @@ data class MapItem(
     val tag: String = "",
     val url: String? = null,
     val src: String? = null,
+    val local: String? = null,
     val icon: String = "",
 )
 

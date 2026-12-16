@@ -4,6 +4,7 @@ import az.cografiya.ai.data.AnswerRecord
 import az.cografiya.ai.data.AppJson
 import az.cografiya.ai.data.Block
 import az.cografiya.ai.data.KnowledgeFile
+import az.cografiya.ai.data.MapsFile
 import az.cografiya.ai.data.MistakeEntry
 import az.cografiya.ai.data.Question
 import az.cografiya.ai.data.TestDef
@@ -144,5 +145,27 @@ class AssetsTest {
         kb.topics.forEach { assertTrue("${it.id}: kateqoriya ${it.category}", it.category in cats) }
         tests.flatMap { it.questions }.forEach { assertTrue("${it.id}: mövzu ${it.topic}", it.topic in cats) }
         assertEquals(kb.topics.size, kb.topics.map { it.id }.distinct().size)
+    }
+
+    /** Oflayn xəritələr: assets/maps/*.html mövcuddur, istinad etdiyi yerli fayllar yerindədir, xarici ünvan yoxdur. */
+    @Test fun offlineMapsAreSelfContained() {
+        val maps = AppJson.decodeFromString<MapsFile>(read("maps.json")).items
+        assertTrue(maps.isNotEmpty())
+        assertEquals("Xəritə id-ləri təkrarlanmamalıdır", maps.size, maps.map { it.id }.distinct().size)
+        val root = File("src/main/assets")
+        val ref = Regex("""(?:src|href)=["']([^"'#]+)["']|fetch\(['"]([^'"]+)['"]\)|["'](img/[\w./-]+)["']""")
+        maps.forEach { m ->
+            val local = m.local ?: return@forEach
+            val page = File(root, local)
+            assertTrue("${m.id}: $local tapılmadı", page.isFile)
+            val html = page.readText(Charsets.UTF_8)
+            val stripped = html.replace("http://www.w3.org/2000/svg", "")
+            assertFalse("${m.id}: xarici ünvan var (internetsiz işləməz)", Regex("""https?://""").containsMatchIn(stripped))
+            ref.findAll(html).forEach { r ->
+                val rel = r.groupValues.drop(1).first { it.isNotBlank() }
+                if (rel.endsWith(".html") || rel.startsWith("data:") || rel.startsWith("javascript:")) return@forEach
+                assertTrue("${m.id}: $rel tapılmadı", File(page.parentFile, rel).isFile)
+            }
+        }
     }
 }
