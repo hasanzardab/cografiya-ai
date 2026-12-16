@@ -1,9 +1,8 @@
 name: Android Build
 
+# Yalnız əl ilə işləyir: bütün fayllar yükləndikdən sonra
+# GitHub → Actions → "Android Build" → "Run workflow" düyməsi ilə başladın.
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 jobs:
