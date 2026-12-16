@@ -118,8 +118,15 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
             composable("tests") {
                 TestsScreen(
                     vm,
-                    onStart = { test, practice, timed -> go(vm.startTest(test, practice, timed)) },
+                    onOpen = { test -> nav.navigate("testintro/${Uri.encode(test.id)}") },
                     onMistakes = { nav.navigate("mistakes") },
+                )
+            }
+            composable("testintro/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { e ->
+                az.cografiya.ai.ui.screens.TestIntroScreen(
+                    vm, Uri.decode(e.arguments?.getString("id").orEmpty()),
+                    onBack = { nav.popBackStack() },
+                    onStart = { test -> go(vm.startTest(test, false, test.timeSec > 0)) },
                 )
             }
             composable("knowledge") { KnowledgeScreen(vm, onOpen = ::openTopic) }
@@ -143,6 +150,13 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                     onHome = { nav.popBackStack("home", inclusive = false) },
                     onRetry = { nav.navigate("run") { launchSingleTop = true } },
                     onMistakes = { nav.navigate("mistakes") },
+                    onTests = {
+                        nav.navigate("tests") {
+                            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
                 )
             }
             composable("topic/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { e ->
