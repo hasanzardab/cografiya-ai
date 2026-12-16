@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Path
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -70,31 +72,13 @@ fun HomeScreen(
     }
     val first = st.username.trim().split(Regex("\\s+")).firstOrNull().orEmpty()
 
+    Column(Modifier.fillMaxSize()) {
+    WaveHeader(first, onSettings)
     LazyColumn(
-        Modifier.fillMaxSize().statusBarsPadding(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 24.dp),
+        Modifier.weight(1f).fillMaxWidth(),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
-        // Başlıq + profil
-        item {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        if (first.isNotEmpty()) "Xoş gəlmisiniz, $first" else "Xoş gəlmisiniz",
-                        style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    )
-                    Text("Coğrafiyanı kəşf etməyə başla", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Box(
-                    Modifier.size(48.dp).shadow(6.dp, CircleShape).clip(CircleShape)
-                        .background(Brush.linearGradient(listOf(BlueA, BlueB))).clickable(onClick = onSettings),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (first.isNotEmpty()) Text(first.first().uppercase(), color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
-                    else Icon(Icons.Filled.Person, "Profil və sazlamalar", tint = Color.White)
-                }
-            }
-        }
         // Seriya
         item {
             SoftCard(Modifier.fillMaxWidth()) {
@@ -220,6 +204,48 @@ fun HomeScreen(
                     Text("${r.percent}%", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BlueA)
                 }
             }
+        }
+    }
+    }
+}
+
+@Composable
+private fun WaveHeader(first: String, onSettings: () -> Unit) {
+    val accent = MaterialTheme.colorScheme.tertiary
+    Row(
+        Modifier.fillMaxWidth()
+            .drawBehind {
+                val w = size.width
+                val h = size.height
+                val back = Path().apply {
+                    moveTo(0f, 0f); lineTo(w, 0f); lineTo(w, h * 0.80f)
+                    cubicTo(w * 0.70f, h * 1.00f, w * 0.35f, h * 0.62f, 0f, h * 0.92f); close()
+                }
+                val front = Path().apply {
+                    moveTo(0f, 0f); lineTo(w, 0f); lineTo(w, h * 0.68f)
+                    cubicTo(w * 0.65f, h * 0.92f, w * 0.30f, h * 0.50f, 0f, h * 0.80f); close()
+                }
+                drawPath(back, accent)
+                drawPath(front, Brush.horizontalGradient(listOf(BlueA, BlueB)))
+            }
+            .statusBarsPadding()
+            .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 48.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                if (first.isNotEmpty()) "Xoş gəlmisiniz, $first" else "Xoş gəlmisiniz",
+                style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold,
+                color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            Text("Coğrafiyanı kəşf etməyə başla", style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.85f))
+        }
+        Box(
+            Modifier.size(48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.25f)).clickable(onClick = onSettings),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (first.isNotEmpty()) Text(first.first().uppercase(), color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            else Icon(Icons.Filled.Person, "Profil və sazlamalar", tint = Color.White)
         }
     }
 }

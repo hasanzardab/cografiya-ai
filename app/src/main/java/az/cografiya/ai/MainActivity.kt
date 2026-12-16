@@ -8,6 +8,7 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.ui.AppRoot
+import az.cografiya.ai.ui.components.UpdatePrompt
 import az.cografiya.ai.ui.theme.CografiyaTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +19,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val st by vm.state.collectAsStateWithLifecycle()
-            CografiyaTheme(darkOverride = st.darkMode) { AppRoot(vm) }
+            CografiyaTheme(darkOverride = st.darkMode) {
+                AppRoot(vm)
+                UpdatePrompt()
+            }
         }
     }
 }
