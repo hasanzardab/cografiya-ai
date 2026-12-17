@@ -843,7 +843,7 @@
   },
   {
    "id": "avrasiyanin-geoloji-qurulushu",
-   "group": "diger",
+   "group": "litosfer",
    "title": "Avrasiyanın geoloji quruluşu",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
@@ -940,7 +940,7 @@
   },
   {
    "id": "avrasiyanin-relyefi-ve-faydali-qazintilari",
-   "group": "diger",
+   "group": "litosfer",
    "title": "Avrasiyanın relyefi və faydalı qazıntıları",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
@@ -1053,7 +1053,7 @@
   },
   {
    "id": "avrasiyanin-iqlimi",
-   "group": "diger",
+   "group": "atmosfer",
    "title": "Avrasiyanın iqlimi",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "avrasiyanin-iqlim-qurshaqlari-ve-iqlim-tipleri",
-   "group": "diger",
+   "group": "atmosfer",
    "title": "Avrasiyanın iqlim qurşaqları və iqlim tipləri",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
@@ -1261,7 +1261,7 @@
   },
   {
    "id": "avrasiyanin-daxili-sulari",
-   "group": "diger",
+   "group": "hidrosfer",
    "title": "Avrasiyanın daxili suları",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
@@ -1458,7 +1458,7 @@
   },
   {
    "id": "avrasiyanin-tebii-zonalari",
-   "group": "diger",
+   "group": "biosfer",
    "title": "Avrasiyanın təbii zonaları",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
