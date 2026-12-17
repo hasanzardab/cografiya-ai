@@ -2952,7 +2952,17 @@
    "category": "umumi",
    "readMin": 6,
    "summary": "Qədim dövrdən müasir dövrədək coğrafiya elminin inkişafı, böyük coğrafi kəşflər, görkəmli alimlər və səyyahların elmi nailiyyətləri.",
-   "blocks": []
+   "blocks": [
+{
+     "type": "p",
+     "text": "Tezliklə əlavə ediləcək"
+    },
+    {
+     "type": "p",
+     "text": "cografiya.org"
+    }
+    
+   ]
   }
  ]
 }
