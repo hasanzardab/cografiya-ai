@@ -68,6 +68,8 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     var checking by remember { mutableStateOf(false) }
     var checked by remember { mutableStateOf(false) }
     var found by remember { mutableStateOf<AppUpdate?>(null) }
+    var syncing by remember { mutableStateOf(false) }
+    var syncMsg by remember { mutableStateOf<String?>(null) }
 
     // ---- Bildirişlər ----
     val ctx = LocalContext.current
@@ -197,6 +199,22 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                     enabled = !checking,
                     modifier = Modifier.fillMaxWidth(),
                 ) { Text(if (checking) "Yoxlanılır…" else "Yeniləmələri yoxla") }
+                OutlinedButton(
+                    onClick = {
+                        syncing = true; syncMsg = null
+                        scope.launch {
+                            val r = vm.refreshContent()
+                            syncMsg = r.fold(
+                                onSuccess = { if (it) "Test və məzmun yeniləndi." else "Məzmun artıq aktualdır." },
+                                onFailure = { "Məzmun yenilənmədi. İnternet bağlantısını yoxlayın." },
+                            )
+                            syncing = false
+                        }
+                    },
+                    enabled = !syncing,
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text(if (syncing) "Yüklənir…" else "Test və məzmunu yenilə") }
+                syncMsg?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 val u = found
                 if (checked && u != null) {
                     Text("Yeni versiya mövcuddur (${u.code}).", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
