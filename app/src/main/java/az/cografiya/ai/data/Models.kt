@@ -16,7 +16,8 @@ data class TestsFile(val version: Int = 1, val tests: List<TestDef> = emptyList(
 @Serializable
 data class TestDef(
     val id: String,
-    val kind: String,              // "MİQ" | "KSQ" | "BSQ" | "Mövzu"
+    val kind: String,              // "MİQ" | "KSQ" | "BSQ" | "DQ" | "Mövzu"
+    val grade: String = "",        // "6".."11"; boşdursa sinifə bağlı deyil (ümumiləşdirici / MİQ)
     val code: String = "",
     val title: String,
     val level: String = "Orta",    // "Asan" | "Orta" | "Peşəkar"

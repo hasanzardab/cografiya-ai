@@ -3,6 +3,7 @@
  "tests": [
   {
    "id": "bsq8_1",
+   "grade": "8",
    "kind": "BSQ",
    "code": "BSQ 1",
    "title": "8-ci sinif · BSQ 1",
@@ -226,6 +227,7 @@
   },
   {
    "id": "ksq",
+   "grade": "6",
    "kind": "KSQ",
    "code": "KSQ",
    "title": "Coğrafi mövqe və sərhədlər",
@@ -334,6 +336,7 @@
   },
   {
    "id": "bsq",
+   "grade": "7",
    "kind": "BSQ",
    "code": "BSQ",
    "title": "7-ci sinif I yarımil",
@@ -526,6 +529,7 @@
   },
   {
    "id": "bsq2",
+   "grade": "7",
    "kind": "BSQ",
    "code": "BSQ 2",
    "title": "7-ci sinif · BSQ 2",

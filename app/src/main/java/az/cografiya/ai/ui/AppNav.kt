@@ -118,8 +118,15 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
             composable("tests") {
                 TestsScreen(
                     vm,
-                    onOpen = { test -> nav.navigate("testintro/${Uri.encode(test.id)}") },
+                    onOpenSection = { key -> nav.navigate("testsection/${Uri.encode(key)}") },
                     onMistakes = { nav.navigate("mistakes") },
+                )
+            }
+            composable("testsection/{key}", arguments = listOf(navArgument("key") { type = NavType.StringType })) { e ->
+                az.cografiya.ai.ui.screens.TestSectionScreen(
+                    vm, Uri.decode(e.arguments?.getString("key").orEmpty()),
+                    onBack = { nav.popBackStack() },
+                    onOpen = { test -> nav.navigate("testintro/${Uri.encode(test.id)}") },
                 )
             }
             composable("testintro/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { e ->
