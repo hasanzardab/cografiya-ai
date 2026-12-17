@@ -45,6 +45,7 @@
  "topics": [
   {
    "id": "saat-qurshaqlari",
+   "group": "cografi-unvanlar",
    "title": "Saat qurşaqları",
    "section": "Yer və Kosmos",
    "category": "kosmos",
@@ -108,6 +109,7 @@
   },
   {
    "id": "miqyas",
+   "group": "cografi-unvanlar",
    "title": "Miqyas və onun hesablanması",
    "section": "Kartoqrafiya",
    "category": "xerite",
@@ -165,6 +167,7 @@
   },
   {
    "id": "suxurlar",
+   "group": "litosfer",
    "title": "Süxurlar və minerallar",
    "section": "Litosfer",
    "category": "litosfer",
@@ -205,6 +208,7 @@
   },
   {
    "id": "avropanin-cografi-movqeyi-ve-sahil-xetleri",
+   "group": "diger",
    "title": "Avropanın coğrafi mövqeyi və sahil xətləri",
    "section": "Avropa",
    "category": "avropa",
@@ -303,6 +307,7 @@
   },
   {
    "id": "simali-avropa",
+   "group": "diger",
    "title": "Qərbi Avropa: Şimali Avropa regionu",
    "section": "Avropa",
    "category": "avropa",
@@ -377,6 +382,7 @@
   },
   {
    "id": "orta-avropa",
+   "group": "diger",
    "title": "Qərbi Avropa: Orta Avropa regionu",
    "section": "Avropa",
    "category": "avropa",
@@ -465,6 +471,7 @@
   },
   {
    "id": "cenubi-avropa",
+   "group": "diger",
    "title": "Qərbi Avropa: Cənubi Avropa regionu",
    "section": "Avropa",
    "category": "avropa",
@@ -533,6 +540,7 @@
   },
   {
    "id": "serqi-avropa",
+   "group": "diger",
    "title": "Şərqi Avropa",
    "section": "Avropa",
    "category": "avropa",
@@ -673,6 +681,7 @@
   },
   {
    "id": "avrasiya-sahil-xetleri-okean-ve-denizler",
+   "group": "diger",
    "title": "Avrasiya materikinin sahil xətləri, onu əhatə edən okean və dənizlər",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
@@ -751,6 +760,7 @@
   },
   {
    "id": "avrasiya-materikinin-tedqiqi",
+   "group": "diger",
    "title": "Avrasiya materikinin tədqiqi",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
@@ -833,6 +843,7 @@
   },
   {
    "id": "avrasiyanin-geoloji-qurulushu",
+   "group": "diger",
    "title": "Avrasiyanın geoloji quruluşu",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
@@ -929,6 +940,7 @@
   },
   {
    "id": "avrasiyanin-relyefi-ve-faydali-qazintilari",
+   "group": "diger",
    "title": "Avrasiyanın relyefi və faydalı qazıntıları",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
@@ -1041,6 +1053,7 @@
   },
   {
    "id": "avrasiyanin-iqlimi",
+   "group": "diger",
    "title": "Avrasiyanın iqlimi",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
@@ -1161,6 +1174,7 @@
   },
   {
    "id": "avrasiyanin-iqlim-qurshaqlari-ve-iqlim-tipleri",
+   "group": "diger",
    "title": "Avrasiyanın iqlim qurşaqları və iqlim tipləri",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
@@ -1247,6 +1261,7 @@
   },
   {
    "id": "avrasiyanin-daxili-sulari",
+   "group": "diger",
    "title": "Avrasiyanın daxili suları",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
@@ -1443,6 +1458,7 @@
   },
   {
    "id": "avrasiyanin-tebii-zonalari",
+   "group": "diger",
    "title": "Avrasiyanın təbii zonaları",
    "section": "Avrasiya materiki",
    "category": "avrasiya",
@@ -1597,6 +1613,7 @@
   },
   {
    "id": "etnos-ve-etnogenez",
+   "group": "sivilizasiya",
    "title": "Etnos və Etnogenez",
    "section": "Əhali Coğrafiyası",
    "category": "ehali",
@@ -1821,6 +1838,7 @@
   },
   {
    "id": "ufuqun-cehetleri-azimut",
+   "group": "cografi-unvanlar",
    "title": "Üfüqün Cəhətləri. Azimut",
    "section": "Kartoqrafiya",
    "category": "xerite",
@@ -1925,6 +1943,7 @@
   },
   {
    "id": "relyefin-tesviri-horizontallar",
+   "group": "cografi-unvanlar",
    "title": "Relyefin Kartoqrafik Təsviri. Horizontallar",
    "section": "Kartoqrafiya",
    "category": "xerite",
@@ -2003,6 +2022,7 @@
   },
   {
    "id": "plan-ve-planaalma",
+   "group": "cografi-unvanlar",
    "title": "Plan və Planaalma",
    "section": "Kartoqrafiya",
    "category": "xerite",
@@ -2059,6 +2079,7 @@
   },
   {
    "id": "derece-toru-cografi-koordinatlar",
+   "group": "cografi-unvanlar",
    "title": "Dərəcə Toru. Coğrafi Koordinatlar",
    "section": "Kartoqrafiya",
    "category": "xerite",
@@ -2197,6 +2218,7 @@
   },
   {
    "id": "cografiya-xeritelerinin-tesnifati",
+   "group": "cografi-unvanlar",
    "title": "Coğrafiya Xəritələri və Onların Təsnifatı",
    "section": "Kartoqrafiya",
    "category": "xerite",
@@ -2284,6 +2306,7 @@
   },
   {
    "id": "kartoqrafik-tesvir-usullari",
+   "group": "cografi-unvanlar",
    "title": "Kartoqrafik Təsvir Üsulları",
    "section": "Kartoqrafiya",
    "category": "xerite",
@@ -2388,6 +2411,7 @@
   },
   {
    "id": "kartoqrafik-proyeksiyalar",
+   "group": "cografi-unvanlar",
    "title": "Kartoqrafik Proyeksiyalar",
    "section": "Kartoqrafiya",
    "category": "xerite",
@@ -2495,6 +2519,7 @@
   },
   {
    "id": "kartoqrafik-tedqiqat-usullari",
+   "group": "cografi-unvanlar",
    "title": "Kartoqrafik Tədqiqat Üsulları",
    "section": "Kartoqrafiya",
    "category": "xerite",
@@ -2569,6 +2594,7 @@
   },
   {
    "id": "insan-inkisafi-indeksi",
+   "group": "ehali-artimi",
    "title": "İnsan İnkişafı İndeksi",
    "section": "Əhali Coğrafiyası",
    "category": "ehali",
@@ -2685,6 +2711,7 @@
   },
   {
    "id": "kartoqrafik-tesvirlerin-elementleri-miqyas",
+   "group": "cografi-unvanlar",
    "title": "Kartoqrafik Təsvirlərin Elementləri. Miqyas",
    "section": "Kartoqrafiya",
    "category": "xerite",
@@ -2856,6 +2883,7 @@
   },
   {
    "id": "qlobus-yerin-kicildilmis-modeli",
+   "group": "cografi-unvanlar",
    "title": "Qlobus və Onun Coğrafi Əhəmiyyəti",
    "section": "Kartoqrafiya",
    "category": "xerite",
@@ -2918,6 +2946,7 @@
   },
   {
    "id": "cografiya-elminin-inkisaf-merheleleri",
+   "group": "cografi-bilikler",
    "title": "Coğrafiya Elminin İnkişaf Mərhələləri və Tarixi Şəxsiyyətlər",
    "section": "Coğrafiya tarixi",
    "category": "umumi",

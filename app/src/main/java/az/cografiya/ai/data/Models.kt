@@ -62,6 +62,7 @@ data class Topic(
     val readMin: Int = 5,
     val summary: String = "",
     val blocks: List<Block> = emptyList(),
+    val group: String = "",        // Məlumat bölməsindəki qrup açarı (logic/KnowledgeGroups.kt); boşdursa "Materiklər və regionlar"
 )
 
 /** type: h | p | list | term | table | image */

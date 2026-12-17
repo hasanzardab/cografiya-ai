@@ -136,7 +136,16 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                     onStart = { test -> go(vm.startTest(test, false, test.timeSec > 0)) },
                 )
             }
-            composable("knowledge") { KnowledgeScreen(vm, onOpen = ::openTopic) }
+            composable("knowledge") {
+                KnowledgeScreen(vm, onOpen = ::openTopic, onOpenGroup = { key -> nav.navigate("knowledgegroup/${Uri.encode(key)}") })
+            }
+            composable("knowledgegroup/{key}", arguments = listOf(navArgument("key") { type = NavType.StringType })) { e ->
+                az.cografiya.ai.ui.screens.KnowledgeGroupScreen(
+                    vm, Uri.decode(e.arguments?.getString("key").orEmpty()),
+                    onBack = { nav.popBackStack() },
+                    onOpen = ::openTopic,
+                )
+            }
             composable("maps") { MapsScreen(vm, onOpen = { id -> nav.navigate("map/${Uri.encode(id)}") }) }
             composable("map/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { e ->
                 MapViewerScreen(vm, Uri.decode(e.arguments?.getString("id").orEmpty()), onBack = { nav.popBackStack() })
