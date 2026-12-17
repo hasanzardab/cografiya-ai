@@ -1,5 +1,11 @@
 package az.cografiya.ai.ui.screens
 
+import android.Manifest
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -18,7 +24,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import az.cografiya.ai.logic.DailyFact
+import az.cografiya.ai.notify.NotifPrefs
+import az.cografiya.ai.notify.NotifScheduler
+import az.cografiya.ai.notify.Notifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -45,6 +58,16 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     val guest = st.email.isBlank() && st.username.isBlank()
     val name = st.username.ifBlank { "Qonaq" }
     var confirmOut by remember { mutableStateOf(false) }
+
+    // ---- Bildirişlər ----
+    val ctx = LocalContext.current
+    val content by vm.content.collectAsStateWithLifecycle()
+    var factOn by remember { mutableStateOf(NotifPrefs.dailyFact(ctx)) }
+    var updOn by remember { mutableStateOf(NotifPrefs.updates(ctx)) }
+    var canPost by remember { mutableStateOf(Notifier.canPost(ctx)) }
+    val askPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { canPost = Notifier.canPost(ctx) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { canPost = Notifier.canPost(ctx) }
+    fun needPermission() { if (Build.VERSION.SDK_INT >= 33 && !canPost) askPermission.launch(Manifest.permission.POST_NOTIFICATIONS) }
 
     LazyColumn(
         Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(),
@@ -93,6 +116,52 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 }
                 Text("Oxu mətninin ölçüsü: ${(st.fontScale * 100).toInt()}%", style = MaterialTheme.typography.titleSmall)
                 Slider(value = st.fontScale, onValueChange = { vm.setFontScale(it) }, valueRange = 0.8f..1.6f)
+            }
+        }
+        item {
+            Panel("Bildirişlər") {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Günün faktı", style = MaterialTheme.typography.titleSmall)
+                        Text("Hər səhər saat 09:00-da", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(checked = factOn, onCheckedChange = {
+                        factOn = it; NotifPrefs.setDailyFact(ctx, it); NotifScheduler.sync(ctx); if (it) needPermission()
+                    })
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Yeniləmə", style = MaterialTheme.typography.titleSmall)
+                        Text("Yeni versiya çıxanda xəbər ver", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(checked = updOn, onCheckedChange = {
+                        updOn = it; NotifPrefs.setUpdates(ctx, it); NotifScheduler.sync(ctx); if (it) needPermission()
+                    })
+                }
+                if (!canPost && (factOn || updOn)) {
+                    Text(
+                        "Bildirişlər telefonun sazlamalarında bağlıdır, ona görə heç nə göndərilmir.",
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error,
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            ctx.startActivity(
+                                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                    .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text("Telefonda bildirişləri aç") }
+                }
+                OutlinedButton(
+                    onClick = {
+                        val fact = DailyFact.pick(content?.facts.orEmpty())
+                        if (fact != null) Notifier.showDailyFact(ctx, fact)
+                    },
+                    enabled = canPost,
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text("Sınaq bildirişi göndər") }
             }
         }
         item {

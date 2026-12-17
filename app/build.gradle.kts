@@ -95,6 +95,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation("io.coil-kt:coil-compose:2.7.0")
+    implementation("androidx.work:work-runtime-ktx:2.9.1") // gündəlik fakt və yeniləmə bildirişləri (arxa planda)
     implementation("androidx.webkit:webkit:1.11.0") // WebViewAssetLoader: assets/maps oflayn səhifələri https://appassets.androidplatform.net altında açır
 
     testImplementation("junit:junit:4.13.2")
