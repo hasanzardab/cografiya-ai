@@ -27,12 +27,18 @@ jobs:
           name: CografiyaAI-debug-apk
           path: app/build/outputs/apk/debug/*.apk
       - name: Publish release (yeniləmə bildirişi üçün)
-        if: false 
-        #github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp app/build/outputs/apk/debug/*.apk CografiyaAI.apk
-          gh release create "build-${{ github.run_number }}" CografiyaAI.apk \
-            --title "Versiya ${{ github.run_number }}" \
-            --notes "$(git log -1 --pretty=%s)" --latest
+          cp app/build/outputs/apk/debug/*.apk cografiya.org.apk
+          TAG="build-${{ github.run_number }}"
+          NOTES="$(git log -1 --pretty=%s)"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Eyni build yenidən işə salınıbsa (Re-run), mövcud release-in APK-sını yeniləyirik
+            gh release upload "$TAG" cografiya.org.apk --clobber
+          else
+            gh release create "$TAG" cografiya.org.apk \
+              --target "${{ github.sha }}" \
+              --title "Versiya ${{ github.run_number }}" \
+              --notes "$NOTES" --latest
+          fi
