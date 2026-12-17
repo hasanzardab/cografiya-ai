@@ -187,7 +187,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
         }
         item {
             Panel("Yeniləmələr") {
-                Text("Versiya ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Versiya ${BuildConfig.VERSION_NAME.removeSuffix("-debug")}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Button(
                     onClick = {
                         checking = true; checked = false
