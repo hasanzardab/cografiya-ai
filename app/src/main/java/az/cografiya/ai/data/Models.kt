@@ -17,7 +17,6 @@ data class TestsFile(val version: Int = 1, val tests: List<TestDef> = emptyList(
 data class TestDef(
     val id: String,
     val kind: String,              // "MİQ" | "KSQ" | "BSQ" | "DQ" | "Mövzu"
-    val grade: String = "",        // "6".."11"; boşdursa sinifə bağlı deyil (ümumiləşdirici / MİQ)
     val code: String = "",
     val title: String,
     val level: String = "Orta",    // "Asan" | "Orta" | "Peşəkar"
@@ -25,6 +24,7 @@ data class TestDef(
     val passScore: Int = 0,        // keçid balı (düzgün cavab sayı)
     val timeSec: Int = 0,          // 0 = limitsiz
     val questions: List<Question> = emptyList(),
+    val grade: String = "",        // "6".."11"; boşdursa sinifə bağlı deyil (ümumiləşdirici / MİQ)
 )
 
 @Serializable
