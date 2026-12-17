@@ -36,6 +36,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
+import az.cografiya.ai.BuildConfig
+import az.cografiya.ai.data.AppUpdate
+import az.cografiya.ai.data.fetchUpdate
+import kotlinx.coroutines.launch
 
 private val Shape = RoundedCornerShape(24.dp)
 
@@ -58,6 +62,12 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     val guest = st.email.isBlank() && st.username.isBlank()
     val name = st.username.ifBlank { "Qonaq" }
     var confirmOut by remember { mutableStateOf(false) }
+
+    // ---- Yeniləmə yoxlanışı ----
+    val scope = rememberCoroutineScope()
+    var checking by remember { mutableStateOf(false) }
+    var checked by remember { mutableStateOf(false) }
+    var found by remember { mutableStateOf<AppUpdate?>(null) }
 
     // ---- Bildirişlər ----
     val ctx = LocalContext.current
@@ -170,6 +180,29 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                     listOf("MİQ", "KSQ", "BSQ").forEach { g ->
                         FilterChip(selected = st.goal == g, onClick = { vm.setGoal(g) }, label = { Text(g) })
                     }
+                }
+            }
+        }
+        item {
+            Panel("Yeniləmələr") {
+                Text("Versiya ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(
+                    onClick = {
+                        checking = true; checked = false
+                        scope.launch {
+                            found = fetchUpdate(BuildConfig.VERSION_CODE)
+                            checking = false; checked = true
+                        }
+                    },
+                    enabled = !checking,
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text(if (checking) "Yoxlanılır…" else "Yeniləmələri yoxla") }
+                val u = found
+                if (checked && u != null) {
+                    Text("Yeni versiya mövcuddur (${u.code}).", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    OutlinedButton(onClick = { uri.openUri(u.url) }, modifier = Modifier.fillMaxWidth()) { Text("Yenilə") }
+                } else if (checked) {
+                    Text("Yeni versiya tapılmadı. Ən son versiyadasınız (internet bağlantısı yoxdursa, yoxlamaq mümkün olmur).", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
