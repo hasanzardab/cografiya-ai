@@ -1,3 +1,4 @@
+// APP module build.gradle.kts (yeri: app/build.gradle.kts). Kökdəki build.gradle.kts ilə qarışdırmayın.
 import java.util.Properties
 
 plugins {
