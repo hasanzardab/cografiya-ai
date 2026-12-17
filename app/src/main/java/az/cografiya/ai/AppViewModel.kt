@@ -56,6 +56,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Test/bilik/fakt məzmununu GitHub-dan yeniləyir (APK lazım deyil). true = dəyişiklik oldu. */
+    suspend fun refreshContent(): Result<Boolean> {
+        val r = repo.syncContent()
+        if (r.getOrNull() == true) runCatching { repo.loadContent() }.onSuccess { _content.value = it }
+        return r
+    }
+
     // ---------- Giriş (cografiya.org ilə eyni Supabase hesabı və ya qonaq) ----------
     private val _sessionEntered = MutableStateFlow(false)
     val sessionEntered: StateFlow<Boolean> = _sessionEntered.asStateFlow()
