@@ -22,8 +22,9 @@ android {
         applicationId = "az.cografiya.ai"
         minSdk = 26
         targetSdk = 34
-        versionCode = (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1)
-        versionName = "1.0.0"
+        val buildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+        versionCode = buildNumber
+        versionName = "1.0.$buildNumber"
 
         // AI endpoint: -PAI_ENDPOINT=... və ya AI_ENDPOINT mühit dəyişəni ilə dəyişdirilə bilər (gizli açar APK-da YOXDUR, yalnız ünvan).
         val endpoint = (project.findProperty("AI_ENDPOINT") as String?)?.takeIf { it.isNotBlank() }
