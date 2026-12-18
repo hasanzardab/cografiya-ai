@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 /**
  * Anonim sayğaclar: saytdakı eyni Supabase `site_stats` cədvəlinə (kind = 'app') yazılır,
  * admin paneldə Statistika bölməsində cədvəl kimi görünür. Cihaz identifikatoru göndərilmir.
- * Debug quraşdırmalar sayılmır. Xəta olarsa səssiz keçir, tətbiqə təsir etmir.
+ * Qeyd: CI-da yayımlanan APK debug build-dir, ona görə DEBUG yoxlaması qoyulmayıb. Xəta olarsa səssiz keçir, tətbiqə təsir etmir.
  */
 object AppStats {
     private const val ENDPOINT = "https://rhdfijmephdocxksfsix.supabase.co/rest/v1/rpc/hit_stat"
@@ -22,7 +22,6 @@ object AppStats {
 
     /** Tətbiq açılanda: ilk açılış (bir dəfə), gündəlik aktiv cihaz (gündə bir dəfə), versiya (versiya dəyişəndə). */
     fun opened(context: Context) {
-        if (BuildConfig.DEBUG) return
         val prefs = context.applicationContext.getSharedPreferences("cg_stats", Context.MODE_PRIVATE)
         once(prefs, "first", "first-seen")
         once(prefs, "day", "dau-${LocalDate.now()}")
@@ -31,7 +30,6 @@ object AppStats {
 
     /** Hər bitirilən test üçün +1. */
     fun testDone() {
-        if (BuildConfig.DEBUG) return
         scope.launch { send("test-done") }
     }
 
