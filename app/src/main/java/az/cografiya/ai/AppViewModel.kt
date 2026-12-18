@@ -9,6 +9,7 @@ import az.cografiya.ai.data.Question
 import az.cografiya.ai.data.TestDef
 import az.cografiya.ai.data.UserState
 import az.cografiya.ai.logic.Analytics
+import az.cografiya.ai.logic.AppStats
 import az.cografiya.ai.logic.TestEngine
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
