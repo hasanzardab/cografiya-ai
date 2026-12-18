@@ -229,6 +229,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 Text("Coğrafiya.org tətbiqi", style = MaterialTheme.typography.titleSmall)
                 Text("Sayt və tətbiq eyni hesabdan istifadə edir.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text("cografiya.org saytını aç", color = BlueA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable { uri.openUri("https://cografiya.org") })
+                Text("Gizlilik siyasəti", color = BlueA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable { uri.openUri("https://cografiya.org/gizlilik.html") })
                 Text("Developed by Hasan Hasanov", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
