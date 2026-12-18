@@ -6,6 +6,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
+    id("com.google.gms.google-services")
 }
 
 // Release imzası: keystore.properties (lokal) və ya mühit dəyişənləri (CI). Yoxdursa release imzasız qalır, debug işləyir.
@@ -99,6 +100,10 @@ dependencies {
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation("androidx.work:work-runtime-ktx:2.9.1") // gündəlik fakt və yeniləmə bildirişləri (arxa planda)
     implementation("androidx.webkit:webkit:1.11.0") // WebViewAssetLoader: assets/maps oflayn səhifələri https://appassets.androidplatform.net altında açır
+
+    // Anonim istifadə statistikası (Firebase Analytics / GA4)
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation("com.google.firebase:firebase-analytics")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
