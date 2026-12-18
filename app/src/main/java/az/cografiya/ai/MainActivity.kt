@@ -27,6 +27,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         if (savedInstanceState == null) handleIntent(intent)
         NotifScheduler.sync(this)
+        az.cografiya.ai.logic.AppStats.opened(this)
         askNotifPermissionOnce()
         setContent {
             val st by vm.state.collectAsStateWithLifecycle()

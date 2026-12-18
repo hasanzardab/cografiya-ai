@@ -173,6 +173,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             )
         }
         _session.value = null
+        AppStats.testDone()
         onFinished(result.id)
     }
 
