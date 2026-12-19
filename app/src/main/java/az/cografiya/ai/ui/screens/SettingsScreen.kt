@@ -62,6 +62,9 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     val guest = st.email.isBlank() && st.username.isBlank()
     val name = st.username.ifBlank { "Qonaq" }
     var confirmOut by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
+    var deleting by remember { mutableStateOf(false) }
+    var deleteErr by remember { mutableStateOf<String?>(null) }
 
     // ---- Yeniləmə yoxlanışı ----
     val scope = rememberCoroutineScope()
@@ -115,6 +118,9 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                         Spacer(Modifier.width(8.dp))
                         Text("Çıxış")
                     }
+                    TextButton(onClick = { deleteErr = null; confirmDelete = true }, modifier = Modifier.fillMaxWidth()) {
+                        Text("Hesabı sil", color = MaterialTheme.colorScheme.error)
+                    }
                 }
             }
         }
@@ -141,16 +147,18 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                         factOn = it; NotifPrefs.setDailyFact(ctx, it); NotifScheduler.sync(ctx); if (it) needPermission()
                     })
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text("Yeniləmə", style = MaterialTheme.typography.titleSmall)
-                        Text("Yeni versiya çıxanda xəbər ver", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (BuildConfig.SELF_UPDATE) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Yeniləmə", style = MaterialTheme.typography.titleSmall)
+                            Text("Yeni versiya çıxanda xəbər ver", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Switch(checked = updOn, onCheckedChange = {
+                            updOn = it; NotifPrefs.setUpdates(ctx, it); NotifScheduler.sync(ctx); if (it) needPermission()
+                        })
                     }
-                    Switch(checked = updOn, onCheckedChange = {
-                        updOn = it; NotifPrefs.setUpdates(ctx, it); NotifScheduler.sync(ctx); if (it) needPermission()
-                    })
                 }
-                if (!canPost && (factOn || updOn)) {
+                if (!canPost && (factOn || (BuildConfig.SELF_UPDATE && updOn))) {
                     Text(
                         "Bildirişlər telefonun sazlamalarında bağlıdır, ona görə heç nə göndərilmir.",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error,
@@ -188,17 +196,19 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
         item {
             Panel("Yeniləmələr") {
                 Text("Versiya ${BuildConfig.VERSION_NAME.removeSuffix("-debug")}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Button(
-                    onClick = {
-                        checking = true; checked = false
-                        scope.launch {
-                            found = fetchUpdate(BuildConfig.VERSION_CODE)
-                            checking = false; checked = true
-                        }
-                    },
-                    enabled = !checking,
-                    modifier = Modifier.fillMaxWidth(),
-                ) { Text(if (checking) "Yoxlanılır…" else "Yeniləmələri yoxla") }
+                if (BuildConfig.SELF_UPDATE) {
+                    Button(
+                        onClick = {
+                            checking = true; checked = false
+                            scope.launch {
+                                found = fetchUpdate(BuildConfig.VERSION_CODE)
+                                checking = false; checked = true
+                            }
+                        },
+                        enabled = !checking,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(if (checking) "Yoxlanılır…" else "Yeniləmələri yoxla") }
+                }
                 OutlinedButton(
                     onClick = {
                         syncing = true; syncMsg = null
@@ -216,10 +226,10 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 ) { Text(if (syncing) "Yüklənir…" else "Test və məzmunu yenilə") }
                 syncMsg?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 val u = found
-                if (checked && u != null) {
+                if (BuildConfig.SELF_UPDATE && checked && u != null) {
                     Text("Yeni versiya mövcuddur (${u.code}).", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                     OutlinedButton(onClick = { uri.openUri(u.url) }, modifier = Modifier.fillMaxWidth()) { Text("Yenilə") }
-                } else if (checked) {
+                } else if (BuildConfig.SELF_UPDATE && checked) {
                     Text("Yeni versiya tapılmadı. Ən son versiyadasınız (internet bağlantısı yoxdursa, yoxlamaq mümkün olmur).", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -233,6 +243,34 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 Text("Developed by Hasan Hasanov", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+    }
+
+    if (confirmDelete) {
+        AlertDialog(
+            onDismissRequest = { if (!deleting) confirmDelete = false },
+            title = { Text("Hesab həmişəlik silinsin?") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Hesabınız cografiya.org serverindən silinəcək (sayt və tətbiq eyni hesabdan istifadə edir). Bu telefondakı test nəticələri və səhv dəftəri də təmizlənəcək. Bu əməliyyat geri qaytarılmır.")
+                    deleteErr?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = !deleting,
+                    onClick = {
+                        deleting = true; deleteErr = null
+                        scope.launch {
+                            vm.deleteAccount()
+                                .onSuccess { confirmDelete = false }
+                                .onFailure { deleteErr = it.message ?: "Hesab silinmədi. Bir az sonra yenidən cəhd edin." }
+                            deleting = false
+                        }
+                    },
+                ) { Text(if (deleting) "Silinir…" else "Hesabı sil", color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = { TextButton(enabled = !deleting, onClick = { confirmDelete = false }) { Text("Ləğv et") } },
+        )
     }
 
     if (confirmOut) {

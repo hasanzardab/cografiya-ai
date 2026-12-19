@@ -34,7 +34,7 @@ object SupabaseAuth {
 
     val GRADES = listOf("6-cı sinif", "7-ci sinif", "8-ci sinif", "9-cu sinif", "10-cu sinif", "11-ci sinif", "Abituriyent", "MİQ-ə hazırlaşıram")
 
-    data class Account(val email: String, val name: String, val refreshToken: String)
+    data class Account(val email: String, val name: String, val refreshToken: String, val accessToken: String = "")
 
     sealed interface SignUpResult {
         data class SignedIn(val account: Account) : SignUpResult
@@ -109,6 +109,24 @@ object SupabaseAuth {
         if (code !in 200..299) throw AuthException(errorText(code, body))
     }.mapNetwork()
 
+    /**
+     * Hesabı həmişəlik silir (Google Play tələbi). Supabase-də istifadəçini yalnız service_role silə bilər, ona görə
+     * `delete-account` Edge Function-ı çağırılır (kodu: supabase/functions/delete-account). Açar tətbiqdə yoxdur:
+     * funksiya istifadəçinin öz giriş tokeni ilə kimliyi yoxlayır.
+     */
+    suspend fun deleteAccount(accessToken: String, refreshToken: String): Result<Unit> = runCatching {
+        var token = accessToken
+        if (token.isBlank()) {
+            if (refreshToken.isBlank()) throw AuthException("Sessiya tapılmadı. Çıxış edib yenidən daxil olun, sonra hesabı silin.")
+            val (code, body) = post("/auth/v1/token?grant_type=refresh_token", buildJsonObject { put("refresh_token", refreshToken) })
+            if (code !in 200..299) throw AuthException("Sessiyanın vaxtı bitib. Çıxış edib yenidən daxil olun, sonra hesabı silin.")
+            token = parse(body)["access_token"]?.jsonPrimitive?.contentOrNull.orEmpty()
+            if (token.isBlank()) throw AuthException("Sessiya tapılmadı. Çıxış edib yenidən daxil olun, sonra hesabı silin.")
+        }
+        val (status, _) = post("/functions/v1/delete-account", buildJsonObject { }, bearer = token)
+        if (status !in 200..299) throw AuthException("Hesab silinmədi. Bir az sonra yenidən cəhd edin.")
+    }.mapNetwork()
+
     // ---------- daxili ----------
     private fun <T> Result<T>.mapNetwork(): Result<T> = recoverCatching { e ->
         if (e is AuthException) throw e
@@ -122,7 +140,11 @@ object SupabaseAuth {
         val meta = user["user_metadata"] as? JsonObject
         val email = user["email"]?.jsonPrimitive?.contentOrNull ?: fallbackEmail
         val name = meta?.get("full_name")?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() } ?: email
-        return Account(email, name, o["refresh_token"]?.jsonPrimitive?.contentOrNull.orEmpty())
+        return Account(
+            email, name,
+            o["refresh_token"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+            o["access_token"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+        )
     }
 
     /** Xəta mətnlərini Azərbaycan dilinə çevirir (saytdakı authErr ilə eyni). */
@@ -142,7 +164,7 @@ object SupabaseAuth {
         }
     }
 
-    private suspend fun post(path: String, json: JsonObject): Pair<Int, String> = withContext(Dispatchers.IO) {
+    private suspend fun post(path: String, json: JsonObject, bearer: String? = null): Pair<Int, String> = withContext(Dispatchers.IO) {
         val c = URL(URL_BASE + path).openConnection() as HttpURLConnection
         try {
             c.requestMethod = "POST"
@@ -151,6 +173,7 @@ object SupabaseAuth {
             c.doOutput = true
             c.setRequestProperty("Content-Type", "application/json; charset=utf-8")
             c.setRequestProperty("apikey", ANON_KEY)
+            if (bearer != null) c.setRequestProperty("Authorization", "Bearer $bearer")
             c.outputStream.use { it.write(json.toString().toByteArray(Charsets.UTF_8)) }
             val code = c.responseCode
             val stream = if (code in 200..299) c.inputStream else c.errorStream

@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
             val st by vm.state.collectAsStateWithLifecycle()
             CografiyaTheme(darkOverride = st.darkMode) {
                 AppRoot(vm)
-                UpdatePrompt()
+                if (BuildConfig.SELF_UPDATE) UpdatePrompt()
             }
         }
     }

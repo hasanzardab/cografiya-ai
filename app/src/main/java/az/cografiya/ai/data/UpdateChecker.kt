@@ -1,5 +1,6 @@
 package az.cografiya.ai.data
 
+import az.cografiya.ai.BuildConfig
 import java.net.HttpURLConnection
 import java.net.URL
 import kotlinx.coroutines.Dispatchers
@@ -12,6 +13,7 @@ private const val RELEASES_API = "https://api.github.com/repos/hasanzardab/cogra
 
 /** GitHub Releases-dən ən son versiyanı oxuyur (həm dialoq, həm bildiriş üçün). Şəbəkə xətası olarsa null qaytarır. */
 suspend fun fetchUpdate(current: Int): AppUpdate? = withContext(Dispatchers.IO) {
+    if (!BuildConfig.SELF_UPDATE) return@withContext null // Play versiyasında GitHub yeniləməsi yoxdur
     try {
         val c = URL(RELEASES_API).openConnection() as HttpURLConnection
         c.connectTimeout = 6000

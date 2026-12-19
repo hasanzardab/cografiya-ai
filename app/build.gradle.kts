@@ -18,12 +18,12 @@ fun secret(name: String): String? = (keystoreProps.getProperty(name) ?: System.g
 
 android {
     namespace = "az.cografiya.ai"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "az.cografiya.ai"
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 36 // Google Play: yeni tətbiq və yeniləmələr üçün API 36 tələb olunur
         val buildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         versionCode = buildNumber
         versionName = "1.0.$buildNumber"
@@ -58,8 +58,12 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+            // GitHub-dan birbaşa yüklənən APK üçün öz-özünə yeniləmə xəbərdarlığı (yalnız debug/APK paylanması).
+            buildConfigField("boolean", "SELF_UPDATE", "true")
         }
         release {
+            // Google Play versiyası: yeniləmələri yalnız Play verir, GitHub-dan APK yükləməyə yönləndirmək qadağandır.
+            buildConfigField("boolean", "SELF_UPDATE", "false")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

@@ -75,7 +75,7 @@ object NotifScheduler {
             wm.enqueueUniquePeriodicWork(FACT, ExistingPeriodicWorkPolicy.KEEP, req)
         } else wm.cancelUniqueWork(FACT)
 
-        if (NotifPrefs.updates(c)) {
+        if (BuildConfig.SELF_UPDATE && NotifPrefs.updates(c)) {
             val req = PeriodicWorkRequestBuilder<UpdateCheckWorker>(12, TimeUnit.HOURS)
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .build()

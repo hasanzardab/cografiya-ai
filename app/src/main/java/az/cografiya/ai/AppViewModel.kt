@@ -69,7 +69,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val sessionEntered: StateFlow<Boolean> = _sessionEntered.asStateFlow()
 
     /** Qonaq: account == null. remember == false → hesab yalnız bu açılış üçün (diskdə saxlanmır). */
+    // Giriş tokeni yalnız yaddaşda saxlanır (diskə yazılmır); hesabı silmək üçün istifadə olunur.
+    private var accessToken: String = ""
+
     fun enter(account: az.cografiya.ai.data.SupabaseAuth.Account?, remember: Boolean) {
+        accessToken = account?.accessToken.orEmpty()
         _sessionEntered.value = true
         repo.update {
             it.copy(
@@ -104,8 +108,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (moved.lastTopicId != topicId) moved.copy(lastTopicId = topicId) else moved
     }
 
+    /** Hesabı serverdən silir və telefondakı bütün yerli məlumatı sıfırlayır. Uğurlu olsa giriş ekranı açılır. */
+    suspend fun deleteAccount(): Result<Unit> {
+        val r = az.cografiya.ai.data.SupabaseAuth.deleteAccount(accessToken, state.value.refreshToken)
+        if (r.isSuccess) {
+            accessToken = ""
+            _sessionEntered.value = false
+            repo.update { UserState() }
+        }
+        return r
+    }
+
     /** Hesabdan çıxış: giriş ekranı yenidən açılır. */
     fun signOut() {
+        accessToken = ""
         _sessionEntered.value = false
         repo.update { it.copy(entered = false, username = "", email = "", refreshToken = "") }
     }
