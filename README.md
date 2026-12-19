@@ -6,7 +6,7 @@ KSQ / BSQ / MİQ və məktəb coğrafiyası üzrə test, məlumat bazası və x�
 ```
 .github/workflows/android-build.yml   unit test + assembleDebug + APK artifact (+ imzalı release)
 settings.gradle.kts, build.gradle.kts, gradle.properties
-app/build.gradle.kts                  AGP 8.5.2, Kotlin 2.0.20, Compose BOM 2024.09.03, minSdk 26
+app/build.gradle.kts                  AGP 8.10.1, Kotlin 2.0.20, Compose BOM 2024.09.03, minSdk 26, targetSdk 36
 app/src/main/AndroidManifest.xml, res/
 app/src/main/assets/tests.json        8 test, 119 sual (cografiya.org-dan)
 app/src/main/assets/knowledge.json    29 mövzu + kateqoriyalar
@@ -54,12 +54,12 @@ node tools/export_exams.js && python3 tools/build_assets.py
 ```
 `tools/exams-data.js` və `tools/articles.json` saytdan kopyalanan mənbələrdir. Suallarda `topic` sahəsi açar sözlərlə təxmin edilib (səhv dəftəri və "zəif mövzu" bunun üzərindədir); JSON-da əl ilə düzəldə bilərsən.
 
-## Release imzası
-```
-keytool -genkeypair -v -keystore release.keystore -alias cografiya -keyalg RSA -keysize 2048 -validity 10000
-base64 -w0 release.keystore      # çıxışı KEYSTORE_BASE64 secret-inə yaz
-```
-Repo **Secrets**: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`. Release job `v*` tag-ı və ya əl ilə işə salınanda çıxır (APK + AAB). Keystore-u heç vaxt commit etmə (`.gitignore`-dadır) və itirmə: Play Store yeniləmələri ona bağlıdır.
+## Google Play-ə yükləmə
+Ətraflı: [docs/PLAY_STORE.md](docs/PLAY_STORE.md).
+Qısası: repo **Secrets**-ə `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` əlavə edin →
+**Actions → Play Release (AAB) → Run workflow** → `CografiyaAI-release-aab` artefaktındakı `.aab` faylını Play Console-a yükləyin.
+`targetSdk 36` (Play tələbi), release versiyasında GitHub-dan yeniləmə xəbərdarlığı **söndürülüb** (`BuildConfig.SELF_UPDATE`);
+Debug APK (saytdan birbaşa yükləmə) üçün o, açıq qalır. Keystore-u heç vaxt commit etməyin və itirməyin.
 
 ## Məlum məhdudiyyətlər
 - Test suallarında şəkil (`figure`) dəstəyi var, lakin saytın bazasında hələ sxemli sual yoxdur.
