@@ -32,6 +32,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
 import az.cografiya.ai.logic.Analytics
 import az.cografiya.ai.logic.DailyFact
+import az.cografiya.ai.logic.Games
 import az.cografiya.ai.ui.components.SectionTitle
 import az.cografiya.ai.ui.components.formatDate
 import java.time.LocalDate
@@ -50,10 +51,10 @@ private fun SoftCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = nul
 fun HomeScreen(
     vm: AppViewModel,
     onQuick: () -> Unit,
-    onOpenResult: (String) -> Unit,
     onMistakes: () -> Unit,
     onOpenTopic: (String) -> Unit,
     onAllTopics: () -> Unit,
+    onOpenGame: (String) -> Unit,
     onSettings: () -> Unit,
 ) {
     val st by vm.state.collectAsStateWithLifecycle()
@@ -64,12 +65,6 @@ fun HomeScreen(
     val doneToday = today.toString() in st.activeDays
     val openMistakes = st.mistakes.count { !it.mastered }
     val fact = remember(c) { DailyFact.pick(c.facts) }
-    // «Davam et»: son oxunan yarımçıq mövzu, yoxdursa ilk oxunmamış mövzu
-    val resume = remember(c, st.lastTopicId, st.readProgress) {
-        c.topicById[st.lastTopicId]?.takeIf { (st.readProgress[it.id] ?: 0f) < 0.99f }
-            ?: c.topics.firstOrNull { (st.readProgress[it.id] ?: 0f) < 0.99f }
-            ?: c.topics.firstOrNull()
-    }
     val first = st.username.trim().split(Regex("\\s+")).firstOrNull().orEmpty()
 
     Column(Modifier.fillMaxSize()) {
@@ -111,23 +106,6 @@ fun HomeScreen(
                 if (fact.tag.isNotBlank()) Text(fact.tag.uppercase(), color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.5.sp)
             }
         }
-        // Davam et
-        if (resume != null) item {
-            val p = st.readProgress[resume.id] ?: 0f
-            SoftCard(Modifier.fillMaxWidth(), onClick = { onOpenTopic(resume.id) }) {
-                Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(if (p > 0f) "Davam et" else "Oxumağa başla", style = MaterialTheme.typography.labelLarge, color = BlueA)
-                        Text(resume.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        Text("${resume.section} · ${resume.readMin} dəq", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        if (p > 0f) LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp), color = BlueA)
-                    }
-                    Box(Modifier.size(42.dp).background(Brush.linearGradient(listOf(BlueA, BlueB)), CircleShape), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Filled.ArrowForward, null, tint = Color.White)
-                    }
-                }
-            }
-        }
         // Mövzu kartları
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -153,13 +131,20 @@ fun HomeScreen(
                 }
             }
         }
-        // Hədəf
+        // Oyunlar
+        item { SectionTitle("Oyunlar") }
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                SectionTitle("Hədəf")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("MİQ", "KSQ", "BSQ").forEach { g ->
-                        FilterChip(selected = st.goal == g, onClick = { vm.setGoal(g) }, label = { Text(g) })
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 10.dp)) {
+                items(Games.all, key = { it.id }) { g ->
+                    SoftCard(Modifier.width(220.dp), onClick = { onOpenGame(g.id) }) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                "⛰️ OYUN · ${g.kind.uppercase()}",
+                                style = MaterialTheme.typography.labelSmall, color = BlueA, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(g.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, minLines = 2)
+                            Text("${g.count} zirvə · internetsiz", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
             }
@@ -187,21 +172,6 @@ fun HomeScreen(
                         Text("Səhv dəftəri: $openMistakes sual", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         Text("Təkrarla və ya mini-test yarat", style = MaterialTheme.typography.bodySmall)
                     }
-                }
-            }
-        }
-        item { SectionTitle("Son testlər") }
-        if (st.results.isEmpty()) {
-            item { Text("Hələ test həll edilməyib.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        }
-        items(st.results.take(5), key = { it.id }) { r ->
-            SoftCard(Modifier.fillMaxWidth(), onClick = { onOpenResult(r.id) }) {
-                Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(r.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(formatDate(r.timestamp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Text("${r.percent}%", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BlueA)
                 }
             }
         }

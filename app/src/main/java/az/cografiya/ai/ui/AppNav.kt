@@ -101,7 +101,6 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                 HomeScreen(
                     vm,
                     onQuick = { go(vm.startQuick(10)) },
-                    onOpenResult = { id -> nav.navigate("result/$id") },
                     onMistakes = { nav.navigate("mistakes") },
                     onOpenTopic = ::openTopic,
                     onAllTopics = {
@@ -111,6 +110,7 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                             restoreState = true
                         }
                     },
+                    onOpenGame = { id -> nav.navigate("game/${Uri.encode(id)}") },
                     onSettings = { nav.navigate("settings") },
                 )
             }
@@ -149,6 +149,9 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
             composable("maps") { MapsScreen(vm, onOpen = { id -> nav.navigate("map/${Uri.encode(id)}") }) }
             composable("map/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { e ->
                 MapViewerScreen(vm, Uri.decode(e.arguments?.getString("id").orEmpty()), onBack = { nav.popBackStack() })
+            }
+            composable("game/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { e ->
+                az.cografiya.ai.ui.screens.GameScreen(Uri.decode(e.arguments?.getString("id").orEmpty()), onBack = { nav.popBackStack() })
             }
             composable("run") {
                 RunnerScreen(
