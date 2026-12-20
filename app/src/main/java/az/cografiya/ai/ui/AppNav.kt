@@ -111,8 +111,12 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                         }
                     },
                     onOpenGame = { id -> nav.navigate("game/${Uri.encode(id)}") },
+                    onAllGames = { nav.navigate("games") },
                     onSettings = { nav.navigate("settings") },
                 )
+            }
+            composable("games") {
+                az.cografiya.ai.ui.screens.GamesScreen(onBack = { nav.popBackStack() }, onOpenGame = { id -> nav.navigate("game/${Uri.encode(id)}") })
             }
             composable("settings") { az.cografiya.ai.ui.screens.SettingsScreen(vm, onBack = { nav.popBackStack() }) }
             composable("tests") {

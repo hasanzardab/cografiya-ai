@@ -55,6 +55,7 @@ fun HomeScreen(
     onOpenTopic: (String) -> Unit,
     onAllTopics: () -> Unit,
     onOpenGame: (String) -> Unit,
+    onAllGames: () -> Unit,
     onSettings: () -> Unit,
 ) {
     val st by vm.state.collectAsStateWithLifecycle()
@@ -132,18 +133,23 @@ fun HomeScreen(
             }
         }
         // Oyunlar
-        item { SectionTitle("Oyunlar") }
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                SectionTitle("Oyunlar", Modifier.weight(1f))
+                Text("Hamısı", color = BlueA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable(onClick = onAllGames))
+            }
+        }
         item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 10.dp)) {
-                items(Games.all, key = { it.id }) { g ->
+                items(Games.featured, key = { it.id }) { g ->
                     SoftCard(Modifier.width(220.dp), onClick = { onOpenGame(g.id) }) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(
-                                "⛰️ OYUN · ${g.kind.uppercase()}",
+                                "${g.emoji} OYUN · ${g.kind.uppercase()}",
                                 style = MaterialTheme.typography.labelSmall, color = BlueA, maxLines = 1, overflow = TextOverflow.Ellipsis,
                             )
                             Text(g.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, minLines = 2)
-                            Text("${g.count} zirvə · internetsiz", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("${g.count} ${g.unit} · internetsiz", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
