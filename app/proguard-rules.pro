@@ -6,3 +6,6 @@
 -keep,includedescriptorclasses class az.cografiya.ai.**$$serializer { *; }
 -keepclassmembers class az.cografiya.ai.** { *** Companion; }
 -keepclasseswithmembers class az.cografiya.ai.** { kotlinx.serialization.KSerializer serializer(...); }
+
+# WebView JS interface (oyunlar)
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
