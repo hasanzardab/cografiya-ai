@@ -24,8 +24,8 @@ import java.net.URLEncoder
  * Burada yalnız açıq (publishable/anon) açar var; service_role açarını heç vaxt tətbiqə qoymayın.
  */
 object SupabaseAuth {
-    private const val URL_BASE = "https://rhdfijmephdocxksfsix.supabase.co"
-    private const val ANON_KEY = "sb_publishable_GLEkQjz6m-XjYBF4u6lySA_feJMRsU8"
+    internal const val URL_BASE = "https://rhdfijmephdocxksfsix.supabase.co"
+    internal const val ANON_KEY = "sb_publishable_GLEkQjz6m-XjYBF4u6lySA_feJMRsU8"
     // E-poçt linkləri (təsdiq, parol yeniləmə) saytda açılır; bu ünvan Supabase Redirect URLs siyahısındadır.
     private const val SITE_URL = "https://cografiya.org/"
 

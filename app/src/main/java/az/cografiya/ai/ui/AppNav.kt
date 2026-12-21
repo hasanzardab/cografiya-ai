@@ -209,11 +209,13 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                 az.cografiya.ai.ui.screens.GamesScreen(onBack = { nav.popBackStack() }, onOpenGame = { id -> nav.navigate("game/${Uri.encode(id)}") })
             }
             composable("settings") { az.cografiya.ai.ui.screens.SettingsScreen(vm, onBack = { nav.popBackStack() }) }
+            composable("yaris") { az.cografiya.ai.ui.screens.YarisScreen(vm, onBack = { nav.popBackStack() }) }
             composable("tests") {
                 TestsScreen(
                     vm,
                     onOpenSection = { key -> nav.navigate("testsection/${Uri.encode(key)}") },
                     onMistakes = { nav.navigate("mistakes") },
+                    onYaris = { nav.navigate("yaris") },
                 )
             }
             composable("testsection/{key}", arguments = listOf(navArgument("key") { type = NavType.StringType })) { e ->

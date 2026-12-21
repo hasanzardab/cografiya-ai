@@ -97,6 +97,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    private var tokenAt = 0L
+
+    /** Müəllim əməliyyatları üçün etibarlı token; yoxdursa null. */
+    suspend fun teacherToken(): String? {
+        if (accessToken.isNotBlank() && System.currentTimeMillis() - tokenAt < 50 * 60_000) return accessToken
+        val refresh = state.value.refreshToken
+        if (refresh.isBlank()) return accessToken.ifBlank { null }
+        val (access, next) = az.cografiya.ai.data.YarisApi.refresh(refresh) ?: return null
+        accessToken = access
+        tokenAt = System.currentTimeMillis()
+        repo.update { it.copy(refreshToken = next) }
+        return access
+    }
+
     fun setDarkMode(dark: Boolean?) = repo.update { it.copy(darkMode = dark) }
 
     // ---------- Ayarlar ----------

@@ -1,5 +1,10 @@
 package az.cografiya.ai.ui.screens
 
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -55,14 +60,14 @@ fun HomeScreen(
     Column(Modifier.fillMaxSize()) {
     WaveHeader(first, onSettings)
     LazyColumn(
-        Modifier.weight(1f).fillMaxWidth(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp),
+        Modifier.weight(1f).fillMaxWidth().fadingEdges(top = 24.dp),
+        contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
         // Bilirsinizmi?
         if (fact != null) item {
             Column(
-                Modifier.fillMaxWidth().shadow(8.dp, CardShape, ambientColor = BlueA, spotColor = BlueA).clip(CardShape)
+                Modifier.padding(horizontal = 20.dp).fillMaxWidth().shadow(8.dp, CardShape, ambientColor = BlueA, spotColor = BlueA).clip(CardShape)
                     .background(Brush.linearGradient(listOf(BlueA, BlueB))).padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
@@ -77,13 +82,13 @@ fun HomeScreen(
         }
         // Mövzu kartları
         item {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
                 SectionTitle("Mövzular", Modifier.weight(1f))
                 Text("Hamısı", color = BlueA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable(onClick = onAllTopics))
             }
         }
         item {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 10.dp)) {
+            LazyRow(Modifier.fadingEdges(side = 24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 10.dp)) {
                 items(c.topics.take(12), key = { it.id }) { t ->
                     val p = st.readProgress[t.id] ?: 0f
                     ColorCard(
@@ -95,13 +100,13 @@ fun HomeScreen(
         }
         // Oyunlar
         item {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
                 SectionTitle("Oyunlar", Modifier.weight(1f))
                 Text("Hamısı", color = BlueA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable(onClick = onAllGames))
             }
         }
         item {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 10.dp)) {
+            LazyRow(Modifier.fadingEdges(side = 24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 10.dp)) {
                 items(Games.featured, key = { it.id }) { g ->
                     ColorCard(g.id, g.emoji, g.kind, g.title, g.meta, Modifier.width(200.dp)) { onOpenGame(g.id) }
                 }
@@ -110,7 +115,7 @@ fun HomeScreen(
         if (openMistakes > 0) {
             item {
                 Card(
-                    Modifier.fillMaxWidth().clickable(onClick = onMistakes), shape = CardShape,
+                    Modifier.padding(horizontal = 20.dp).fillMaxWidth().clickable(onClick = onMistakes), shape = CardShape,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
                 ) {
                     Column(Modifier.padding(16.dp)) {
@@ -123,6 +128,18 @@ fun HomeScreen(
     }
     }
 }
+
+/** Kənarlarda məzmunu kəskin kəsmək əvəzinə tədricən şəffaflaşdırır. */
+private fun Modifier.fadingEdges(top: Dp = 0.dp, side: Dp = 0.dp) =
+    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
+        drawContent()
+        val clear = listOf(Color.Transparent, Color.Black)
+        if (top > 0.dp) drawRect(Brush.verticalGradient(clear, 0f, top.toPx()), blendMode = BlendMode.DstIn)
+        if (side > 0.dp) {
+            val f = side.toPx() / size.width
+            drawRect(Brush.horizontalGradient(0f to Color.Transparent, f to Color.Black, 1f - f to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn)
+        }
+    }
 
 @Composable
 private fun WaveHeader(first: String, onSettings: () -> Unit) {

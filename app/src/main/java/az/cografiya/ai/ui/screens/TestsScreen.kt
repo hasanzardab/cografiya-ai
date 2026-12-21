@@ -23,7 +23,7 @@ import az.cografiya.ai.logic.TestSections
  * bölmə ekranı (sinif bölmələrində KSQ/BSQ/DQ filtri) → giriş səhifəsi → imtahan.
  */
 @Composable
-fun TestsScreen(vm: AppViewModel, onOpenSection: (String) -> Unit, onMistakes: () -> Unit) {
+fun TestsScreen(vm: AppViewModel, onOpenSection: (String) -> Unit, onMistakes: () -> Unit, onYaris: () -> Unit) {
     val content by vm.content.collectAsStateWithLifecycle()
     val st by vm.state.collectAsStateWithLifecycle()
     val c = content ?: return
@@ -41,6 +41,7 @@ fun TestsScreen(vm: AppViewModel, onOpenSection: (String) -> Unit, onMistakes: (
                 Text("Bölməni seçin, sonra testi vaxtla həll edin.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+        item { androidx.compose.material3.Button(onClick = onYaris, modifier = Modifier.fillMaxWidth()) { Text("🏆 Yarışlar: yarat və ya kodla qoşul") } }
         item {
             val open = st.mistakes.count { !it.mastered }
             if (open > 0) OutlinedButton(onClick = onMistakes, modifier = Modifier.fillMaxWidth()) { Text("Səhv dəftəri ($open)") }
