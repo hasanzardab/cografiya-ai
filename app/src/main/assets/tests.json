@@ -1,1721 +1,1840 @@
 {
- "version": 1,
- "tests": [
-  {
-   "id": "bsq8_1",
-   "grade": "8",
-   "kind": "BSQ",
-   "code": "BSQ 1",
-   "title": "8-ci sinif · BSQ 1",
-   "level": "Orta",
-   "desc": "İqtisadi coğrafiya, xəritələr və miqyas, coğrafi koordinatlar, saat qurşaqları, litosfer tavaları, passat və musson küləkləri.",
-   "passScore": 10,
-   "timeSec": 1200,
-   "questions": [
+  "version": 1,
+  "tests": [
     {
-     "id": "bsq8_1_q1",
-     "text": "\"İqtisadi coğrafiya\" terminini ilk dəfə elmə hansı alim gətirmişdir?",
-     "options": [
-      "Q.K. Gül",
-      "M.V. Lomonosov",
-      "B. Budaqov",
-      "M. Lazarev"
-     ],
-     "answer": 1,
-     "topic": "umumi",
-     "explanation": "\"İqtisadi coğrafiya\" terminini elmə ilk dəfə rus alimi M.V. Lomonosov gətirmişdir."
+      "id": "bsq8_1",
+      "grade": "8",
+      "kind": "BSQ",
+      "code": "BSQ 1",
+      "title": "8-ci sinif · BSQ 1",
+      "level": "Orta",
+      "desc": "İqtisadi coğrafiya, xəritələr və miqyas, coğrafi koordinatlar, saat qurşaqları, litosfer tavaları, passat və musson küləkləri.",
+      "passScore": 10,
+      "timeSec": 1200,
+      "questions": [
+        {
+          "id": "bsq8_1_q1",
+          "text": "\"İqtisadi coğrafiya\" terminini ilk dəfə elmə hansı alim gətirmişdir?",
+          "options": [
+            "Q.K. Gül",
+            "M.V. Lomonosov",
+            "B. Budaqov",
+            "M. Lazarev"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "explanation": "\"İqtisadi coğrafiya\" terminini elmə ilk dəfə rus alimi M.V. Lomonosov gətirmişdir.",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q2",
+          "text": "Yeni ərazilərin kəşf edilib xəritəyə köçürülməsi hansı elmin inkişafına səbəb olmuşdur?",
+          "options": [
+            "Botanika",
+            "Kartoqrafiya",
+            "Fizika",
+            "Okeanologiya"
+          ],
+          "answer": 1,
+          "topic": "xerite",
+          "explanation": "Xəritələrin hazırlanması elmi kartoqrafiyadır; yeni kəşflər onun inkişafına güclü təkan vermişdir.",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q3",
+          "text": "Bakıdan başlanğıc meridiana qədər olan məsafəni tapın (Bakı 50° şərq uzunluğunda yerləşir, 40° şm. enliyinin 1° qövsünün uzunluğu 85,4 km-dir).",
+          "options": [
+            "3416 km",
+            "4270 km",
+            "2135 km",
+            "5124 km"
+          ],
+          "answer": 1,
+          "topic": "xerite",
+          "explanation": "Məsafə = 50° × 85,4 km = 4270 km.",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q4",
+          "text": "Tematik xəritələrə aid olanları seçin:\n1) fiziki  2) siyasi  3) torpaq  4) iqtisadi  5) əhali  6) kompleks",
+          "options": [
+            "1, 2, 6",
+            "3, 4, 5",
+            "1, 3, 4",
+            "2, 5, 6",
+            "3, 4, 6"
+          ],
+          "answer": 1,
+          "topic": "xerite",
+          "explanation": "Torpaq, iqtisadi və əhali xəritələri konkret bir mövzunu əks etdirən tematik xəritələrdir. Fiziki və siyasi xəritələr ümumcoğrafi xəritələrdir.",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q5",
+          "text": "Bu üsul vasitəsilə əhalinin yerləşməsini, heyvanların sayını göstərmək olar. Bu üsul hansıdır?",
+          "options": [
+            "Nöqtələr",
+            "İzoxətlər",
+            "Keyfiyyət fonu",
+            "Areal",
+            "Hərəkət xətləri"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "explanation": "Nöqtələr üsulu ilə əhalinin yerləşməsi, heyvanların sayı kimi kəmiyyət göstəriciləri xəritədə nöqtələrlə verilir.",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q6",
+          "text": "Bakıda (III saat qurşağı) saat 12:30-dur. Tokioda (IX saat qurşağı) saat neçədir?",
+          "options": [
+            "18:30",
+            "06:30",
+            "21:30",
+            "15:30"
+          ],
+          "answer": 0,
+          "topic": "kosmos",
+          "explanation": "Saat qurşaqları arasındakı fərq 9 − 3 = 6 saatdır. Tokio şərqdə olduğundan 12:30 + 6 saat = 18:30.",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q7",
+          "text": "İqtisadi və sosial coğrafiyanın sahələrini seçin:\n1) Sənaye coğrafiyası  2) Əhali coğrafiyası  3) İqlimşünaslıq  4) Kənd təsərrüfatı coğrafiyası  5) Hidrologiya  6) Torpaq coğrafiyası",
+          "options": [
+            "1, 2, 4",
+            "1, 3, 5",
+            "2, 4, 6",
+            "3, 5, 6",
+            "1, 4, 6"
+          ],
+          "answer": 0,
+          "topic": "ehali",
+          "explanation": "Sənaye, əhali və kənd təsərrüfatı coğrafiyası iqtisadi və sosial coğrafiyaya aiddir. İqlimşünaslıq, hidrologiya və torpaq coğrafiyası fiziki coğrafiyanın sahələridir.",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q8",
+          "text": "1:200 000-dən 1:1 000 000-a qədər olan xəritələr miqyasına görə necə xəritələrdir?",
+          "options": [
+            "Böyük miqyaslı",
+            "Kiçik miqyaslı",
+            "Orta miqyaslı",
+            "Plan miqyaslı"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "explanation": "Miqyası 1:200 000 ilə 1:1 000 000 arasında olan xəritələr orta miqyaslı xəritələrdir.",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q9",
+          "text": "Bakı şəhəri 40° şm. en. və 50° şq. u.-da yerləşir. Bakı şəhərindən ekvatora qədər məsafəni tapın.",
+          "options": [
+            "5550 km",
+            "5613,4 km",
+            "4440 km",
+            "4611,6 km"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "explanation": "Meridianın 1° qövsü təxminən 111 km-dir. Məsafə = 40° × 111 km = 4440 km.",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q10",
+          "text": "Tetis okeanının qalıqlarını seçin:\n1) Aralıq dənizi  2) Xəzər dənizi  3) Şimal dənizi  4) Yapon dənizi  5) Qara dəniz  6) Qvineya körfəzi",
+          "options": [
+            "1, 2, 5",
+            "2, 3, 4",
+            "1, 3, 6",
+            "3, 4, 6",
+            "2, 4, 5"
+          ],
+          "answer": 0,
+          "topic": "hidrosfer",
+          "explanation": "Aralıq, Xəzər və Qara dənizlər qədim Tetis okeanının qalıqlarıdır.",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q11",
+          "text": "Cümləni tamamlayın: Materik tipli litosfer tavalarının toqquşmasından ______ dağlar yaranır.",
+          "options": [
+            "qırışıqlı",
+            "vulkanik",
+            "bloklu",
+            "günbəzvari"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Materik tavaları toqquşduqda süxur layları qırışıq əmələ gətirir və qırışıqlı dağlar yaranır (məs. Himalay, Alp).",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q12",
+          "text": "Passat küləklərinin istiqamətini müəyyənləşdirin.",
+          "options": [
+            "Ekvatordan tropiklərə",
+            "Tropiklərdən ekvatora",
+            "Tropiklərdən mülayim enliklərə",
+            "Qütblərdən mülayim enliklərə"
+          ],
+          "answer": 1,
+          "topic": "atmosfer",
+          "explanation": "Passatlar tropik yüksək təzyiq qurşaqlarından ekvatorial aşağı təzyiq qurşağına doğru əsir.",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q13",
+          "text": "Mussonların təsirinə məruz qalan əraziləri seçin:\n1) Malakka y.a.  2) Madaqaskar a.  3) Alyaska y.a.  4) Kuril a.-rı  5) Şimal d.  6) Yapon d.",
+          "options": [
+            "1, 2, 3",
+            "4, 5, 6",
+            "1, 4, 6",
+            "2, 3, 5"
+          ],
+          "answer": 2,
+          "topic": "atmosfer",
+          "explanation": "Malakka yarımadası, Kuril adaları və Yapon dənizi sahəsi Şərqi və Cənub-Şərqi Asiyanın musson təsirinə məruz qalan ərazilərdir.",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q14",
+          "text": "Yay mussonları haradan haraya əsir?",
+          "options": [
+            "Okeandan quruya",
+            "Qurudan okeana",
+            "Qütblərdən ekvatora",
+            "Mülayim enliklərdən qütblərə"
+          ],
+          "answer": 0,
+          "topic": "kosmos",
+          "explanation": "Yayda quru qızdığından təzyiq azalır və nəmli hava kütlələri okeandan quruya doğru əsir; bu, yağıntılı yay mussonudur.",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q15",
+          "text": "Xəzər dənizini tədqiq etmiş alim kimdir?",
+          "options": [
+            "B. Budaqov",
+            "M. Müseyibov",
+            "Q.R. Mirzəzadə",
+            "Q. Gül"
+          ],
+          "answer": 2,
+          "topic": "hidrosfer",
+          "points": 1
+        },
+        {
+          "id": "bsq8_1_q16",
+          "text": "Tokio (140° ş.u.) hansı saat qurşağındadır?",
+          "options": [
+            "VIII",
+            "VII",
+            "IX",
+            "X"
+          ],
+          "answer": 2,
+          "topic": "kosmos",
+          "explanation": "Saat qurşağı nömrəsi coğrafi uzunluğun 15°-yə bölünməsi ilə tapılır: 140° : 15° ≈ 9,3, yəni IX saat qurşağı.",
+          "points": 1
+        }
+      ]
     },
     {
-     "id": "bsq8_1_q2",
-     "text": "Yeni ərazilərin kəşf edilib xəritəyə köçürülməsi hansı elmin inkişafına səbəb olmuşdur?",
-     "options": [
-      "Botanika",
-      "Kartoqrafiya",
-      "Fizika",
-      "Okeanologiya"
-     ],
-     "answer": 1,
-     "topic": "xerite",
-     "explanation": "Xəritələrin hazırlanması elmi kartoqrafiyadır; yeni kəşflər onun inkişafına güclü təkan vermişdir."
+      "id": "ksq",
+      "grade": "6",
+      "kind": "KSQ",
+      "code": "KSQ",
+      "title": "Coğrafi mövqe və sərhədlər",
+      "level": "Asan",
+      "desc": "Azərbaycanın coğrafi mövqeyi, qonşu ölkələri, əsas şəhərləri və inzibati bölgüsü üzrə əsas anlayışlar.",
+      "passScore": 6,
+      "timeSec": 0,
+      "questions": [
+        {
+          "id": "ksq_q1",
+          "text": "Azərbaycanın paytaxtı hansı şəhərdir?",
+          "options": [
+            "Gəncə",
+            "Bakı",
+            "Sumqayıt",
+            "Naxçıvan şəhəri"
+          ],
+          "answer": 1,
+          "topic": "azerbaycan",
+          "points": 1
+        },
+        {
+          "id": "ksq_q2",
+          "text": "Azərbaycan hansı dənizin sahilində yerləşir?",
+          "options": [
+            "Qara dəniz",
+            "Aralıq dənizi",
+            "Xəzər dənizi",
+            "Egey dənizi"
+          ],
+          "answer": 2,
+          "topic": "hidrosfer",
+          "points": 1
+        },
+        {
+          "id": "ksq_q3",
+          "text": "Aşağıdakılardan hansı Azərbaycanla quru sərhədi olan ölkə DEYİL?",
+          "options": [
+            "Gürcüstan",
+            "İran",
+            "Almaniya",
+            "Rusiya"
+          ],
+          "answer": 2,
+          "topic": "azerbaycan",
+          "points": 1
+        },
+        {
+          "id": "ksq_q4",
+          "text": "Azərbaycanın tərkibindəki muxtar respublikanın adı nədir?",
+          "options": [
+            "Qarabağ MR",
+            "Naxçıvan MR",
+            "Lənkəran MR",
+            "Şəki MR"
+          ],
+          "answer": 1,
+          "topic": "azerbaycan",
+          "points": 1
+        },
+        {
+          "id": "ksq_q5",
+          "text": "cografiya.org-un xəritəsində Azərbaycanın neçə inzibati ərazisi (rayon və şəhər) qeyd olunub?",
+          "options": [
+            "51",
+            "66",
+            "77",
+            "82"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 1
+        },
+        {
+          "id": "ksq_q6",
+          "text": "Azərbaycanın əhaliyə görə ikinci böyük şəhəri hansıdır?",
+          "options": [
+            "Sumqayıt",
+            "Gəncə",
+            "Mingəçevir",
+            "Naxçıvan şəhəri"
+          ],
+          "answer": 1,
+          "topic": "azerbaycan",
+          "points": 1
+        },
+        {
+          "id": "ksq_q7",
+          "text": "Şəki şəhəri hansı iqtisadi rayona daxildir?",
+          "options": [
+            "Quba-Xaçmaz",
+            "Şəki-Zaqatala",
+            "Gəncə-Qazax",
+            "Aran"
+          ],
+          "answer": 1,
+          "topic": "ehali",
+          "points": 1
+        },
+        {
+          "id": "ksq_q8",
+          "text": "Naxçıvan Muxtar Respublikasının paytaxtı hansı şəhərdir?",
+          "options": [
+            "Şərur",
+            "Ordubad",
+            "Naxçıvan şəhəri",
+            "Culfa"
+          ],
+          "answer": 2,
+          "topic": "azerbaycan",
+          "points": 1
+        }
+      ]
     },
     {
-     "id": "bsq8_1_q3",
-     "text": "Bakıdan başlanğıc meridiana qədər olan məsafəni tapın (Bakı 50° şərq uzunluğunda yerləşir, 40° şm. enliyinin 1° qövsünün uzunluğu 85,4 km-dir).",
-     "options": [
-      "3416 km",
-      "4270 km",
-      "2135 km",
-      "5124 km"
-     ],
-     "answer": 1,
-     "topic": "xerite",
-     "explanation": "Məsafə = 50° × 85,4 km = 4270 km."
+      "id": "bsq",
+      "grade": "7",
+      "kind": "BSQ",
+      "code": "BSQ",
+      "title": "7-ci sinif I yarımil",
+      "level": "Orta",
+      "desc": "Böyük coğrafi kəşflər, Yerin kainatda mövqeyi, ekzogen proseslər, relyef formaları və xəritə miqyası.",
+      "passScore": 11,
+      "timeSec": 900,
+      "questions": [
+        {
+          "id": "bsq_q1",
+          "text": "Vasko Da Qamanın səyahətinin əhəmiyyəti nədir?",
+          "options": [
+            "Hindistana dəniz yolu açıldı",
+            "Yeni dünya kəşf olundu",
+            "Yerin kürə formasında olması sübut olundu",
+            "Vahid dünya okeanının varlığı məlum oldu"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "bsq_q2",
+          "text": "Bir nöqtənin digər nöqtəyə nisbətən şaquli xətt üzrə hündürlük fərqi necə adlanır?",
+          "options": [
+            "mütləq hündürlük",
+            "nisbi hündürlük",
+            "azimutal hündürlük",
+            "dəqiq hündürlük"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "bsq_q3",
+          "text": "Yer kürəsinin öz xəyali oxu ətrafında tam dövretmə müddəti nə qədərdir?",
+          "options": [
+            "20 saat",
+            "12 saat",
+            "24 saat",
+            "72 saat"
+          ],
+          "answer": 2,
+          "topic": "azerbaycan",
+          "points": 1
+        },
+        {
+          "id": "bsq_q4",
+          "text": "Dağları seçin:",
+          "options": [
+            "Himalay, Alp, Qafqaz",
+            "Kotopaxi, Lənkəran, Kolxida",
+            "Amazon, Qafqaz, Kotopaxi",
+            "Alp, Kolxida, Lənkəran"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 1
+        },
+        {
+          "id": "bsq_q5",
+          "text": "Günəş sisteminin daxili planetlər qrupunu müəyyən edin:",
+          "options": [
+            "Merkuri, Venera, Yer",
+            "Saturn, Uran, Neptun",
+            "Merkuri, Saturn, Uran",
+            "Venera, Yupiter, Neptun"
+          ],
+          "answer": 0,
+          "topic": "kosmos",
+          "points": 1
+        },
+        {
+          "id": "bsq_q6",
+          "text": "Üzvi aşınma nəyə deyilir?",
+          "options": [
+            "Süxurların suda həll olaraq tərkibini dəyişməsinə",
+            "Küləyin təsirindən süxurların parçalanmasına",
+            "Canlı orqanizmlərin təsirilə süxurların parçalanmasına",
+            "Temperatur dəyişməsindən süxurların parçalanmasına"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "bsq_q7",
+          "text": "Ekzogen proseslərə hansılar aiddir?",
+          "options": [
+            "Aşınma, eroziya",
+            "Eroziya, zəlzələ",
+            "Vulkanizm, denudasiya",
+            "Aşınma, tavaların hərəkəti"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "bsq_q8",
+          "text": "Materik dayazlığı (şelf) nəyə deyilir?",
+          "options": [
+            "Materikin sualtı davamında 200 metrə qədər dərinlikdəki əraziyə",
+            "Yer səthinin çökmüş hissələrinə",
+            "Okeanda 3000 metrə qədər dərinlikdə olan ərazilərə",
+            "Çökmə süxurların nazik olduğu ərazilərə"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "bsq_q9",
+          "text": "Yer hansı planetlərin orbitləri arasında hərəkət edir?",
+          "options": [
+            "Merkuri və Venera",
+            "Venera və Mars",
+            "Yupiter və Saturn",
+            "Mars və Saturn"
+          ],
+          "answer": 1,
+          "topic": "kosmos",
+          "points": 1
+        },
+        {
+          "id": "bsq_q10",
+          "text": "Yeni dünya dedikdə hansı qitə nəzərdə tutulur?",
+          "options": [
+            "Avropa",
+            "Amerika",
+            "Asiya",
+            "Afrika"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "bsq_q11",
+          "text": "1:400000 ədədi miqyasını izahlı miqyasa çevirin:",
+          "options": [
+            "1 sm-də 400 m",
+            "1 sm-də 40 km",
+            "1 sm-də 4 km",
+            "1 sm-də 400 km"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 1
+        },
+        {
+          "id": "bsq_q12",
+          "text": "Azərbaycandan qərbdə yerləşən ölkələr hansılardır?",
+          "options": [
+            "Portuqaliya, Qazaxıstan, Çin",
+            "Türkiyə, İtaliya, Türkmənistan",
+            "İran, İspaniya, Yunanıstan",
+            "Türkiyə, İtaliya, İspaniya"
+          ],
+          "answer": 3,
+          "topic": "azerbaycan",
+          "points": 1
+        },
+        {
+          "id": "bsq_q13",
+          "text": "Yerin öz oxu ətrafında hərəkəti zamanı yaranan hadisələrdən DEYİL:",
+          "options": [
+            "Gecə-gündüz növbələşir",
+            "Fəsillər yaranır",
+            "Brizlər əmələ gəlir",
+            "Coğrafi uzunluqlar arasında yerli vaxt fərqi yaranır"
+          ],
+          "answer": 1,
+          "topic": "kosmos",
+          "points": 1
+        },
+        {
+          "id": "bsq_q14",
+          "text": "Akkumulyativ düzənlikləri seçin:",
+          "options": [
+            "Qərbi Sibir, Turan, Amazon",
+            "Böyük Səhra, Qərbi Avstraliya, Braziliya",
+            "Qərbi Avstraliya, Amazon, Braziliya",
+            "Böyük Səhra, Qərbi Sibir, Turan"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "bsq_q15",
+          "text": "Fəsillərin əmələ gəlməsinin ikinci səbəbini göstərin:",
+          "options": [
+            "Ayın cazibə qüvvəsi",
+            "Yer oxunun orbit müstəvisinə meyilli olması",
+            "Yerin Günəşdən məsafəsinin dəyişməsi",
+            "Günəş şüalarının düşmə bucağının sabit qalması"
+          ],
+          "answer": 1,
+          "topic": "kosmos",
+          "points": 1
+        }
+      ]
     },
     {
-     "id": "bsq8_1_q4",
-     "text": "Tematik xəritələrə aid olanları seçin:\n1) fiziki  2) siyasi  3) torpaq  4) iqtisadi  5) əhali  6) kompleks",
-     "options": [
-      "1, 2, 6",
-      "3, 4, 5",
-      "1, 3, 4",
-      "2, 5, 6",
-      "3, 4, 6"
-     ],
-     "answer": 1,
-     "topic": "xerite",
-     "explanation": "Torpaq, iqtisadi və əhali xəritələri konkret bir mövzunu əks etdirən tematik xəritələrdir. Fiziki və siyasi xəritələr ümumcoğrafi xəritələrdir."
+      "id": "bsq2",
+      "grade": "7",
+      "kind": "BSQ",
+      "code": "BSQ 2",
+      "title": "7-ci sinif · BSQ 2",
+      "level": "Orta",
+      "desc": "Atmosfer təzyiqi və küləklər, dəniz və göl növləri, dünyanın ən hündür şəlaləsi, Bakı-Ceyhan neft kəməri, dövlət quruluşu forması, Azərbaycan bölgələri və çaylar.",
+      "passScore": 7,
+      "timeSec": 1200,
+      "questions": [
+        {
+          "id": "bsq2_q1",
+          "text": "Normal atmosfer təzyiqi hansı bənddə düzgün verilmişdir?",
+          "options": [
+            "760 mm c.s.",
+            "670 mm c.s.",
+            "706 mm c.s.",
+            "607 mm c.s."
+          ],
+          "answer": 0,
+          "topic": "atmosfer",
+          "explanation": "Dəniz səviyyəsində, 0°C temperaturda normal atmosfer təzyiqi 760 mm civə sütunudur.",
+          "points": 1
+        },
+        {
+          "id": "bsq2_q2",
+          "text": "Xəmsin, Bora, Səmum, Villivilli, Sirokko, Sarma, Mistal nədir?",
+          "options": [
+            "Mobil telefonlar",
+            "Yerli küləklər",
+            "Şəhər adları",
+            "Bitki növləri"
+          ],
+          "answer": 1,
+          "topic": "atmosfer",
+          "explanation": "Bunlar müəyyən ərazilərdə əsən yerli küləklərin adlarıdır (məs. Xəmsin Misirdə, Bora Adriatik sahilində, Mistal Fransada, Sarma Baykalda).",
+          "points": 1
+        },
+        {
+          "id": "bsq2_q3",
+          "text": "Dənizləri cədvəldəki sətirlərə uyğun qruplaşdırın:\nQara d., Bering d., Filippin d., Azov d., Oxot d., Sulavesi d., Aralıq d., Karib d., Yava d., Qırmızı d., Norveç d., Fici d.\n\nHansı bənddə dənizlər daxili, kənar və adalararası dənizlər üzrə düzgün bölünüb?",
+          "options": [
+            "Daxili: Qara, Azov, Aralıq, Norveç; Kənar: Bering, Oxot, Karib, Qırmızı; Adalararası: Filippin, Sulavesi, Yava, Fici",
+            "Daxili: Qara, Azov, Aralıq, Qırmızı; Kənar: Bering, Oxot, Karib, Norveç; Adalararası: Filippin, Sulavesi, Yava, Fici",
+            "Daxili: Qara, Azov, Qırmızı, Bering; Kənar: Oxot, Karib, Norveç, Aralıq; Adalararası: Filippin, Sulavesi, Yava, Fici",
+            "Daxili: Qara, Aralıq, Qırmızı, Yava; Kənar: Bering, Oxot, Karib, Norveç; Adalararası: Filippin, Sulavesi, Azov, Fici"
+          ],
+          "answer": 1,
+          "topic": "hidrosfer",
+          "explanation": "Daxili dənizlər materikin içərisinə soxulur (Qara, Azov, Aralıq, Qırmızı). Kənar dənizlər okeanın materik kənarındakı hissəsidir (Bering, Oxot, Karib, Norveç). Adalararası dənizlər adalar arasında yerləşir (Filippin, Sulavesi, Yava, Fici).",
+          "points": 1
+        },
+        {
+          "id": "bsq2_q4",
+          "text": "Dünyanın ən hündür şəlaləsi hansı şəlalədir və hansı materikdədir?",
+          "options": [
+            "Niaqara – Şimali Amerika",
+            "Viktoriya – Afrika",
+            "Anhel – Cənubi Amerika",
+            "Murrey – Avstraliya"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "explanation": "Anhel şəlaləsi (təxminən 979 m) Cənubi Amerikada, Venesuelada yerləşir və dünyanın ən hündür şəlaləsidir.",
+          "points": 1
+        },
+        {
+          "id": "bsq2_q5",
+          "text": "Hansı bənddə ancaq göllər verilmişdir?",
+          "options": [
+            "Aral, Baykal, Himalay, İssık-Kul, Ladoqa, Masazır",
+            "Viktoriya, Çad, Titikaka, Ölü dəniz, Maral göl, Atlantik",
+            "Ladoqa, Tanqanika, Xəzər, Göy göl, Baykal, Yuxarı göl",
+            "Eyr, Ağzıbirçala, Ontario, Böyük Şor, Qazaxstan"
+          ],
+          "answer": 2,
+          "topic": "kosmos",
+          "explanation": "A bəndində Himalay (dağ sistemi), B bəndində Atlantik (okean), D bəndində Qazaxstan (ölkə) göl deyil. C bəndindəkilərin hamısı göldür.",
+          "points": 1
+        },
+        {
+          "id": "bsq2_q6",
+          "text": "Bakı-Ceyhan neft kəmərinin keçdiyi ölkələri müəyyən edin:\n1) Rusiya  2) Gürcüstan  3) Ukrayna  4) Azərbaycan  5) Yunanıstan  6) Türkiyə  7) İran",
+          "options": [
+            "1, 4, 6",
+            "2, 4, 5",
+            "3, 4, 7",
+            "2, 4, 6"
+          ],
+          "answer": 3,
+          "topic": "hidrosfer",
+          "explanation": "Bakı-Ceyhan boru kəməri Azərbaycan, Gürcüstan və Türkiyə ərazisindən keçərək Aralıq dənizi sahilindəki Ceyhan limanına çatır.",
+          "points": 1
+        },
+        {
+          "id": "bsq2_q7",
+          "text": "Bəzi ölkələr vahid mərkəzdən idarə olunur, bəzi ölkələrdə isə mərkəzi hakimiyyət orqanları ilə yanaşı özünüidarə vahidləri də mövcuddur. Söhbət nədən gedir?",
+          "options": [
+            "Respublika və monarxiyalardan",
+            "İcra nümayəndəliyi və bələdiyyələrdən",
+            "Unitar və federativ ölkələrdən",
+            "Neft məhsulları istehsal edən ölkələrdən"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "explanation": "Unitar dövlətlər vahid mərkəzdən idarə olunur. Federativ dövlətlərdə isə mərkəzi hakimiyyətlə yanaşı özünüidarə edən subyektlər (ştat, vilayət, kanton və s.) var.",
+          "points": 1
+        },
+        {
+          "id": "bsq2_q8",
+          "text": "Azərbaycanın bölgələrinə uyğun gələn məhsulları müəyyən edin. Hansı bənddə bölgə və məhsul düzgün uyğunlaşdırılıb?",
+          "options": [
+            "Lənkəran – çay, limon; Kür-Araz – pambıq; Naxçıvan – ərik, şaftalı; Abşeron – neft",
+            "Lənkəran – ərik, şaftalı; Kür-Araz – pambıq; Naxçıvan – çay, limon; Abşeron – neft",
+            "Lənkəran – çay, limon; Kür-Araz – neft; Naxçıvan – ərik, şaftalı; Abşeron – pambıq",
+            "Lənkəran – pambıq; Kür-Araz – çay, limon; Naxçıvan – neft; Abşeron – ərik, şaftalı"
+          ],
+          "answer": 0,
+          "topic": "kosmos",
+          "explanation": "Lənkəranın subtropik iqlimi çay və sitrus meyvələrinə, Kür-Araz ovalığı pambıqçılığa, Naxçıvanın quru subtropik iqlimi ərik və şaftalıya əlverişlidir. Abşeron isə neft hasilatı ilə tanınır.",
+          "points": 1
+        },
+        {
+          "id": "bsq2_q9",
+          "text": "Coğrafi anlayışların izahını nəzərə alın: göl nədir, axarlı və axarsız göllər necə fərqlənir? Düzgün izahı seçin.",
+          "options": [
+            "Göl – yer səthinin çökəkliyində toplanan su hövzəsidir; axarlı göllərdən çay çıxmır, axarsız göllərdən çay çıxır (məs. Baykal)",
+            "Göl – yer səthinin çökəkliyində toplanan və okeanla əlaqəsi olmayan su hövzəsidir; axarlı göllərdən çay çıxır (məs. Baykal), axarsız göllərdən isə çay çıxmır (məs. Xəzər)",
+            "Göl – yer səthinin çökəkliyində toplanan və okeanla birbaşa birləşən su hövzəsidir; axarlı göllərdən çay çıxır (məs. Baykal), axarsız göllərdən çay çıxmır (məs. Xəzər)",
+            "Göl – yer səthinin çökəkliyində toplanan su hövzəsidir; axarlı göllərin suyu həmişə şirin, axarsız göllərin suyu həmişə duzlu olur"
+          ],
+          "answer": 1,
+          "topic": "kosmos",
+          "explanation": "Göl okeanla əlaqəsi olmayan, çökəklikdə toplanmış sudur. Axarlı göldən çay çıxır (Baykaldan Anqara), axarsız göldən çay çıxmır (Xəzər, Aral). Suyun şirin və ya duzlu olması axarlılığı müəyyən etmir.",
+          "points": 1
+        },
+        {
+          "id": "bsq2_q10",
+          "text": "Çayların gətirdiyi materiallar onun mənsəbində toplanaraq ______ əmələ gətirir.",
+          "options": [
+            "Alfa",
+            "Beta",
+            "Omeqa",
+            "Delta"
+          ],
+          "answer": 3,
+          "topic": "kosmos",
+          "explanation": "Çay mənsəbində gətirdiyi çöküntüləri yığaraq delta əmələ gətirir (məs. Nil, Volqa, Missisipi deltası).",
+          "points": 1
+        }
+      ]
     },
     {
-     "id": "bsq8_1_q5",
-     "text": "Bu üsul vasitəsilə əhalinin yerləşməsini, heyvanların sayını göstərmək olar. Bu üsul hansıdır?",
-     "options": [
-      "Nöqtələr",
-      "İzoxətlər",
-      "Keyfiyyət fonu",
-      "Areal",
-      "Hərəkət xətləri"
-     ],
-     "answer": 0,
-     "topic": "xerite",
-     "explanation": "Nöqtələr üsulu ilə əhalinin yerləşməsi, heyvanların sayı kimi kəmiyyət göstəriciləri xəritədə nöqtələrlə verilir."
+      "id": "miq",
+      "kind": "MİQ",
+      "code": "MİQ",
+      "title": "Coğrafiya müəllimliyi üzrə sınaq",
+      "level": "Peşəkar",
+      "desc": "Xəritə-sxem, diaqram və hesablama tipli tapşırıqlarla real imtahan formatına yaxın peşəkar sınaq.",
+      "passScore": 28,
+      "timeSec": 3600,
+      "questions": [
+        {
+          "id": "miq_q1",
+          "text": "Xəritə-sxemə əsasən 1 və 3 rəqəmləri ilə göstərilmiş iqtisadi rayonları 2 və 4 rəqəmləri ilə göstərilən iqtisadi rayonlardan fərqləndirən əlaməti müəyyən edin:",
+          "options": [
+            "İnzibati rayon mərkəzi olmayan şəhərə malikdirlər",
+            "Yay və qış otlaqlarına malikdirlər",
+            "İki fiziki-coğrafi vilayətdə yerləşirlər",
+            "Çayları daxili axarsız (qapalı) hövzəyə aiddir",
+            "Qışı quraq keçən mülayim-isti iqlim yarımtipinə rast gəlir"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual1.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q2",
+          "text": "Xəritə-sxemə əsasən türkdilli dövlət qurumlarını müəyyən edin:",
+          "options": [
+            "2, 3",
+            "3, 5",
+            "2, 4",
+            "1, 5",
+            "2, 6"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual2.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q3",
+          "text": "A məntəqəsində Günəş 06:20-də çıxırsa, gündüzlə gecənin uzunluqları arasındakı fərqi hesablayın:",
+          "options": [
+            "40 dəqiqə",
+            "20 dəqiqə",
+            "100 dəqiqə",
+            "160 dəqiqə",
+            "80 dəqiqə"
+          ],
+          "answer": 4,
+          "topic": "xerite",
+          "points": 1
+        },
+        {
+          "id": "miq_q4",
+          "text": "Doğru olmayan fikirləri müəyyən edin:\n1. Rütubətlənmə əmsalının vahiddən kiçik olduğu ərazidə səhra və yarımsəhralar yaranır\n2. Podzol torpaqlar qütb işıqlanma qurşağında daha geniş yayılmışdır\n3. Qırmızı-qonur torpaqların yayıldığı ərazilərdə orta illik temperatur qəhvəyi torpaqların yayıldığı ərazilərdəkindən yüksəkdir\n4. Afrikada ekvatorial iqlim qurşağı qərbdən şərqə doğru tam zolaq əmələ gətirir\n5. Böyük Suayrıcı dağlarının qərb ətəkləri boyu səhra təbii zonası rast gəlir\n6. Cənubi Amerika subtropik iqlim qurşağı daxilində yalnız iki iqlim vilayəti (tipi) yayılmışdır",
+          "options": [
+            "2, 3, 5",
+            "2, 5, 6",
+            "1, 3, 5",
+            "2, 4, 6",
+            "1, 3, 6"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 1
+        },
+        {
+          "id": "miq_q5",
+          "text": "Verilmiş iqlim diaqramına aid olduğu iqlim qurşağı üçün doğru fikirləri müəyyən edin:\n1. Florida yarımadası bütövlükdə bu iqlim qurşağında yerləşir\n2. Avrasiyada yayılmış bütün tiplərində qış daha rütubətli keçir\n3. Cənubi Azərbaycana rast gəlir\n4. Kanar adalarında rast gəlməsə də, bu adaların aid olduğu ölkədə yayılmışdır\n5. Yayıldığı bütün materiklərin yalnız cənub hissəsində rast gəlir",
+          "options": [
+            "3, 4",
+            "1, 3",
+            "2, 4",
+            "1, 5",
+            "2, 5"
+          ],
+          "answer": 0,
+          "topic": "atmosfer",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual5.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q6",
+          "text": "Eyler-Venn diaqramına və xəritə-sxemə əsasən uyğunluğu müəyyən edin:\na. Federativ inzibati-ərazi quruluşuna malikdir\nb. Əhalinin əksəriyyəti Ural dil ailəsinə məxsusdur\nc. Neytral ölkə olub, NATO təşkilatına üzv deyil\nd. Ərazisindən Dunay çayı keçir\ne. Slovakiya və Sloveniya ilə quru sərhədinə malikdir",
+          "options": [
+            "I – 4, II – 3",
+            "I – 4, II – 5",
+            "I – 1, II – 2",
+            "I – 1, II – 3",
+            "I – 2, II – 5"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual6.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q7",
+          "text": "Ərazisi üç yarımkürədə yerləşən hansı ölkələrin xəritələrinin silindirik proyeksiyada tərtib edilməsi daha məqsədəuyğundur?\n1. Qabon\n2. Keniya\n3. Nigeriya\n4. Kolumbiya\n6. P.Y.Qvineya",
+          "options": [
+            "1, 4",
+            "1, 2, 6",
+            "2, 3, 6",
+            "2, 3, 4",
+            "2, 5, 6"
+          ],
+          "answer": 1,
+          "topic": "xerite",
+          "points": 1
+        },
+        {
+          "id": "miq_q8",
+          "text": "Kiçik Qafqaz tektonik zonasında yerləşən mineral bulaqları müəyyən edin:\n1. Donuzütən\n2. Şirlan\n3. Şıx\n4. Xaşı\n5. Aşağı Ağköprü\n6. Cimi",
+          "options": [
+            "1, 3, 4",
+            "2, 3, 5",
+            "2, 4, 6",
+            "1, 5, 6",
+            "1, 2, 3"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 1
+        },
+        {
+          "id": "miq_q9",
+          "text": "Cənubi və Şimali Amerika üçün ümumi əlamətləri müəyyən edin:\n1. NAFTA təşkilatına üzv ölkələr yerləşir\n2. Səhralar digər materiklərə nisbətən daha az sahə tutur\n3. Çaylarının tökülüşü dörd okeana aiddir\n4. Daxili (axarsız) hövzə Afrikaya nisbətən daha kiçik sahə tutur\n5. Suburbanizasiya prosesi səciyyəvidir\n6. Təbii qaz hasil edən ölkələr mövcuddur",
+          "options": [
+            "1, 3, 5",
+            "1, 4, 6",
+            "2, 4, 6",
+            "1, 2, 4",
+            "2, 3, 5"
+          ],
+          "answer": 2,
+          "topic": "hidrosfer",
+          "points": 1
+        },
+        {
+          "id": "miq_q10",
+          "text": "Doğru olmayan fikirləri müəyyən edin:\n1. Monqollar və Ahıska türkləri eyni dil ailəsinə məxsubdur\n2. İvanpa Solar stansiyası yerləşdiyi ölkə Şimal qütb dairəsi ilə kəsişir\n3. Salvador respublikasının sahillərini iki okean suları yuyur\n4. Yer səthinin hər kvadrat santimetr sahəsinə ildə 800 mm yağıntı düşür\n5. Fransanın ərazisi üç yarımkürədə yerləşir və bu ölkənin ərazisində mülayim-kontinental iqlim tipi yayılmışdır\n6. Araz çayının qidalanmasında ən az payı yağış suları, Kür çayında isə yeraltı sular təşkil edir",
+          "options": [
+            "3, 4, 6",
+            "2, 3, 5",
+            "1, 3, 5",
+            "2, 4, 6",
+            "3, 4, 5"
+          ],
+          "answer": 2,
+          "topic": "atmosfer",
+          "points": 1
+        },
+        {
+          "id": "miq_q11",
+          "text": "Eyni materikdə yerləşən, lakin eroziya bazisi müxtəlif okeanlar olan çayları müəyyən edin:",
+          "options": [
+            "Saluin və Fərat",
+            "Don və Taxo",
+            "Tuqela və İravadi",
+            "Şm.Dvina və Luara",
+            "Maqdalena və San-Fransisko"
+          ],
+          "answer": 3,
+          "topic": "hidrosfer",
+          "points": 1
+        },
+        {
+          "id": "miq_q12",
+          "text": "Əgər Yer kürəsi sxemdəki vəziyyəti alsaydı, aşağıdakı fikirlərdən hansını demək olmazdı?",
+          "options": [
+            "Günəşin zenitdə olduğu ərazinin sahəsi azalardı",
+            "Qütb işıqlanma qurşağının sahəsi artardı",
+            "Mülayim işıqlanma qurşağının sahəsi azalardı",
+            "Qış gündönümündə Bakı şəhərinə günəş şüalarının düşmə bucağı daha kiçik olardı",
+            "Yay gündönümündə Bakıda günorta vaxtı şaquli dirəyin kölgəsi daha qısa olardı"
+          ],
+          "answer": 0,
+          "topic": "azerbaycan",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual12.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q13",
+          "text": "Doğru fikirləri müəyyən edin:\n1. Filippin arxipelaqı subekvatorial və ekvatorial iqlim qurşağında yerləşir\n2. Siciliya adasında yağıntılar əsasən iyun, iyul, avqust aylarında düşür\n3. Şimal yarımkürəsində səth örtüyünün istilik tutumu Cənub yarımkürəsinə nisbətən daha çoxdur\n4. Orta Sibirdə sutkalıq temperatur amplitudu illik temperatur amplitudundan çoxdur\n5. Braziliya ərazisində ekvatorial, subekvatorial və tropik iqlim qurşaqları yayılmışdır\n6. Karpat dağları əhalinin təbii artımının II tipinə aid olan ölkələrin və İƏO-ların ərazisində yerləşir",
+          "options": [
+            "1, 5, 6",
+            "4, 5, 6",
+            "2, 3, 4",
+            "1, 3, 5",
+            "1, 2, 3"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 1
+        },
+        {
+          "id": "miq_q14",
+          "text": "Xəritə-sxemdə Qarabağ iqtisadi rayonuna aid olan və olmayan inzibati rayonlar göstərilmişdir. Bu iqtisadi rayona aid olmayan inzibati rayonların ümumi xüsusiyyətlərini müəyyən edin:\n1. Kürün sağ sahilində yerləşirlər, pambıqçılıq inkişaf etmişdir\n2. Arazın sol sahilində yerləşirlər, payızlıq buğda əkin sahələri var\n3. Eyni iqtisadi rayona aiddirlər\n4. Həm suvarma, həm də dəmyə əkinçiliyi inkişaf etmişdir\n5. 2020-ci il Vətən müharibəsi zamanı işğaldan azad edilibdir",
+          "options": [
+            "2, 3, 5",
+            "1, 5, 6",
+            "1, 2, 3",
+            "1, 4, 6",
+            "2, 3, 4"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual14.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q15",
+          "text": "Xocavənd inzibati rayonuna aid olan əlamətləri müəyyən edin:\n1. Gəlinqaya zirvəsi yerləşir\n2. Ərazisindən Zəfər yolu keçir\n3. Hadrut qəsəbəsi bu inzibati rayonundadır\n4. Ərazisindən Həkəri çayı keçir\n5. Köndələnçayın mənbəyi yerləşir\n6. Laçın, Qubadlı və Şuşa inzibati rayonları ilə həmsərhəddir",
+          "options": [
+            "2, 3, 5",
+            "1, 5, 6",
+            "1, 2, 3",
+            "1, 4, 6",
+            "2, 3, 4"
+          ],
+          "answer": 0,
+          "topic": "hidrosfer",
+          "points": 1
+        },
+        {
+          "id": "miq_q16",
+          "text": "Doğru fikirləri müəyyən edin:\n1. Quru səthindən buxarlanan suyun miqdarı yağıntıların miqdarından çox olmaz\n2. Vettern gölünün yerləşdiyi ölkə Rusiya ilə həmsərhəddir\n3. Buxarlanma qabiliyyətinin kəmiyyəti Afrika materikinin şimalında cənubuna nisbətən çoxdur\n4. Buxarlanmanın ən böyük qiyməti tropik səhralarda, ən kiçik qiyməti isə okeanların tropik enliklərində müşahidə olunur\n5. Bakı iqtisadi rayonunda ölkə əhalisinin 53 %-i cəmləşmişdir\n6. Ağcabədi və Neftçalada orta illik temperatur Culfa və Xaçmazdan daha yüksəkdir",
+          "options": [
+            "1, 3, 6",
+            "1, 3, 5",
+            "2, 4, 6",
+            "2, 4, 5",
+            "1, 2, 3"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 1
+        },
+        {
+          "id": "miq_q17",
+          "text": "Eyler-Venn diaqramına əsasən göllərlə bağlı uyğunluğu müəyyən edin:\n1. Aid olduğu materikin sahəsinə görə ən böyük göldür\n2. Atlantik okeanı hövzəsinə aiddir\n3. Sahillərində üç və daha çox ölkə yerləşir\n4. İki yarımkürədə yerləşir",
+          "options": [
+            "I – 4, II – 3, III – 1, IV – 2",
+            "I – 4, II – 3, III – 2, IV – 1",
+            "I – 1, II – 3, III – 4, IV – 2",
+            "I – 3, II – 4, III – 2, IV – 1",
+            "I – 1, II – 2, III – 3, IV – 4"
+          ],
+          "answer": 1,
+          "topic": "hidrosfer",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual17.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q18",
+          "text": "Doğru olmayan fikri müəyyən edin:",
+          "options": [
+            "1 rəqəmi ilə göstərilən ölkədə Orisaba və Popokatepetl vulkanları yerləşir",
+            "2 rəqəmi ilə göstərilən ölkə ALADİ təşkilatının üzvüdür və bu ölkənin ərazisində Ukayali və Maranyon çayları yerləşir",
+            "3 rəqəmi ilə göstərilən ölkə Fransanın asılı ərazisidir",
+            "4 rəqəmi ilə göstərilən ölkədə formalaşan təbii zonalardan hər hansı biri Korsika adasında rast gəlir",
+            "Yerin xəyali oxunun orbit müstəvisinə meylliyi 55° meyilli olsaydı 5 rəqəmi ilə göstərilən ölkədə Günəş zenitdə olardı"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual18.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q19",
+          "text": "Ölkə əhalisinin sayı 2014-cü ildə 23 550 min nəfər, 2021-ci ildə isə 24 850 min nəfər olmuşdur. Bu artımın 310 900 nəfəri mexaniki artım hesabına yaranıbsa, hər 1000 nəfərə illik təbii artımı hesablayın (Nəzərə alın ki, keçən dövr ərzində təbii artım sabit qalmışdır).",
+          "options": [
+            "12 nəfər",
+            "8 nəfər",
+            "5 nəfər",
+            "6 nəfər",
+            "3 nəfər"
+          ],
+          "answer": 3,
+          "topic": "ehali",
+          "points": 1
+        },
+        {
+          "id": "miq_q20",
+          "text": "Xəritə-sxemdə rəqəmlərlə verilmiş ölkələrə uyğun gələn əlamətləri müəyyən edin:\na. G-20 ölkələri qrupuna daxildir\nb. Sokotra adası bu ölkəyə məxsusdur\nc. İnzibati-ərazi quruluşuna görə digər üç ölkədən fərqlənir\nd. Ərazisində dünyanın ən dərin çökəkliyi yerləşir\ne. İƏO-lar qrupuna daxildir",
+          "options": [
+            "1-d, 2-a, 3-c, 4-b",
+            "1-c, 2-a, 3-b, 4-d",
+            "1-b, 2-d, 3-a, 4-c",
+            "1-e, 2-c, 3-a, 4-b",
+            "1-b, 2-a, 3-c, 4-d"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual20.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q21",
+          "text": "Torpaqlara aid doğru fikirləri müəyyən edin:\n1. Torpaqlarda humusun miqdarı səthdən aşağıya doğru artır\n2. Çürüntüsü çox, hissəciklərin ölçüsü iri və məsaməli olan torpaqlar strukturlu torpaqlar adlanır\n3. Torpaqlar zonal təbii komponentlərə daxildir\n4. Dünyanın torpaq fondunun yarıdan çoxunu boz torpaqlar formalaşdırır\n5. Rütubətli və isti iqlim şəraitində, dəmir birləşmələrinin üstün olduğu ərazilərdə torpaqlar qırmızı rəngdədir\n6. Arid zonalarda torpaqların suvarılması prosesi rekultivasiya adlanır",
+          "options": [
+            "1, 4, 6",
+            "1, 3, 5",
+            "1, 2, 4",
+            "2, 3, 6",
+            "2, 3, 5"
+          ],
+          "answer": 4,
+          "topic": "atmosfer",
+          "points": 1
+        },
+        {
+          "id": "miq_q22",
+          "text": "Kür dağarası çökəkliyi vilayətinə aid olan xüsusiyyətləri müəyyən edin:\n1. Qışı quraq keçən mülayim-isti iqlim yarımtipi yayılmışdır\n2. Şabalıdı və qəhvəyi torpaqlar üstünlük təşkil edir\n3. Gölləri əsasən çay dərə mənşəlidir\n4. Ərazisində yarımsəhra və quru çöl, həmçinin intrazonal landşafta rast gəlinir\n5. Mümbit torpaqlarda sitrus bitkiləri becərilir\n6. İki xarici ölkə ilə həmsərhəddir",
+          "options": [
+            "1, 3, 4",
+            "2, 4, 6",
+            "1, 3, 5",
+            "1, 2, 6",
+            "3, 4, 6"
+          ],
+          "answer": 0,
+          "topic": "kosmos",
+          "points": 1
+        },
+        {
+          "id": "miq_q23",
+          "text": "Xəritə-sxemə əsasən uyğunluğu müəyyən edin:\na. Viktoriya, Tanqanika və Nyasa göllərinin hər üçünün sahilində yerləşir\nb. Koysan dil ailəsinə malik olan xalqlar üstünlük təşkil edir\nc. Konstitusiyalı monarxiyadır\nd. Unitar respublikadır\ne. Niger-Kordofan dil ailəsinə mənsub olan xalqlar üstünlük təşkil edir\nf. Zəngin fosfat yataqlarına malikdir",
+          "options": [
+            "1-cf, 2-ae, 3-bd",
+            "1-ac, 2-ef, 3-bd",
+            "1-bd, 2-ae, 3-cf",
+            "1-cf, 2-ab, 3-de",
+            "1-ab, 2-de, 3-cf"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual23.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q24",
+          "text": "ETİ üçün doğru fikirləri müəyyən edin:\n1. Yeni materialların istehsalı ETİ dövründə istehsalın inkişafının istiqamətlərindən biridir\n2. Maşınqayırmada yeni sahələrin yaranması və köhnə sahələrin sıradan çıxması ETİ-nin təsərrüfatın sahəvi strukturuna təsirinin təzahürüdür\n3. Postsənaye ölkələrdə əhalinin çox hissəsi II və III sektorda çalışır\n4. ETİ-nin təsərrüfatın ərazi strukturuna təsiri İƏO-lərdə təkmərkəzli formanın üstün olmasına səbəb olmuşdur\n5. Texnopolis və texnoparkların yaranması ETİ dövrünün təsərrüfatın inkişafına təsirinin nəticəsidir\n6. ETİ dövründə ekstremal şəraitə malik olan ərazilərin mənimsənilməsi zəifləmişdir",
+          "options": [
+            "1, 2, 5",
+            "3, 4, 5",
+            "1, 3, 5",
+            "2, 3, 6",
+            "2, 4, 6"
+          ],
+          "answer": 0,
+          "topic": "ehali",
+          "points": 1
+        },
+        {
+          "id": "miq_q25",
+          "text": "Sxemdə 5 fərqli məntəqədə iki həftə üçün nisbi rütubətliliyin orta göstəriciləri verilmişdir. İkinci həftədə orta nisbi rütubətliliyi nəzərə alaraq, hansı məntəqədə havanın temperaturunun artdığını müəyyən edin:",
+          "options": [
+            "III və V",
+            "I və III",
+            "I və II",
+            "II və IV",
+            "IV və V"
+          ],
+          "answer": 1,
+          "topic": "atmosfer",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual25.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q26",
+          "text": "8° c.e-də yerləşən düzənliyin şimala meylliyi 5°-dir. Hər dəfə bu düzənliyə Günəş şüaları günorta vaxtı 71,5° bucaqla düşür. Həmin tarixlərdə Günəşin zenitdə olduğu enliklər arasındakı məsafə 1:22 200 000 miqyaslı xəritədə neçə sm olar?",
+          "options": [
+            "17,1",
+            "5,8",
+            "18,5",
+            "11,1",
+            "15,8"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 1
+        },
+        {
+          "id": "miq_q27",
+          "text": "Valdiz, Ninbo və Kure limanlarının yerləşdiyi ölkələr üçün ümumi əlamətləri müəyyən edin:\n1. Sahillərini yalnız bir okean suları yuyur\n2. İri xammal ixracatçısıdır\n3. Ərazisində musson iqlim tipinə rast gəlir\n4. Çaltık əkin sahələri mövcuddur\n5. Ərazisindən 40° şimal en xətti keçir\n6. Türkdilli ölkələrlə quru sərhədinə malikdir",
+          "options": [
+            "1, 2, 3",
+            "1, 2, 6",
+            "2, 3, 6",
+            "1, 4, 5",
+            "3, 4, 5"
+          ],
+          "answer": 4,
+          "topic": "atmosfer",
+          "points": 1
+        },
+        {
+          "id": "miq_q28",
+          "text": "Doğru fikirləri müəyyən edin:\n1. Qayalı dağlar və Sixote-Alin dağları Meksika yaylası ilə eyni dağəmələgəlmə mərhələsində yaranmışdır\n2. Xəzər dənizinin sahillərinin mütləq hündürlüyü Eyr gölünün sahillərinin mütləq hündürlüyündən daha çoxdur\n3. Kamçatkada və Yeni Zelandiyanın cənubunda mülayim-dəniz iqlim tipi yayılmışdır\n4. Ölkəmizdə yalnız Kiçik Qafqaz tektonik zonasında landşaft inversiyası müşahidə edilir\n5. Yeraltı sular və bataqlıqlardan qidalanan çayların su sərfi il ərzində kəskin şəkildə dəyişir\n6. Gədəbəy və Yardımlı rayonlarında yura dövrünün çöküntülərinə rast gəlinir",
+          "options": [
+            "1, 2, 6",
+            "2, 4, 5",
+            "1, 3, 4",
+            "1, 5, 6",
+            "2, 3, 4"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 1
+        },
+        {
+          "id": "miq_q29",
+          "text": "Cədvələ əsasən uyğunluğu müəyyən edin:",
+          "options": [
+            "1, 4, 6",
+            "1, 2, 3",
+            "2, 3, 6",
+            "2, 4, 6",
+            "1, 4, 5"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual29.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q30",
+          "text": "Doğru variantı müəyyən edin:\n1. Ekvatorial – humid – laterit\n2. Mülayim – arid – çimli-podzol\n3. Subtropik – humid – sarı\n4. Mülayim – humid – tundra-qleyli\n5. Tropik – arid – boz\n6. Arktik – arid – ibtidai",
+          "options": [
+            "1, 2, 4",
+            "2, 4, 5",
+            "1, 3, 6",
+            "1, 4, 5",
+            "1, 3, 5"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "miq_q31",
+          "text": "Verilən məntəqələri illik yağıntının miqdarının azalması ardıcıllığı ilə düzün:\n1. Şpitsbergen\n2. Havay\n3. Mindanao\n4. Korsika",
+          "options": [
+            "1, 3, 4, 2",
+            "2, 1, 3, 4",
+            "2, 3, 4, 1",
+            "3, 2, 1, 4",
+            "2, 3, 1, 4"
+          ],
+          "answer": 2,
+          "topic": "atmosfer",
+          "points": 1
+        },
+        {
+          "id": "miq_q32",
+          "text": "Qarayazı və Beşitçay qoruqlarının yerləşdiyi iqtisadi rayonlara oxşar xüsusiyyətləri müəyyən edin:\n1. Yay otlaqlarına malikdirlər\n2. Civə yataqları mövcuddur\n3. Bütün inzibati rayonlar xarici ölkə ilə həmsərhəddir\n4. Əlvan metallurgiya xammalına malikdirlər\n5. Qışı quraq keçən mülayim-isti iqlim və mülayim yarımsəhra və quru çöl iqlim yarımtipinə rast gəlinir\n6. Rayon mərkəzi olmayan şəhərə malikdir",
+          "options": [
+            "1, 4, 5",
+            "1, 2, 3",
+            "2, 3, 6",
+            "4, 5, 6",
+            "1, 4, 6"
+          ],
+          "answer": 0,
+          "topic": "kosmos",
+          "points": 1
+        },
+        {
+          "id": "miq_q33",
+          "text": "Doğru göstərilməmişdir:",
+          "options": [
+            "1, 3, 5",
+            "2, 4, 5",
+            "2, 3, 6",
+            "1, 4, 6",
+            "2, 4, 6"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual33.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q34",
+          "text": "Xəritə-sxemdə rəqəmlərlə göstərilmiş dənizləri müəyyən edin:",
+          "options": [
+            "1-Dürvil, 2-Amundsen",
+            "1-Lazarev, 2-Deyvis",
+            "1-Ueddell, 2-Ross",
+            "1-Ueddell, 2-Birlik",
+            "1-Amundsen, 2-Ross"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual34.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q35",
+          "text": "Mineral xammal yataqları və istifadə istiqaməti doğru göstərilməmişdir: (Şərti: əlaqə düşü ilə)",
+          "options": [
+            "Ağdaş – kənd təsərrüfatı",
+            "Şahtaxtı – tikinti",
+            "Hökməli – şüşələrin hazırlanması",
+            "İsmayıllı yanar şist – kimya sənayesi",
+            "Çovdar – neft quyularının qazılması"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 1
+        },
+        {
+          "id": "miq_q36",
+          "text": "ABŞ (I) və Rusiya Federasiyası (II) və hər ikisi (III) üçün doğru uyğunluğu müəyyən edin:\n1. İki seysmik qurşaqda yerləşir\n2. Ərazisində həm sönmüş, həm də fəaliyyətdə olan vulkanlara rast gəlinir\n3. İri daş kömür ixracatçısıdır\n4. Bir neçə Avropa ölkəsi ilə həmsərhəddir\n5. Havay adaları bir ölkəyə məxsusdur\n6. İƏO-lara daxildir",
+          "options": [
+            "I – 5, II – 6, III – 3",
+            "I – 2, II – 3, III – 5",
+            "I – 1, II – 4, III – 5",
+            "I – 5, II – 4, III – 2",
+            "I – 6, II – 4, III – 1"
+          ],
+          "answer": 0,
+          "topic": "kosmos",
+          "points": 1
+        },
+        {
+          "id": "miq_q37",
+          "text": "Türkdilli xalqları müəyyən edin:",
+          "options": [
+            "Noqaylar, avarlar",
+            "Çərkəzlər, çeçenlər",
+            "Tatarlar, şorlar",
+            "İnquşetlər, kabardinlər",
+            "Çuvaşlar, taciklər"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "miq_q38",
+          "text": "Eyler-Venn diaqramına əsasən uyğunluğu müəyyən edin:\na. Əhalisi roman dil qrupuna daxil olub, Rusiya ilə quru sərhədinə malik deyil\nb. Sahillərini Baltik dənizi suları yuyur\nc. Ərazisindən Dunay çayı keçir\nd. Qara dənizə çıxışı olan ən azı iki ölkə ilə həmsərhəddir\ne. Yalnız mövqeyinə görə daxili dənizə çıxışı var",
+          "options": [
+            "1-c, 2-a, 3-d, 4-e, 5-b",
+            "1-b, 2-a, 3-c, 4-d, 5-e",
+            "1-b, 2-d, 3-c, 4-a, 5-e",
+            "1-b, 2-a, 3-e, 4-d, 5-c",
+            "1-e, 2-b, 3-a, 4-c, 5-d"
+          ],
+          "answer": 2,
+          "topic": "kosmos",
+          "figure": {
+            "type": "image",
+            "src": "https://img.cografiya.org/miq1/sual38.png"
+          },
+          "points": 1
+        },
+        {
+          "id": "miq_q39",
+          "text": "Doğru olmayan fikirləri müəyyən edin:\n1. Orta Araz vilayətində dağ-kserofit bitkilərinə rast gəlinir\n2. Kalimantan, Tasmaniya və Folkland adalarının sahillərini iki okean suları yuyur\n3. Yamayka, Çili və İndoneziya əlvan metal yataqları ilə zəngindir\n4. Afurca şəlaləsi Böyük Qafqazın şimal-şərqində yerləşir\n5. Atmosferdə olan aerozollar stratosfer təbəqəsində yerləşir\n6. G20 ölkələrinin heç biri \"Qoşulmama hərəkatı\" təşkilatına üzv deyil",
+          "options": [
+            "1, 4, 6",
+            "1, 3, 6",
+            "2, 5, 6",
+            "1, 3, 4",
+            "1, 2, 4"
+          ],
+          "answer": 2,
+          "topic": "litosfer",
+          "points": 1
+        },
+        {
+          "id": "miq_q40",
+          "text": "Mülayim dəniz iqlim tipində yerləşən yarımadanı müəyyən edin:",
+          "options": [
+            "Keyp-York",
+            "Yukatan",
+            "Kola",
+            "Malakka",
+            "Kamçatka"
+          ],
+          "answer": 4,
+          "topic": "atmosfer",
+          "points": 1
+        }
+      ]
     },
     {
-     "id": "bsq8_1_q6",
-     "text": "Bakıda (III saat qurşağı) saat 12:30-dur. Tokioda (IX saat qurşağı) saat neçədir?",
-     "options": [
-      "18:30",
-      "06:30",
-      "21:30",
-      "15:30"
-     ],
-     "answer": 0,
-     "topic": "kosmos",
-     "explanation": "Saat qurşaqları arasındakı fərq 9 − 3 = 6 saatdır. Tokio şərqdə olduğundan 12:30 + 6 saat = 18:30."
+      "id": "lit1",
+      "kind": "Mövzu",
+      "code": "LİTOSFER 1",
+      "title": "Yerin yaranması və geoloji inkişafı",
+      "level": "Orta",
+      "desc": "Geoloji eralar və dövrlər, Kriptozoy və Fanerozoy, Pangeya, Laurasiya və Qondvana, dağəmələgəlmə mərhələləri.",
+      "passScore": 6,
+      "timeSec": 900,
+      "questions": [
+        {
+          "id": "lit1_q1",
+          "text": "Fanerozoy eonuna daxil olmayan era hansıdır?",
+          "options": [
+            "Paleozoy",
+            "Mezozoy",
+            "Kaynozoy",
+            "Arxey"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "explanation": "Fanerozoy eonu Paleozoy, Mezozoy və Kaynozoy eralarını əhatə edir. Arxey isə Kriptozoy eonuna aiddir.",
+          "points": 1
+        },
+        {
+          "id": "lit1_q2",
+          "text": "Aşağıdakı geoloji dövrləri qədimdən cavana doğru düzgün sıralayın:\n1. Trias\n2. Perm\n3. Yura\n4. Təbaşir",
+          "options": [
+            "1, 2, 3, 4",
+            "2, 1, 3, 4",
+            "2, 1, 4, 3",
+            "3, 1, 2, 4",
+            "4, 3, 2, 1"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "explanation": "Düzgün ardıcıllıq: Perm (Paleozoy), sonra Trias, Yura və Təbaşir (Mezozoy).",
+          "points": 1
+        },
+        {
+          "id": "lit1_q3",
+          "text": "Daş kömür dövrü hansı erada baş vermişdir?",
+          "options": [
+            "Arxey",
+            "Proterozoy",
+            "Paleozoy",
+            "Mezozoy",
+            "Kaynozoy"
+          ],
+          "answer": 2,
+          "topic": "litosfer",
+          "explanation": "Daş kömür dövrü Paleozoy erasına aiddir; bu dövrdə geniş bataqlıq meşələrindən daş kömür yataqları yaranmışdır.",
+          "points": 1
+        },
+        {
+          "id": "lit1_q4",
+          "text": "Kriptozoy eonu üçün səciyyəvi olan əlamət hansıdır?",
+          "options": [
+            "Skeletli heyvanların kütləvi yayılması",
+            "Üzvi aləmin skelet və qabıq əmələ gətirməyən sadə formaları",
+            "Çiçəkli bitkilərin geniş yayılması",
+            "İnsanın meydana gəlməsi",
+            "Sürünənlərin hökmranlığı"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "explanation": "Kriptozoy ('gizli həyat') eonunda orqanizmlərin skeleti olmadığından onların qalıqları az qalmışdır.",
+          "points": 1
+        },
+        {
+          "id": "lit1_q5",
+          "text": "Pangeyanın Laurasiya və Qondvanaya parçalanması hansı erada başlamışdır?",
+          "options": [
+            "Arxey",
+            "Proterozoy",
+            "Paleozoy",
+            "Mezozoy",
+            "Kaynozoy"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "explanation": "Pangeyanın parçalanması Mezozoy erasında başlamış, materiklərin müasir görünüşü sonradan formalaşmışdır.",
+          "points": 1
+        },
+        {
+          "id": "lit1_q6",
+          "text": "Aşağıdakı materiklərdən hansı Qondvananın tərkibinə daxil olmamışdır?",
+          "options": [
+            "Afrika",
+            "Cənubi Amerika",
+            "Avstraliya",
+            "Şimali Amerika",
+            "Antarktida"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "explanation": "Şimali Amerika Laurasiyanın tərkibində olmuşdur. Qondvanaya Afrika, Cənubi Amerika, Avstraliya, Antarktida və Hindistan daxil idi.",
+          "points": 1
+        },
+        {
+          "id": "lit1_q7",
+          "text": "Alp-Himalay qırışıqlığı hansı erada baş vermişdir?",
+          "options": [
+            "Arxey",
+            "Paleozoy",
+            "Mezozoy",
+            "Kaynozoy",
+            "Proterozoy"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "explanation": "Himalay, Alp və Qafqaz kimi cavan dağlar Kaynozoy erasında yaranmışdır.",
+          "points": 1
+        },
+        {
+          "id": "lit1_q8",
+          "text": "Yerin yaşı təxminən neçə milyard ildir?",
+          "options": [
+            "2,5",
+            "3,8",
+            "4,6",
+            "6,0",
+            "10"
+          ],
+          "answer": 2,
+          "topic": "litosfer",
+          "explanation": "Yerin yaşı təxminən 4,6 milyard il hesab olunur.",
+          "points": 1
+        },
+        {
+          "id": "lit1_q9",
+          "text": "İnsanın meydana gəldiyi geoloji dövr hansıdır?",
+          "options": [
+            "Neogen",
+            "Paleogen",
+            "Təbaşir",
+            "Antropogen",
+            "Trias"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "explanation": "İnsan Antropogen (dördüncü) dövrdə, Kaynozoy erasında formalaşmışdır.",
+          "points": 1
+        },
+        {
+          "id": "lit1_q10",
+          "text": "Mezozoy erasına daxil olan dövrlər hansı sırada düzgün verilmişdir?",
+          "options": [
+            "Trias, Yura, Təbaşir",
+            "Perm, Trias, Yura",
+            "Devon, Silur, Kembri",
+            "Paleogen, Neogen, Antropogen",
+            "Daş kömür, Perm, Trias"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Mezozoy erası Trias, Yura və Təbaşir dövrlərindən ibarətdir.",
+          "points": 1
+        }
+      ]
     },
     {
-     "id": "bsq8_1_q7",
-     "text": "İqtisadi və sosial coğrafiyanın sahələrini seçin:\n1) Sənaye coğrafiyası  2) Əhali coğrafiyası  3) İqlimşünaslıq  4) Kənd təsərrüfatı coğrafiyası  5) Hidrologiya  6) Torpaq coğrafiyası",
-     "options": [
-      "1, 2, 4",
-      "1, 3, 5",
-      "2, 4, 6",
-      "3, 5, 6",
-      "1, 4, 6"
-     ],
-     "answer": 0,
-     "topic": "ehali",
-     "explanation": "Sənaye, əhali və kənd təsərrüfatı coğrafiyası iqtisadi və sosial coğrafiyaya aiddir. İqlimşünaslıq, hidrologiya və torpaq coğrafiyası fiziki coğrafiyanın sahələridir."
+      "id": "lit2",
+      "kind": "Mövzu",
+      "code": "LİTOSFER 2",
+      "title": "Süxurlar və minerallar",
+      "level": "Orta",
+      "desc": "Maqmatik, çökmə və metamorfik süxurlar, onların mənşəyi, faydalı qazıntılar və süxur laylarının nisbi yaşı.",
+      "passScore": 6,
+      "timeSec": 900,
+      "questions": [
+        {
+          "id": "lit2_q1",
+          "text": "Maqmatik süxurlar necə əmələ gəlir?",
+          "options": [
+            "Maqmanın yer qabığında və ya səthində soyuyub bərkiməsi ilə",
+            "Üzvi qalıqların toplanması ilə",
+            "Süxurların yüksək təzyiq altında dəyişməsi ilə",
+            "Suyun buxarlanması ilə",
+            "Küləyin qum daşıması ilə"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Maqmatik süxurlar maqmanın soyuyub kristallaşması nəticəsində yaranır.",
+          "points": 1
+        },
+        {
+          "id": "lit2_q2",
+          "text": "Yalnız maqmatik süxurlardan ibarət sıranı seçin:",
+          "options": [
+            "Qranit, bazalt, pemza",
+            "Mərmər, qranit, gnays",
+            "Əhəngdaşı, gil, qum",
+            "Çınqıl, torf, gips",
+            "Kvarsit, mərmər, gillicəli şist"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Qranit (intruziv), bazalt və pemza (effuziv) maqmatik süxurlardır.",
+          "points": 1
+        },
+        {
+          "id": "lit2_q3",
+          "text": "Üzvi mənşəli çökmə süxurlar hansı sırada verilmişdir?",
+          "options": [
+            "Qranit, bazalt, pemza",
+            "Torf, daş kömür, üzvi əhəngdaşı",
+            "Mərmər, gnays, kvarsit",
+            "Gips, xörək duzu, kalium duzu",
+            "Qum, çınqıl, gil"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "explanation": "Torf, daş kömür və üzvi əhəngdaşı bitki və heyvan qalıqlarından yaranır.",
+          "points": 1
+        },
+        {
+          "id": "lit2_q4",
+          "text": "Aşağıdakılardan hansı kimyəvi mənşəli çökmə süxurdur?",
+          "options": [
+            "Xörək duzu",
+            "Daş kömür",
+            "Qranit",
+            "Mərmər",
+            "Torf"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Xörək duzu, gips və kalium duzu suda həll olmuş maddələrin çökməsi ilə yaranır.",
+          "points": 1
+        },
+        {
+          "id": "lit2_q5",
+          "text": "Metamorfik süxurlar necə yaranır?",
+          "options": [
+            "Maqmanın səthdə soyuması ilə",
+            "Yüksək temperatur və təzyiq təsirilə mövcud süxurların dəyişməsi ilə",
+            "Bitki qalıqlarının yığılması ilə",
+            "Çayların gətirdiyi qumun çökməsi ilə",
+            "Göl suyunun buxarlanması ilə"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "explanation": "Metamorfizm — süxurun əriməmiş halda tərkibinin və quruluşunun dəyişməsidir.",
+          "points": 1
+        },
+        {
+          "id": "lit2_q6",
+          "text": "Metamorfik süxurlar hansı sırada düzgün göstərilmişdir?",
+          "options": [
+            "Mərmər, gnays, kvarsit",
+            "Qranit, mərmər, gips",
+            "Bazalt, gil, qum",
+            "Torf, mərmər, pemza",
+            "Əhəngdaşı, qum, gnays"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Mərmər, gnays və kvarsit metamorfik süxurlardır.",
+          "points": 1
+        },
+        {
+          "id": "lit2_q7",
+          "text": "Mərmər hansı süxurun dəyişməsi nəticəsində əmələ gəlir?",
+          "options": [
+            "Qranit",
+            "Əhəngdaşı",
+            "Gil",
+            "Bazalt",
+            "Qum"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "explanation": "Əhəngdaşı yüksək temperatur və təzyiq altında mərmərə çevrilir.",
+          "points": 1
+        },
+        {
+          "id": "lit2_q8",
+          "text": "Çökmə mənşəli faydalı qazıntılar hansı sırada verilmişdir?",
+          "options": [
+            "Daş kömür, neft, xörək duzu",
+            "Mis, nikel, xrom",
+            "Qızıl, platin, almaz",
+            "Qranit, mis, qalay",
+            "Xrom, nikel, platin"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Daş kömür, neft və duz yataqları çökmə süxurlarla bağlıdır; filiz yataqları əsasən maqmatik və metamorfik mənşəlidir.",
+          "points": 1
+        },
+        {
+          "id": "lit2_q9",
+          "text": "Aşağıdakılardan hansı metamorfik mənşəli faydalı qazıntıdır?",
+          "options": [
+            "Qrafit",
+            "Neft",
+            "Torf",
+            "Xörək duzu",
+            "Daş kömür"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Qrafit metamorfizm nəticəsində yaranan faydalı qazıntıdır.",
+          "points": 1
+        },
+        {
+          "id": "lit2_q10",
+          "text": "Pozulmamış yatımda alt süxur layları üst laylara nisbətən necədir?",
+          "options": [
+            "Daha cavandır",
+            "Daha qədimdir",
+            "Eyni yaşdadır",
+            "Yaşı müəyyən edilə bilməz",
+            "Yaşı lay qalınlığından asılıdır"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "explanation": "Normal yatımda altdakı layların yaşı üstdəkilərdən qədimdir.",
+          "points": 1
+        }
+      ]
     },
     {
-     "id": "bsq8_1_q8",
-     "text": "1:200 000-dən 1:1 000 000-a qədər olan xəritələr miqyasına görə necə xəritələrdir?",
-     "options": [
-      "Böyük miqyaslı",
-      "Kiçik miqyaslı",
-      "Orta miqyaslı",
-      "Plan miqyaslı"
-     ],
-     "answer": 2,
-     "topic": "xerite",
-     "explanation": "Miqyası 1:200 000 ilə 1:1 000 000 arasında olan xəritələr orta miqyaslı xəritələrdir."
-    },
-    {
-     "id": "bsq8_1_q9",
-     "text": "Bakı şəhəri 40° şm. en. və 50° şq. u.-da yerləşir. Bakı şəhərindən ekvatora qədər məsafəni tapın.",
-     "options": [
-      "5550 km",
-      "5613,4 km",
-      "4440 km",
-      "4611,6 km"
-     ],
-     "answer": 2,
-     "topic": "xerite",
-     "explanation": "Meridianın 1° qövsü təxminən 111 km-dir. Məsafə = 40° × 111 km = 4440 km."
-    },
-    {
-     "id": "bsq8_1_q10",
-     "text": "Tetis okeanının qalıqlarını seçin:\n1) Aralıq dənizi  2) Xəzər dənizi  3) Şimal dənizi  4) Yapon dənizi  5) Qara dəniz  6) Qvineya körfəzi",
-     "options": [
-      "1, 2, 5",
-      "2, 3, 4",
-      "1, 3, 6",
-      "3, 4, 6",
-      "2, 4, 5"
-     ],
-     "answer": 0,
-     "topic": "hidrosfer",
-     "explanation": "Aralıq, Xəzər və Qara dənizlər qədim Tetis okeanının qalıqlarıdır."
-    },
-    {
-     "id": "bsq8_1_q11",
-     "text": "Cümləni tamamlayın: Materik tipli litosfer tavalarının toqquşmasından ______ dağlar yaranır.",
-     "options": [
-      "qırışıqlı",
-      "vulkanik",
-      "bloklu",
-      "günbəzvari"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Materik tavaları toqquşduqda süxur layları qırışıq əmələ gətirir və qırışıqlı dağlar yaranır (məs. Himalay, Alp)."
-    },
-    {
-     "id": "bsq8_1_q12",
-     "text": "Passat küləklərinin istiqamətini müəyyənləşdirin.",
-     "options": [
-      "Ekvatordan tropiklərə",
-      "Tropiklərdən ekvatora",
-      "Tropiklərdən mülayim enliklərə",
-      "Qütblərdən mülayim enliklərə"
-     ],
-     "answer": 1,
-     "topic": "atmosfer",
-     "explanation": "Passatlar tropik yüksək təzyiq qurşaqlarından ekvatorial aşağı təzyiq qurşağına doğru əsir."
-    },
-    {
-     "id": "bsq8_1_q13",
-     "text": "Mussonların təsirinə məruz qalan əraziləri seçin:\n1) Malakka y.a.  2) Madaqaskar a.  3) Alyaska y.a.  4) Kuril a.-rı  5) Şimal d.  6) Yapon d.",
-     "options": [
-      "1, 2, 3",
-      "4, 5, 6",
-      "1, 4, 6",
-      "2, 3, 5"
-     ],
-     "answer": 2,
-     "topic": "atmosfer",
-     "explanation": "Malakka yarımadası, Kuril adaları və Yapon dənizi sahəsi Şərqi və Cənub-Şərqi Asiyanın musson təsirinə məruz qalan ərazilərdir."
-    },
-    {
-     "id": "bsq8_1_q14",
-     "text": "Yay mussonları haradan haraya əsir?",
-     "options": [
-      "Okeandan quruya",
-      "Qurudan okeana",
-      "Qütblərdən ekvatora",
-      "Mülayim enliklərdən qütblərə"
-     ],
-     "answer": 0,
-     "topic": "kosmos",
-     "explanation": "Yayda quru qızdığından təzyiq azalır və nəmli hava kütlələri okeandan quruya doğru əsir; bu, yağıntılı yay mussonudur."
-    },
-    {
-     "id": "bsq8_1_q15",
-     "text": "Xəzər dənizini tədqiq etmiş alim kimdir?",
-     "options": [
-      "B. Budaqov",
-      "M. Müseyibov",
-      "Q.R. Mirzəzadə",
-      "Q. Gül"
-     ],
-     "answer": 2,
-     "topic": "hidrosfer"
-    },
-    {
-     "id": "bsq8_1_q16",
-     "text": "Tokio (140° ş.u.) hansı saat qurşağındadır?",
-     "options": [
-      "VIII",
-      "VII",
-      "IX",
-      "X"
-     ],
-     "answer": 2,
-     "topic": "kosmos",
-     "explanation": "Saat qurşağı nömrəsi coğrafi uzunluğun 15°-yə bölünməsi ilə tapılır: 140° : 15° ≈ 9,3, yəni IX saat qurşağı."
+      "id": "lit3",
+      "kind": "Mövzu",
+      "code": "LİTOSFER 3",
+      "title": "Platformalar, vulkanlar və zəlzələlər",
+      "level": "Orta",
+      "desc": "Platforma və geosinklinallar, litosfer tavaları, vulkanlar, zəlzələ ocağı və episentr.",
+      "passScore": 6,
+      "timeSec": 900,
+      "questions": [
+        {
+          "id": "lit3_q1",
+          "text": "Zəlzələnin Yer səthində ən güclü hiss edildiyi nöqtə necə adlanır?",
+          "options": [
+            "Hiposentr",
+            "Episentr",
+            "Krater",
+            "Nüvə",
+            "Vulkan konusu"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "explanation": "Episentr — hiposentrin (zəlzələ ocağının) üstündə, Yer səthində yerləşən nöqtədir.",
+          "points": 1
+        },
+        {
+          "id": "lit3_q2",
+          "text": "Zəlzələlər Yer qabığının hansı sahələrində daha çox baş verir?",
+          "options": [
+            "Litosfer tavalarının sərhədlərində və fəal çat zonalarında",
+            "Qədim platformaların mərkəzi hissələrində",
+            "Akkumulyativ düzənliklərdə",
+            "Qalxan sahələrdə",
+            "Okeanların sakit dərin çökəkliklərində"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Zəlzələlər əsasən tektonik cəhətdən fəal sahələrdə, tavaların toqquşma və ayrılma zonalarında olur.",
+          "points": 1
+        },
+        {
+          "id": "lit3_q3",
+          "text": "Vulkan kraterindən Yer səthinə çıxan maqma necə adlanır?",
+          "options": [
+            "Lava",
+            "Maqmatik süxur",
+            "Episentr",
+            "Kül",
+            "Hiposentr"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Maqma Yer səthinə çıxdıqda lava adlanır.",
+          "points": 1
+        },
+        {
+          "id": "lit3_q4",
+          "text": "Vulkan konusunun zirvəsindəki qıfşəkilli çökəklik necə adlanır?",
+          "options": [
+            "Krater",
+            "Episentr",
+            "Hiposentr",
+            "Lava",
+            "Delta"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Krater vulkan kanalının yer səthindəki ağzıdır.",
+          "points": 1
+        },
+        {
+          "id": "lit3_q5",
+          "text": "Şimal yarımkürəsində yerləşən vulkanlar hansı sırada verilmişdir?",
+          "options": [
+            "Fudziyama, Hekla, Etna",
+            "Kilimancaro, Krakatau, Erebus",
+            "Kotopaxi, Kilimancaro, Krakatau",
+            "Kotopaxi, Erebus, Krakatau",
+            "Vezuvi, Kilimancaro, Kotopaxi"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Fudziyama (Yaponiya), Hekla (İslandiya) və Etna (İtaliya) Şimal yarımkürəsindədir.",
+          "points": 1
+        },
+        {
+          "id": "lit3_q6",
+          "text": "Aşağıdakı vulkanlardan hansı Afrikada yerləşir?",
+          "options": [
+            "Kilimancaro",
+            "Etna",
+            "Hekla",
+            "Fudziyama",
+            "Vezuvi"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Kilimancaro Şərqi Afrikada (Tanzaniya) yerləşir.",
+          "points": 1
+        },
+        {
+          "id": "lit3_q7",
+          "text": "Qədim platformaların əsas əlaməti hansıdır?",
+          "options": [
+            "Kristallik bünövrənin üzərində çökmə süxur örtüyünün olması",
+            "Güclü vulkanizm",
+            "Yüksək seysmiklik",
+            "Intensiv dağəmələgəlmə",
+            "Dərin okean çökəklikləri"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Platformalar kristallik bünövrə və onu örtən çökmə süxurlardan ibarətdir, tektonik cəhətdən sakitdir.",
+          "points": 1
+        },
+        {
+          "id": "lit3_q8",
+          "text": "Qədim platformaların qalxan sahələrində hansı faydalı qazıntılar daha çoxdur?",
+          "options": [
+            "Maqmatik və metamorfik mənşəli filiz yataqları",
+            "Neft və təbii qaz",
+            "Daş duz",
+            "Torf",
+            "Daş kömür"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Qalxanlarda kristallik bünövrə səthə yaxın olduğundan filiz yataqları çoxdur.",
+          "points": 1
+        },
+        {
+          "id": "lit3_q9",
+          "text": "Geosinklinal nədir?",
+          "options": [
+            "Yer qabığının hərəkətli, güclü çökən və sonra qırışıqlığa uğrayan sahəsi",
+            "Qədim sabit platforma sahəsi",
+            "Okean dibinin düzənlik hissəsi",
+            "Vulkan konusunun zirvəsi",
+            "Çayın delta sahəsi"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Geosinklinallar hərəkətli sahələrdir, sonradan qırışıqlığa uğrayıb dağlıq ərazilərə çevrilir.",
+          "points": 1
+        },
+        {
+          "id": "lit3_q10",
+          "text": "Materik və okean tipli litosfer tavaları toqquşduqda adətən nə baş verir?",
+          "options": [
+            "Okean tavası materik tavasının altına dalır",
+            "İki tava bir-birindən uzaqlaşır",
+            "Tavalar tamamilə yox olur",
+            "Okean tavası materik üzərinə qalxır",
+            "Heç bir dəyişiklik olmur"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "explanation": "Daha ağır okean tavası materik tavasının altına dalır; nəticədə dərin okean çökəkliyi və vulkanlı dağ silsiləsi yaranır.",
+          "points": 1
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "ksq",
-   "grade": "6",
-   "kind": "KSQ",
-   "code": "KSQ",
-   "title": "Coğrafi mövqe və sərhədlər",
-   "level": "Asan",
-   "desc": "Azərbaycanın coğrafi mövqeyi, qonşu ölkələri, əsas şəhərləri və inzibati bölgüsü üzrə əsas anlayışlar.",
-   "passScore": 6,
-   "timeSec": 0,
-   "questions": [
-    {
-     "id": "ksq_q1",
-     "text": "Azərbaycanın paytaxtı hansı şəhərdir?",
-     "options": [
-      "Gəncə",
-      "Bakı",
-      "Sumqayıt",
-      "Naxçıvan şəhəri"
-     ],
-     "answer": 1,
-     "topic": "azerbaycan"
-    },
-    {
-     "id": "ksq_q2",
-     "text": "Azərbaycan hansı dənizin sahilində yerləşir?",
-     "options": [
-      "Qara dəniz",
-      "Aralıq dənizi",
-      "Xəzər dənizi",
-      "Egey dənizi"
-     ],
-     "answer": 2,
-     "topic": "hidrosfer"
-    },
-    {
-     "id": "ksq_q3",
-     "text": "Aşağıdakılardan hansı Azərbaycanla quru sərhədi olan ölkə DEYİL?",
-     "options": [
-      "Gürcüstan",
-      "İran",
-      "Almaniya",
-      "Rusiya"
-     ],
-     "answer": 2,
-     "topic": "azerbaycan"
-    },
-    {
-     "id": "ksq_q4",
-     "text": "Azərbaycanın tərkibindəki muxtar respublikanın adı nədir?",
-     "options": [
-      "Qarabağ MR",
-      "Naxçıvan MR",
-      "Lənkəran MR",
-      "Şəki MR"
-     ],
-     "answer": 1,
-     "topic": "azerbaycan"
-    },
-    {
-     "id": "ksq_q5",
-     "text": "cografiya.org-un xəritəsində Azərbaycanın neçə inzibati ərazisi (rayon və şəhər) qeyd olunub?",
-     "options": [
-      "51",
-      "66",
-      "77",
-      "82"
-     ],
-     "answer": 2,
-     "topic": "xerite"
-    },
-    {
-     "id": "ksq_q6",
-     "text": "Azərbaycanın əhaliyə görə ikinci böyük şəhəri hansıdır?",
-     "options": [
-      "Sumqayıt",
-      "Gəncə",
-      "Mingəçevir",
-      "Naxçıvan şəhəri"
-     ],
-     "answer": 1,
-     "topic": "azerbaycan"
-    },
-    {
-     "id": "ksq_q7",
-     "text": "Şəki şəhəri hansı iqtisadi rayona daxildir?",
-     "options": [
-      "Quba-Xaçmaz",
-      "Şəki-Zaqatala",
-      "Gəncə-Qazax",
-      "Aran"
-     ],
-     "answer": 1,
-     "topic": "ehali"
-    },
-    {
-     "id": "ksq_q8",
-     "text": "Naxçıvan Muxtar Respublikasının paytaxtı hansı şəhərdir?",
-     "options": [
-      "Şərur",
-      "Ordubad",
-      "Naxçıvan şəhəri",
-      "Culfa"
-     ],
-     "answer": 2,
-     "topic": "azerbaycan"
-    }
-   ]
-  },
-  {
-   "id": "bsq",
-   "grade": "7",
-   "kind": "BSQ",
-   "code": "BSQ",
-   "title": "7-ci sinif I yarımil",
-   "level": "Orta",
-   "desc": "Böyük coğrafi kəşflər, Yerin kainatda mövqeyi, ekzogen proseslər, relyef formaları və xəritə miqyası.",
-   "passScore": 11,
-   "timeSec": 900,
-   "questions": [
-    {
-     "id": "bsq_q1",
-     "text": "Vasko Da Qamanın səyahətinin əhəmiyyəti nədir?",
-     "options": [
-      "Hindistana dəniz yolu açıldı",
-      "Yeni dünya kəşf olundu",
-      "Yerin kürə formasında olması sübut olundu",
-      "Vahid dünya okeanının varlığı məlum oldu"
-     ],
-     "answer": 0,
-     "topic": "umumi"
-    },
-    {
-     "id": "bsq_q2",
-     "text": "Bir nöqtənin digər nöqtəyə nisbətən şaquli xətt üzrə hündürlük fərqi necə adlanır?",
-     "options": [
-      "mütləq hündürlük",
-      "nisbi hündürlük",
-      "azimutal hündürlük",
-      "dəqiq hündürlük"
-     ],
-     "answer": 1,
-     "topic": "umumi"
-    },
-    {
-     "id": "bsq_q3",
-     "text": "Yer kürəsinin öz xəyali oxu ətrafında tam dövretmə müddəti nə qədərdir?",
-     "options": [
-      "20 saat",
-      "12 saat",
-      "24 saat",
-      "72 saat"
-     ],
-     "answer": 2,
-     "topic": "azerbaycan"
-    },
-    {
-     "id": "bsq_q4",
-     "text": "Dağları seçin:",
-     "options": [
-      "Himalay, Alp, Qafqaz",
-      "Kotopaxi, Lənkəran, Kolxida",
-      "Amazon, Qafqaz, Kotopaxi",
-      "Alp, Kolxida, Lənkəran"
-     ],
-     "answer": 0,
-     "topic": "litosfer"
-    },
-    {
-     "id": "bsq_q5",
-     "text": "Günəş sisteminin daxili planetlər qrupunu müəyyən edin:",
-     "options": [
-      "Merkuri, Venera, Yer",
-      "Saturn, Uran, Neptun",
-      "Merkuri, Saturn, Uran",
-      "Venera, Yupiter, Neptun"
-     ],
-     "answer": 0,
-     "topic": "kosmos"
-    },
-    {
-     "id": "bsq_q6",
-     "text": "Üzvi aşınma nəyə deyilir?",
-     "options": [
-      "Süxurların suda həll olaraq tərkibini dəyişməsinə",
-      "Küləyin təsirindən süxurların parçalanmasına",
-      "Canlı orqanizmlərin təsirilə süxurların parçalanmasına",
-      "Temperatur dəyişməsindən süxurların parçalanmasına"
-     ],
-     "answer": 2,
-     "topic": "umumi"
-    },
-    {
-     "id": "bsq_q7",
-     "text": "Ekzogen proseslərə hansılar aiddir?",
-     "options": [
-      "Aşınma, eroziya",
-      "Eroziya, zəlzələ",
-      "Vulkanizm, denudasiya",
-      "Aşınma, tavaların hərəkəti"
-     ],
-     "answer": 0,
-     "topic": "umumi"
-    },
-    {
-     "id": "bsq_q8",
-     "text": "Materik dayazlığı (şelf) nəyə deyilir?",
-     "options": [
-      "Materikin sualtı davamında 200 metrə qədər dərinlikdəki əraziyə",
-      "Yer səthinin çökmüş hissələrinə",
-      "Okeanda 3000 metrə qədər dərinlikdə olan ərazilərə",
-      "Çökmə süxurların nazik olduğu ərazilərə"
-     ],
-     "answer": 0,
-     "topic": "umumi"
-    },
-    {
-     "id": "bsq_q9",
-     "text": "Yer hansı planetlərin orbitləri arasında hərəkət edir?",
-     "options": [
-      "Merkuri və Venera",
-      "Venera və Mars",
-      "Yupiter və Saturn",
-      "Mars və Saturn"
-     ],
-     "answer": 1,
-     "topic": "kosmos"
-    },
-    {
-     "id": "bsq_q10",
-     "text": "Yeni dünya dedikdə hansı qitə nəzərdə tutulur?",
-     "options": [
-      "Avropa",
-      "Amerika",
-      "Asiya",
-      "Afrika"
-     ],
-     "answer": 1,
-     "topic": "umumi"
-    },
-    {
-     "id": "bsq_q11",
-     "text": "1:400000 ədədi miqyasını izahlı miqyasa çevirin:",
-     "options": [
-      "1 sm-də 400 m",
-      "1 sm-də 40 km",
-      "1 sm-də 4 km",
-      "1 sm-də 400 km"
-     ],
-     "answer": 2,
-     "topic": "xerite"
-    },
-    {
-     "id": "bsq_q12",
-     "text": "Azərbaycandan qərbdə yerləşən ölkələr hansılardır?",
-     "options": [
-      "Portuqaliya, Qazaxıstan, Çin",
-      "Türkiyə, İtaliya, Türkmənistan",
-      "İran, İspaniya, Yunanıstan",
-      "Türkiyə, İtaliya, İspaniya"
-     ],
-     "answer": 3,
-     "topic": "azerbaycan"
-    },
-    {
-     "id": "bsq_q13",
-     "text": "Yerin öz oxu ətrafında hərəkəti zamanı yaranan hadisələrdən DEYİL:",
-     "options": [
-      "Gecə-gündüz növbələşir",
-      "Fəsillər yaranır",
-      "Brizlər əmələ gəlir",
-      "Coğrafi uzunluqlar arasında yerli vaxt fərqi yaranır"
-     ],
-     "answer": 1,
-     "topic": "kosmos"
-    },
-    {
-     "id": "bsq_q14",
-     "text": "Akkumulyativ düzənlikləri seçin:",
-     "options": [
-      "Qərbi Sibir, Turan, Amazon",
-      "Böyük Səhra, Qərbi Avstraliya, Braziliya",
-      "Qərbi Avstraliya, Amazon, Braziliya",
-      "Böyük Səhra, Qərbi Sibir, Turan"
-     ],
-     "answer": 0,
-     "topic": "umumi"
-    },
-    {
-     "id": "bsq_q15",
-     "text": "Fəsillərin əmələ gəlməsinin ikinci səbəbini göstərin:",
-     "options": [
-      "Ayın cazibə qüvvəsi",
-      "Yer oxunun orbit müstəvisinə meyilli olması",
-      "Yerin Günəşdən məsafəsinin dəyişməsi",
-      "Günəş şüalarının düşmə bucağının sabit qalması"
-     ],
-     "answer": 1,
-     "topic": "kosmos"
-    }
-   ]
-  },
-  {
-   "id": "bsq2",
-   "grade": "7",
-   "kind": "BSQ",
-   "code": "BSQ 2",
-   "title": "7-ci sinif · BSQ 2",
-   "level": "Orta",
-   "desc": "Atmosfer təzyiqi və küləklər, dəniz və göl növləri, dünyanın ən hündür şəlaləsi, Bakı-Ceyhan neft kəməri, dövlət quruluşu forması, Azərbaycan bölgələri və çaylar.",
-   "passScore": 7,
-   "timeSec": 1200,
-   "questions": [
-    {
-     "id": "bsq2_q1",
-     "text": "Normal atmosfer təzyiqi hansı bənddə düzgün verilmişdir?",
-     "options": [
-      "760 mm c.s.",
-      "670 mm c.s.",
-      "706 mm c.s.",
-      "607 mm c.s."
-     ],
-     "answer": 0,
-     "topic": "atmosfer",
-     "explanation": "Dəniz səviyyəsində, 0°C temperaturda normal atmosfer təzyiqi 760 mm civə sütunudur."
-    },
-    {
-     "id": "bsq2_q2",
-     "text": "Xəmsin, Bora, Səmum, Villivilli, Sirokko, Sarma, Mistal nədir?",
-     "options": [
-      "Mobil telefonlar",
-      "Yerli küləklər",
-      "Şəhər adları",
-      "Bitki növləri"
-     ],
-     "answer": 1,
-     "topic": "atmosfer",
-     "explanation": "Bunlar müəyyən ərazilərdə əsən yerli küləklərin adlarıdır (məs. Xəmsin Misirdə, Bora Adriatik sahilində, Mistal Fransada, Sarma Baykalda)."
-    },
-    {
-     "id": "bsq2_q3",
-     "text": "Dənizləri cədvəldəki sətirlərə uyğun qruplaşdırın:\nQara d., Bering d., Filippin d., Azov d., Oxot d., Sulavesi d., Aralıq d., Karib d., Yava d., Qırmızı d., Norveç d., Fici d.\n\nHansı bənddə dənizlər daxili, kənar və adalararası dənizlər üzrə düzgün bölünüb?",
-     "options": [
-      "Daxili: Qara, Azov, Aralıq, Norveç; Kənar: Bering, Oxot, Karib, Qırmızı; Adalararası: Filippin, Sulavesi, Yava, Fici",
-      "Daxili: Qara, Azov, Aralıq, Qırmızı; Kənar: Bering, Oxot, Karib, Norveç; Adalararası: Filippin, Sulavesi, Yava, Fici",
-      "Daxili: Qara, Azov, Qırmızı, Bering; Kənar: Oxot, Karib, Norveç, Aralıq; Adalararası: Filippin, Sulavesi, Yava, Fici",
-      "Daxili: Qara, Aralıq, Qırmızı, Yava; Kənar: Bering, Oxot, Karib, Norveç; Adalararası: Filippin, Sulavesi, Azov, Fici"
-     ],
-     "answer": 1,
-     "topic": "hidrosfer",
-     "explanation": "Daxili dənizlər materikin içərisinə soxulur (Qara, Azov, Aralıq, Qırmızı). Kənar dənizlər okeanın materik kənarındakı hissəsidir (Bering, Oxot, Karib, Norveç). Adalararası dənizlər adalar arasında yerləşir (Filippin, Sulavesi, Yava, Fici)."
-    },
-    {
-     "id": "bsq2_q4",
-     "text": "Dünyanın ən hündür şəlaləsi hansı şəlalədir və hansı materikdədir?",
-     "options": [
-      "Niaqara – Şimali Amerika",
-      "Viktoriya – Afrika",
-      "Anhel – Cənubi Amerika",
-      "Murrey – Avstraliya"
-     ],
-     "answer": 2,
-     "topic": "umumi",
-     "explanation": "Anhel şəlaləsi (təxminən 979 m) Cənubi Amerikada, Venesuelada yerləşir və dünyanın ən hündür şəlaləsidir."
-    },
-    {
-     "id": "bsq2_q5",
-     "text": "Hansı bənddə ancaq göllər verilmişdir?",
-     "options": [
-      "Aral, Baykal, Himalay, İssık-Kul, Ladoqa, Masazır",
-      "Viktoriya, Çad, Titikaka, Ölü dəniz, Maral göl, Atlantik",
-      "Ladoqa, Tanqanika, Xəzər, Göy göl, Baykal, Yuxarı göl",
-      "Eyr, Ağzıbirçala, Ontario, Böyük Şor, Qazaxstan"
-     ],
-     "answer": 2,
-     "topic": "kosmos",
-     "explanation": "A bəndində Himalay (dağ sistemi), B bəndində Atlantik (okean), D bəndində Qazaxstan (ölkə) göl deyil. C bəndindəkilərin hamısı göldür."
-    },
-    {
-     "id": "bsq2_q6",
-     "text": "Bakı-Ceyhan neft kəmərinin keçdiyi ölkələri müəyyən edin:\n1) Rusiya  2) Gürcüstan  3) Ukrayna  4) Azərbaycan  5) Yunanıstan  6) Türkiyə  7) İran",
-     "options": [
-      "1, 4, 6",
-      "2, 4, 5",
-      "3, 4, 7",
-      "2, 4, 6"
-     ],
-     "answer": 3,
-     "topic": "hidrosfer",
-     "explanation": "Bakı-Ceyhan boru kəməri Azərbaycan, Gürcüstan və Türkiyə ərazisindən keçərək Aralıq dənizi sahilindəki Ceyhan limanına çatır."
-    },
-    {
-     "id": "bsq2_q7",
-     "text": "Bəzi ölkələr vahid mərkəzdən idarə olunur, bəzi ölkələrdə isə mərkəzi hakimiyyət orqanları ilə yanaşı özünüidarə vahidləri də mövcuddur. Söhbət nədən gedir?",
-     "options": [
-      "Respublika və monarxiyalardan",
-      "İcra nümayəndəliyi və bələdiyyələrdən",
-      "Unitar və federativ ölkələrdən",
-      "Neft məhsulları istehsal edən ölkələrdən"
-     ],
-     "answer": 2,
-     "topic": "umumi",
-     "explanation": "Unitar dövlətlər vahid mərkəzdən idarə olunur. Federativ dövlətlərdə isə mərkəzi hakimiyyətlə yanaşı özünüidarə edən subyektlər (ştat, vilayət, kanton və s.) var."
-    },
-    {
-     "id": "bsq2_q8",
-     "text": "Azərbaycanın bölgələrinə uyğun gələn məhsulları müəyyən edin. Hansı bənddə bölgə və məhsul düzgün uyğunlaşdırılıb?",
-     "options": [
-      "Lənkəran – çay, limon; Kür-Araz – pambıq; Naxçıvan – ərik, şaftalı; Abşeron – neft",
-      "Lənkəran – ərik, şaftalı; Kür-Araz – pambıq; Naxçıvan – çay, limon; Abşeron – neft",
-      "Lənkəran – çay, limon; Kür-Araz – neft; Naxçıvan – ərik, şaftalı; Abşeron – pambıq",
-      "Lənkəran – pambıq; Kür-Araz – çay, limon; Naxçıvan – neft; Abşeron – ərik, şaftalı"
-     ],
-     "answer": 0,
-     "topic": "kosmos",
-     "explanation": "Lənkəranın subtropik iqlimi çay və sitrus meyvələrinə, Kür-Araz ovalığı pambıqçılığa, Naxçıvanın quru subtropik iqlimi ərik və şaftalıya əlverişlidir. Abşeron isə neft hasilatı ilə tanınır."
-    },
-    {
-     "id": "bsq2_q9",
-     "text": "Coğrafi anlayışların izahını nəzərə alın: göl nədir, axarlı və axarsız göllər necə fərqlənir? Düzgün izahı seçin.",
-     "options": [
-      "Göl – yer səthinin çökəkliyində toplanan su hövzəsidir; axarlı göllərdən çay çıxmır, axarsız göllərdən çay çıxır (məs. Baykal)",
-      "Göl – yer səthinin çökəkliyində toplanan və okeanla əlaqəsi olmayan su hövzəsidir; axarlı göllərdən çay çıxır (məs. Baykal), axarsız göllərdən isə çay çıxmır (məs. Xəzər)",
-      "Göl – yer səthinin çökəkliyində toplanan və okeanla birbaşa birləşən su hövzəsidir; axarlı göllərdən çay çıxır (məs. Baykal), axarsız göllərdən çay çıxmır (məs. Xəzər)",
-      "Göl – yer səthinin çökəkliyində toplanan su hövzəsidir; axarlı göllərin suyu həmişə şirin, axarsız göllərin suyu həmişə duzlu olur"
-     ],
-     "answer": 1,
-     "topic": "kosmos",
-     "explanation": "Göl okeanla əlaqəsi olmayan, çökəklikdə toplanmış sudur. Axarlı göldən çay çıxır (Baykaldan Anqara), axarsız göldən çay çıxmır (Xəzər, Aral). Suyun şirin və ya duzlu olması axarlılığı müəyyən etmir."
-    },
-    {
-     "id": "bsq2_q10",
-     "text": "Çayların gətirdiyi materiallar onun mənsəbində toplanaraq ______ əmələ gətirir.",
-     "options": [
-      "Alfa",
-      "Beta",
-      "Omeqa",
-      "Delta"
-     ],
-     "answer": 3,
-     "topic": "kosmos",
-     "explanation": "Çay mənsəbində gətirdiyi çöküntüləri yığaraq delta əmələ gətirir (məs. Nil, Volqa, Missisipi deltası)."
-    }
-   ]
-  },
-  {
-   "id": "miq",
-   "kind": "MİQ",
-   "code": "MİQ",
-   "title": "Coğrafiya müəllimliyi üzrə sınaq",
-   "level": "Peşəkar",
-   "desc": "Xəritə-sxem, diaqram və hesablama tipli tapşırıqlarla real imtahan formatına yaxın peşəkar sınaq.",
-   "passScore": 28,
-   "timeSec": 3600,
-   "questions": [
-    {
-     "id": "miq_q1",
-     "text": "Xəritə-sxemə əsasən 1 və 3 rəqəmləri ilə göstərilmiş iqtisadi rayonları 2 və 4 rəqəmləri ilə göstərilən iqtisadi rayonlardan fərqləndirən əlaməti müəyyən edin:",
-     "options": [
-      "İnzibati rayon mərkəzi olmayan şəhərə malikdirlər",
-      "Yay və qış otlaqlarına malikdirlər",
-      "İki fiziki-coğrafi vilayətdə yerləşirlər",
-      "Çayları daxili axarsız (qapalı) hövzəyə aiddir",
-      "Qışı quraq keçən mülayim-isti iqlim yarımtipinə rast gəlir"
-     ],
-     "answer": 2,
-     "topic": "xerite",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual1.png"
-     }
-    },
-    {
-     "id": "miq_q2",
-     "text": "Xəritə-sxemə əsasən türkdilli dövlət qurumlarını müəyyən edin:",
-     "options": [
-      "2, 3",
-      "3, 5",
-      "2, 4",
-      "1, 5",
-      "2, 6"
-     ],
-     "answer": 0,
-     "topic": "xerite",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual2.png"
-     }
-    },
-    {
-     "id": "miq_q3",
-     "text": "A məntəqəsində Günəş 06:20-də çıxırsa, gündüzlə gecənin uzunluqları arasındakı fərqi hesablayın:",
-     "options": [
-      "40 dəqiqə",
-      "20 dəqiqə",
-      "100 dəqiqə",
-      "160 dəqiqə",
-      "80 dəqiqə"
-     ],
-     "answer": 4,
-     "topic": "xerite"
-    },
-    {
-     "id": "miq_q4",
-     "text": "Doğru olmayan fikirləri müəyyən edin:\n1. Rütubətlənmə əmsalının vahiddən kiçik olduğu ərazidə səhra və yarımsəhralar yaranır\n2. Podzol torpaqlar qütb işıqlanma qurşağında daha geniş yayılmışdır\n3. Qırmızı-qonur torpaqların yayıldığı ərazilərdə orta illik temperatur qəhvəyi torpaqların yayıldığı ərazilərdəkindən yüksəkdir\n4. Afrikada ekvatorial iqlim qurşağı qərbdən şərqə doğru tam zolaq əmələ gətirir\n5. Böyük Suayrıcı dağlarının qərb ətəkləri boyu səhra təbii zonası rast gəlir\n6. Cənubi Amerika subtropik iqlim qurşağı daxilində yalnız iki iqlim vilayəti (tipi) yayılmışdır",
-     "options": [
-      "2, 3, 5",
-      "2, 5, 6",
-      "1, 3, 5",
-      "2, 4, 6",
-      "1, 3, 6"
-     ],
-     "answer": 3,
-     "topic": "litosfer"
-    },
-    {
-     "id": "miq_q5",
-     "text": "Verilmiş iqlim diaqramına aid olduğu iqlim qurşağı üçün doğru fikirləri müəyyən edin:\n1. Florida yarımadası bütövlükdə bu iqlim qurşağında yerləşir\n2. Avrasiyada yayılmış bütün tiplərində qış daha rütubətli keçir\n3. Cənubi Azərbaycana rast gəlir\n4. Kanar adalarında rast gəlməsə də, bu adaların aid olduğu ölkədə yayılmışdır\n5. Yayıldığı bütün materiklərin yalnız cənub hissəsində rast gəlir",
-     "options": [
-      "3, 4",
-      "1, 3",
-      "2, 4",
-      "1, 5",
-      "2, 5"
-     ],
-     "answer": 0,
-     "topic": "atmosfer",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual5.png"
-     }
-    },
-    {
-     "id": "miq_q6",
-     "text": "Eyler-Venn diaqramına və xəritə-sxemə əsasən uyğunluğu müəyyən edin:\na. Federativ inzibati-ərazi quruluşuna malikdir\nb. Əhalinin əksəriyyəti Ural dil ailəsinə məxsusdur\nc. Neytral ölkə olub, NATO təşkilatına üzv deyil\nd. Ərazisindən Dunay çayı keçir\ne. Slovakiya və Sloveniya ilə quru sərhədinə malikdir",
-     "options": [
-      "I – 4, II – 3",
-      "I – 4, II – 5",
-      "I – 1, II – 2",
-      "I – 1, II – 3",
-      "I – 2, II – 5"
-     ],
-     "answer": 0,
-     "topic": "xerite",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual6.png"
-     }
-    },
-    {
-     "id": "miq_q7",
-     "text": "Ərazisi üç yarımkürədə yerləşən hansı ölkələrin xəritələrinin silindirik proyeksiyada tərtib edilməsi daha məqsədəuyğundur?\n1. Qabon\n2. Keniya\n3. Nigeriya\n4. Kolumbiya\n6. P.Y.Qvineya",
-     "options": [
-      "1, 4",
-      "1, 2, 6",
-      "2, 3, 6",
-      "2, 3, 4",
-      "2, 5, 6"
-     ],
-     "answer": 1,
-     "topic": "xerite"
-    },
-    {
-     "id": "miq_q8",
-     "text": "Kiçik Qafqaz tektonik zonasında yerləşən mineral bulaqları müəyyən edin:\n1. Donuzütən\n2. Şirlan\n3. Şıx\n4. Xaşı\n5. Aşağı Ağköprü\n6. Cimi",
-     "options": [
-      "1, 3, 4",
-      "2, 3, 5",
-      "2, 4, 6",
-      "1, 5, 6",
-      "1, 2, 3"
-     ],
-     "answer": 1,
-     "topic": "litosfer"
-    },
-    {
-     "id": "miq_q9",
-     "text": "Cənubi və Şimali Amerika üçün ümumi əlamətləri müəyyən edin:\n1. NAFTA təşkilatına üzv ölkələr yerləşir\n2. Səhralar digər materiklərə nisbətən daha az sahə tutur\n3. Çaylarının tökülüşü dörd okeana aiddir\n4. Daxili (axarsız) hövzə Afrikaya nisbətən daha kiçik sahə tutur\n5. Suburbanizasiya prosesi səciyyəvidir\n6. Təbii qaz hasil edən ölkələr mövcuddur",
-     "options": [
-      "1, 3, 5",
-      "1, 4, 6",
-      "2, 4, 6",
-      "1, 2, 4",
-      "2, 3, 5"
-     ],
-     "answer": 2,
-     "topic": "hidrosfer"
-    },
-    {
-     "id": "miq_q10",
-     "text": "Doğru olmayan fikirləri müəyyən edin:\n1. Monqollar və Ahıska türkləri eyni dil ailəsinə məxsubdur\n2. İvanpa Solar stansiyası yerləşdiyi ölkə Şimal qütb dairəsi ilə kəsişir\n3. Salvador respublikasının sahillərini iki okean suları yuyur\n4. Yer səthinin hər kvadrat santimetr sahəsinə ildə 800 mm yağıntı düşür\n5. Fransanın ərazisi üç yarımkürədə yerləşir və bu ölkənin ərazisində mülayim-kontinental iqlim tipi yayılmışdır\n6. Araz çayının qidalanmasında ən az payı yağış suları, Kür çayında isə yeraltı sular təşkil edir",
-     "options": [
-      "3, 4, 6",
-      "2, 3, 5",
-      "1, 3, 5",
-      "2, 4, 6",
-      "3, 4, 5"
-     ],
-     "answer": 2,
-     "topic": "atmosfer"
-    },
-    {
-     "id": "miq_q11",
-     "text": "Eyni materikdə yerləşən, lakin eroziya bazisi müxtəlif okeanlar olan çayları müəyyən edin:",
-     "options": [
-      "Saluin və Fərat",
-      "Don və Taxo",
-      "Tuqela və İravadi",
-      "Şm.Dvina və Luara",
-      "Maqdalena və San-Fransisko"
-     ],
-     "answer": 3,
-     "topic": "hidrosfer"
-    },
-    {
-     "id": "miq_q12",
-     "text": "Əgər Yer kürəsi sxemdəki vəziyyəti alsaydı, aşağıdakı fikirlərdən hansını demək olmazdı?",
-     "options": [
-      "Günəşin zenitdə olduğu ərazinin sahəsi azalardı",
-      "Qütb işıqlanma qurşağının sahəsi artardı",
-      "Mülayim işıqlanma qurşağının sahəsi azalardı",
-      "Qış gündönümündə Bakı şəhərinə günəş şüalarının düşmə bucağı daha kiçik olardı",
-      "Yay gündönümündə Bakıda günorta vaxtı şaquli dirəyin kölgəsi daha qısa olardı"
-     ],
-     "answer": 0,
-     "topic": "azerbaycan",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual12.png"
-     }
-    },
-    {
-     "id": "miq_q13",
-     "text": "Doğru fikirləri müəyyən edin:\n1. Filippin arxipelaqı subekvatorial və ekvatorial iqlim qurşağında yerləşir\n2. Siciliya adasında yağıntılar əsasən iyun, iyul, avqust aylarında düşür\n3. Şimal yarımkürəsində səth örtüyünün istilik tutumu Cənub yarımkürəsinə nisbətən daha çoxdur\n4. Orta Sibirdə sutkalıq temperatur amplitudu illik temperatur amplitudundan çoxdur\n5. Braziliya ərazisində ekvatorial, subekvatorial və tropik iqlim qurşaqları yayılmışdır\n6. Karpat dağları əhalinin təbii artımının II tipinə aid olan ölkələrin və İƏO-ların ərazisində yerləşir",
-     "options": [
-      "1, 5, 6",
-      "4, 5, 6",
-      "2, 3, 4",
-      "1, 3, 5",
-      "1, 2, 3"
-     ],
-     "answer": 0,
-     "topic": "litosfer"
-    },
-    {
-     "id": "miq_q14",
-     "text": "Xəritə-sxemdə Qarabağ iqtisadi rayonuna aid olan və olmayan inzibati rayonlar göstərilmişdir. Bu iqtisadi rayona aid olmayan inzibati rayonların ümumi xüsusiyyətlərini müəyyən edin:\n1. Kürün sağ sahilində yerləşirlər, pambıqçılıq inkişaf etmişdir\n2. Arazın sol sahilində yerləşirlər, payızlıq buğda əkin sahələri var\n3. Eyni iqtisadi rayona aiddirlər\n4. Həm suvarma, həm də dəmyə əkinçiliyi inkişaf etmişdir\n5. 2020-ci il Vətən müharibəsi zamanı işğaldan azad edilibdir",
-     "options": [
-      "2, 3, 5",
-      "1, 5, 6",
-      "1, 2, 3",
-      "1, 4, 6",
-      "2, 3, 4"
-     ],
-     "answer": 0,
-     "topic": "xerite",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual14.png"
-     }
-    },
-    {
-     "id": "miq_q15",
-     "text": "Xocavənd inzibati rayonuna aid olan əlamətləri müəyyən edin:\n1. Gəlinqaya zirvəsi yerləşir\n2. Ərazisindən Zəfər yolu keçir\n3. Hadrut qəsəbəsi bu inzibati rayonundadır\n4. Ərazisindən Həkəri çayı keçir\n5. Köndələnçayın mənbəyi yerləşir\n6. Laçın, Qubadlı və Şuşa inzibati rayonları ilə həmsərhəddir",
-     "options": [
-      "2, 3, 5",
-      "1, 5, 6",
-      "1, 2, 3",
-      "1, 4, 6",
-      "2, 3, 4"
-     ],
-     "answer": 0,
-     "topic": "hidrosfer"
-    },
-    {
-     "id": "miq_q16",
-     "text": "Doğru fikirləri müəyyən edin:\n1. Quru səthindən buxarlanan suyun miqdarı yağıntıların miqdarından çox olmaz\n2. Vettern gölünün yerləşdiyi ölkə Rusiya ilə həmsərhəddir\n3. Buxarlanma qabiliyyətinin kəmiyyəti Afrika materikinin şimalında cənubuna nisbətən çoxdur\n4. Buxarlanmanın ən böyük qiyməti tropik səhralarda, ən kiçik qiyməti isə okeanların tropik enliklərində müşahidə olunur\n5. Bakı iqtisadi rayonunda ölkə əhalisinin 53 %-i cəmləşmişdir\n6. Ağcabədi və Neftçalada orta illik temperatur Culfa və Xaçmazdan daha yüksəkdir",
-     "options": [
-      "1, 3, 6",
-      "1, 3, 5",
-      "2, 4, 6",
-      "2, 4, 5",
-      "1, 2, 3"
-     ],
-     "answer": 0,
-     "topic": "xerite"
-    },
-    {
-     "id": "miq_q17",
-     "text": "Eyler-Venn diaqramına əsasən göllərlə bağlı uyğunluğu müəyyən edin:\n1. Aid olduğu materikin sahəsinə görə ən böyük göldür\n2. Atlantik okeanı hövzəsinə aiddir\n3. Sahillərində üç və daha çox ölkə yerləşir\n4. İki yarımkürədə yerləşir",
-     "options": [
-      "I – 4, II – 3, III – 1, IV – 2",
-      "I – 4, II – 3, III – 2, IV – 1",
-      "I – 1, II – 3, III – 4, IV – 2",
-      "I – 3, II – 4, III – 2, IV – 1",
-      "I – 1, II – 2, III – 3, IV – 4"
-     ],
-     "answer": 1,
-     "topic": "hidrosfer",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual17.png"
-     }
-    },
-    {
-     "id": "miq_q18",
-     "text": "Doğru olmayan fikri müəyyən edin:",
-     "options": [
-      "1 rəqəmi ilə göstərilən ölkədə Orisaba və Popokatepetl vulkanları yerləşir",
-      "2 rəqəmi ilə göstərilən ölkə ALADİ təşkilatının üzvüdür və bu ölkənin ərazisində Ukayali və Maranyon çayları yerləşir",
-      "3 rəqəmi ilə göstərilən ölkə Fransanın asılı ərazisidir",
-      "4 rəqəmi ilə göstərilən ölkədə formalaşan təbii zonalardan hər hansı biri Korsika adasında rast gəlir",
-      "Yerin xəyali oxunun orbit müstəvisinə meylliyi 55° meyilli olsaydı 5 rəqəmi ilə göstərilən ölkədə Günəş zenitdə olardı"
-     ],
-     "answer": 2,
-     "topic": "umumi",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual18.png"
-     }
-    },
-    {
-     "id": "miq_q19",
-     "text": "Ölkə əhalisinin sayı 2014-cü ildə 23 550 min nəfər, 2021-ci ildə isə 24 850 min nəfər olmuşdur. Bu artımın 310 900 nəfəri mexaniki artım hesabına yaranıbsa, hər 1000 nəfərə illik təbii artımı hesablayın (Nəzərə alın ki, keçən dövr ərzində təbii artım sabit qalmışdır).",
-     "options": [
-      "12 nəfər",
-      "8 nəfər",
-      "5 nəfər",
-      "6 nəfər",
-      "3 nəfər"
-     ],
-     "answer": 3,
-     "topic": "ehali"
-    },
-    {
-     "id": "miq_q20",
-     "text": "Xəritə-sxemdə rəqəmlərlə verilmiş ölkələrə uyğun gələn əlamətləri müəyyən edin:\na. G-20 ölkələri qrupuna daxildir\nb. Sokotra adası bu ölkəyə məxsusdur\nc. İnzibati-ərazi quruluşuna görə digər üç ölkədən fərqlənir\nd. Ərazisində dünyanın ən dərin çökəkliyi yerləşir\ne. İƏO-lar qrupuna daxildir",
-     "options": [
-      "1-d, 2-a, 3-c, 4-b",
-      "1-c, 2-a, 3-b, 4-d",
-      "1-b, 2-d, 3-a, 4-c",
-      "1-e, 2-c, 3-a, 4-b",
-      "1-b, 2-a, 3-c, 4-d"
-     ],
-     "answer": 0,
-     "topic": "xerite",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual20.png"
-     }
-    },
-    {
-     "id": "miq_q21",
-     "text": "Torpaqlara aid doğru fikirləri müəyyən edin:\n1. Torpaqlarda humusun miqdarı səthdən aşağıya doğru artır\n2. Çürüntüsü çox, hissəciklərin ölçüsü iri və məsaməli olan torpaqlar strukturlu torpaqlar adlanır\n3. Torpaqlar zonal təbii komponentlərə daxildir\n4. Dünyanın torpaq fondunun yarıdan çoxunu boz torpaqlar formalaşdırır\n5. Rütubətli və isti iqlim şəraitində, dəmir birləşmələrinin üstün olduğu ərazilərdə torpaqlar qırmızı rəngdədir\n6. Arid zonalarda torpaqların suvarılması prosesi rekultivasiya adlanır",
-     "options": [
-      "1, 4, 6",
-      "1, 3, 5",
-      "1, 2, 4",
-      "2, 3, 6",
-      "2, 3, 5"
-     ],
-     "answer": 4,
-     "topic": "atmosfer"
-    },
-    {
-     "id": "miq_q22",
-     "text": "Kür dağarası çökəkliyi vilayətinə aid olan xüsusiyyətləri müəyyən edin:\n1. Qışı quraq keçən mülayim-isti iqlim yarımtipi yayılmışdır\n2. Şabalıdı və qəhvəyi torpaqlar üstünlük təşkil edir\n3. Gölləri əsasən çay dərə mənşəlidir\n4. Ərazisində yarımsəhra və quru çöl, həmçinin intrazonal landşafta rast gəlinir\n5. Mümbit torpaqlarda sitrus bitkiləri becərilir\n6. İki xarici ölkə ilə həmsərhəddir",
-     "options": [
-      "1, 3, 4",
-      "2, 4, 6",
-      "1, 3, 5",
-      "1, 2, 6",
-      "3, 4, 6"
-     ],
-     "answer": 0,
-     "topic": "kosmos"
-    },
-    {
-     "id": "miq_q23",
-     "text": "Xəritə-sxemə əsasən uyğunluğu müəyyən edin:\na. Viktoriya, Tanqanika və Nyasa göllərinin hər üçünün sahilində yerləşir\nb. Koysan dil ailəsinə malik olan xalqlar üstünlük təşkil edir\nc. Konstitusiyalı monarxiyadır\nd. Unitar respublikadır\ne. Niger-Kordofan dil ailəsinə mənsub olan xalqlar üstünlük təşkil edir\nf. Zəngin fosfat yataqlarına malikdir",
-     "options": [
-      "1-cf, 2-ae, 3-bd",
-      "1-ac, 2-ef, 3-bd",
-      "1-bd, 2-ae, 3-cf",
-      "1-cf, 2-ab, 3-de",
-      "1-ab, 2-de, 3-cf"
-     ],
-     "answer": 0,
-     "topic": "xerite",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual23.png"
-     }
-    },
-    {
-     "id": "miq_q24",
-     "text": "ETİ üçün doğru fikirləri müəyyən edin:\n1. Yeni materialların istehsalı ETİ dövründə istehsalın inkişafının istiqamətlərindən biridir\n2. Maşınqayırmada yeni sahələrin yaranması və köhnə sahələrin sıradan çıxması ETİ-nin təsərrüfatın sahəvi strukturuna təsirinin təzahürüdür\n3. Postsənaye ölkələrdə əhalinin çox hissəsi II və III sektorda çalışır\n4. ETİ-nin təsərrüfatın ərazi strukturuna təsiri İƏO-lərdə təkmərkəzli formanın üstün olmasına səbəb olmuşdur\n5. Texnopolis və texnoparkların yaranması ETİ dövrünün təsərrüfatın inkişafına təsirinin nəticəsidir\n6. ETİ dövründə ekstremal şəraitə malik olan ərazilərin mənimsənilməsi zəifləmişdir",
-     "options": [
-      "1, 2, 5",
-      "3, 4, 5",
-      "1, 3, 5",
-      "2, 3, 6",
-      "2, 4, 6"
-     ],
-     "answer": 0,
-     "topic": "ehali"
-    },
-    {
-     "id": "miq_q25",
-     "text": "Sxemdə 5 fərqli məntəqədə iki həftə üçün nisbi rütubətliliyin orta göstəriciləri verilmişdir. İkinci həftədə orta nisbi rütubətliliyi nəzərə alaraq, hansı məntəqədə havanın temperaturunun artdığını müəyyən edin:",
-     "options": [
-      "III və V",
-      "I və III",
-      "I və II",
-      "II və IV",
-      "IV və V"
-     ],
-     "answer": 1,
-     "topic": "atmosfer",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual25.png"
-     }
-    },
-    {
-     "id": "miq_q26",
-     "text": "8° c.e-də yerləşən düzənliyin şimala meylliyi 5°-dir. Hər dəfə bu düzənliyə Günəş şüaları günorta vaxtı 71,5° bucaqla düşür. Həmin tarixlərdə Günəşin zenitdə olduğu enliklər arasındakı məsafə 1:22 200 000 miqyaslı xəritədə neçə sm olar?",
-     "options": [
-      "17,1",
-      "5,8",
-      "18,5",
-      "11,1",
-      "15,8"
-     ],
-     "answer": 2,
-     "topic": "xerite"
-    },
-    {
-     "id": "miq_q27",
-     "text": "Valdiz, Ninbo və Kure limanlarının yerləşdiyi ölkələr üçün ümumi əlamətləri müəyyən edin:\n1. Sahillərini yalnız bir okean suları yuyur\n2. İri xammal ixracatçısıdır\n3. Ərazisində musson iqlim tipinə rast gəlir\n4. Çaltık əkin sahələri mövcuddur\n5. Ərazisindən 40° şimal en xətti keçir\n6. Türkdilli ölkələrlə quru sərhədinə malikdir",
-     "options": [
-      "1, 2, 3",
-      "1, 2, 6",
-      "2, 3, 6",
-      "1, 4, 5",
-      "3, 4, 5"
-     ],
-     "answer": 4,
-     "topic": "atmosfer"
-    },
-    {
-     "id": "miq_q28",
-     "text": "Doğru fikirləri müəyyən edin:\n1. Qayalı dağlar və Sixote-Alin dağları Meksika yaylası ilə eyni dağəmələgəlmə mərhələsində yaranmışdır\n2. Xəzər dənizinin sahillərinin mütləq hündürlüyü Eyr gölünün sahillərinin mütləq hündürlüyündən daha çoxdur\n3. Kamçatkada və Yeni Zelandiyanın cənubunda mülayim-dəniz iqlim tipi yayılmışdır\n4. Ölkəmizdə yalnız Kiçik Qafqaz tektonik zonasında landşaft inversiyası müşahidə edilir\n5. Yeraltı sular və bataqlıqlardan qidalanan çayların su sərfi il ərzində kəskin şəkildə dəyişir\n6. Gədəbəy və Yardımlı rayonlarında yura dövrünün çöküntülərinə rast gəlinir",
-     "options": [
-      "1, 2, 6",
-      "2, 4, 5",
-      "1, 3, 4",
-      "1, 5, 6",
-      "2, 3, 4"
-     ],
-     "answer": 0,
-     "topic": "litosfer"
-    },
-    {
-     "id": "miq_q29",
-     "text": "Cədvələ əsasən uyğunluğu müəyyən edin:",
-     "options": [
-      "1, 4, 6",
-      "1, 2, 3",
-      "2, 3, 6",
-      "2, 4, 6",
-      "1, 4, 5"
-     ],
-     "answer": 0,
-     "topic": "umumi",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual29.png"
-     }
-    },
-    {
-     "id": "miq_q30",
-     "text": "Doğru variantı müəyyən edin:\n1. Ekvatorial – humid – laterit\n2. Mülayim – arid – çimli-podzol\n3. Subtropik – humid – sarı\n4. Mülayim – humid – tundra-qleyli\n5. Tropik – arid – boz\n6. Arktik – arid – ibtidai",
-     "options": [
-      "1, 2, 4",
-      "2, 4, 5",
-      "1, 3, 6",
-      "1, 4, 5",
-      "1, 3, 5"
-     ],
-     "answer": 2,
-     "topic": "umumi"
-    },
-    {
-     "id": "miq_q31",
-     "text": "Verilən məntəqələri illik yağıntının miqdarının azalması ardıcıllığı ilə düzün:\n1. Şpitsbergen\n2. Havay\n3. Mindanao\n4. Korsika",
-     "options": [
-      "1, 3, 4, 2",
-      "2, 1, 3, 4",
-      "2, 3, 4, 1",
-      "3, 2, 1, 4",
-      "2, 3, 1, 4"
-     ],
-     "answer": 2,
-     "topic": "atmosfer"
-    },
-    {
-     "id": "miq_q32",
-     "text": "Qarayazı və Beşitçay qoruqlarının yerləşdiyi iqtisadi rayonlara oxşar xüsusiyyətləri müəyyən edin:\n1. Yay otlaqlarına malikdirlər\n2. Civə yataqları mövcuddur\n3. Bütün inzibati rayonlar xarici ölkə ilə həmsərhəddir\n4. Əlvan metallurgiya xammalına malikdirlər\n5. Qışı quraq keçən mülayim-isti iqlim və mülayim yarımsəhra və quru çöl iqlim yarımtipinə rast gəlinir\n6. Rayon mərkəzi olmayan şəhərə malikdir",
-     "options": [
-      "1, 4, 5",
-      "1, 2, 3",
-      "2, 3, 6",
-      "4, 5, 6",
-      "1, 4, 6"
-     ],
-     "answer": 0,
-     "topic": "kosmos"
-    },
-    {
-     "id": "miq_q33",
-     "text": "Doğru göstərilməmişdir:",
-     "options": [
-      "1, 3, 5",
-      "2, 4, 5",
-      "2, 3, 6",
-      "1, 4, 6",
-      "2, 4, 6"
-     ],
-     "answer": 2,
-     "topic": "umumi",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual33.png"
-     }
-    },
-    {
-     "id": "miq_q34",
-     "text": "Xəritə-sxemdə rəqəmlərlə göstərilmiş dənizləri müəyyən edin:",
-     "options": [
-      "1-Dürvil, 2-Amundsen",
-      "1-Lazarev, 2-Deyvis",
-      "1-Ueddell, 2-Ross",
-      "1-Ueddell, 2-Birlik",
-      "1-Amundsen, 2-Ross"
-     ],
-     "answer": 2,
-     "topic": "xerite",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual34.png"
-     }
-    },
-    {
-     "id": "miq_q35",
-     "text": "Mineral xammal yataqları və istifadə istiqaməti doğru göstərilməmişdir: (Şərti: əlaqə düşü ilə)",
-     "options": [
-      "Ağdaş – kənd təsərrüfatı",
-      "Şahtaxtı – tikinti",
-      "Hökməli – şüşələrin hazırlanması",
-      "İsmayıllı yanar şist – kimya sənayesi",
-      "Çovdar – neft quyularının qazılması"
-     ],
-     "answer": 0,
-     "topic": "litosfer"
-    },
-    {
-     "id": "miq_q36",
-     "text": "ABŞ (I) və Rusiya Federasiyası (II) və hər ikisi (III) üçün doğru uyğunluğu müəyyən edin:\n1. İki seysmik qurşaqda yerləşir\n2. Ərazisində həm sönmüş, həm də fəaliyyətdə olan vulkanlara rast gəlinir\n3. İri daş kömür ixracatçısıdır\n4. Bir neçə Avropa ölkəsi ilə həmsərhəddir\n5. Havay adaları bir ölkəyə məxsusdur\n6. İƏO-lara daxildir",
-     "options": [
-      "I – 5, II – 6, III – 3",
-      "I – 2, II – 3, III – 5",
-      "I – 1, II – 4, III – 5",
-      "I – 5, II – 4, III – 2",
-      "I – 6, II – 4, III – 1"
-     ],
-     "answer": 0,
-     "topic": "kosmos"
-    },
-    {
-     "id": "miq_q37",
-     "text": "Türkdilli xalqları müəyyən edin:",
-     "options": [
-      "Noqaylar, avarlar",
-      "Çərkəzlər, çeçenlər",
-      "Tatarlar, şorlar",
-      "İnquşetlər, kabardinlər",
-      "Çuvaşlar, taciklər"
-     ],
-     "answer": 2,
-     "topic": "umumi"
-    },
-    {
-     "id": "miq_q38",
-     "text": "Eyler-Venn diaqramına əsasən uyğunluğu müəyyən edin:\na. Əhalisi roman dil qrupuna daxil olub, Rusiya ilə quru sərhədinə malik deyil\nb. Sahillərini Baltik dənizi suları yuyur\nc. Ərazisindən Dunay çayı keçir\nd. Qara dənizə çıxışı olan ən azı iki ölkə ilə həmsərhəddir\ne. Yalnız mövqeyinə görə daxili dənizə çıxışı var",
-     "options": [
-      "1-c, 2-a, 3-d, 4-e, 5-b",
-      "1-b, 2-a, 3-c, 4-d, 5-e",
-      "1-b, 2-d, 3-c, 4-a, 5-e",
-      "1-b, 2-a, 3-e, 4-d, 5-c",
-      "1-e, 2-b, 3-a, 4-c, 5-d"
-     ],
-     "answer": 2,
-     "topic": "kosmos",
-     "figure": {
-      "type": "image",
-      "src": "https://img.cografiya.org/miq1/sual38.png"
-     }
-    },
-    {
-     "id": "miq_q39",
-     "text": "Doğru olmayan fikirləri müəyyən edin:\n1. Orta Araz vilayətində dağ-kserofit bitkilərinə rast gəlinir\n2. Kalimantan, Tasmaniya və Folkland adalarının sahillərini iki okean suları yuyur\n3. Yamayka, Çili və İndoneziya əlvan metal yataqları ilə zəngindir\n4. Afurca şəlaləsi Böyük Qafqazın şimal-şərqində yerləşir\n5. Atmosferdə olan aerozollar stratosfer təbəqəsində yerləşir\n6. G20 ölkələrinin heç biri \"Qoşulmama hərəkatı\" təşkilatına üzv deyil",
-     "options": [
-      "1, 4, 6",
-      "1, 3, 6",
-      "2, 5, 6",
-      "1, 3, 4",
-      "1, 2, 4"
-     ],
-     "answer": 2,
-     "topic": "litosfer"
-    },
-    {
-     "id": "miq_q40",
-     "text": "Mülayim dəniz iqlim tipində yerləşən yarımadanı müəyyən edin:",
-     "options": [
-      "Keyp-York",
-      "Yukatan",
-      "Kola",
-      "Malakka",
-      "Kamçatka"
-     ],
-     "answer": 4,
-     "topic": "atmosfer"
-    }
-   ]
-  },
-  {
-   "id": "lit1",
-   "kind": "Mövzu",
-   "code": "LİTOSFER 1",
-   "title": "Yerin yaranması və geoloji inkişafı",
-   "level": "Orta",
-   "desc": "Geoloji eralar və dövrlər, Kriptozoy və Fanerozoy, Pangeya, Laurasiya və Qondvana, dağəmələgəlmə mərhələləri.",
-   "passScore": 6,
-   "timeSec": 900,
-   "questions": [
-    {
-     "id": "lit1_q1",
-     "text": "Fanerozoy eonuna daxil olmayan era hansıdır?",
-     "options": [
-      "Paleozoy",
-      "Mezozoy",
-      "Kaynozoy",
-      "Arxey"
-     ],
-     "answer": 3,
-     "topic": "litosfer",
-     "explanation": "Fanerozoy eonu Paleozoy, Mezozoy və Kaynozoy eralarını əhatə edir. Arxey isə Kriptozoy eonuna aiddir."
-    },
-    {
-     "id": "lit1_q2",
-     "text": "Aşağıdakı geoloji dövrləri qədimdən cavana doğru düzgün sıralayın:\n1. Trias\n2. Perm\n3. Yura\n4. Təbaşir",
-     "options": [
-      "1, 2, 3, 4",
-      "2, 1, 3, 4",
-      "2, 1, 4, 3",
-      "3, 1, 2, 4",
-      "4, 3, 2, 1"
-     ],
-     "answer": 1,
-     "topic": "litosfer",
-     "explanation": "Düzgün ardıcıllıq: Perm (Paleozoy), sonra Trias, Yura və Təbaşir (Mezozoy)."
-    },
-    {
-     "id": "lit1_q3",
-     "text": "Daş kömür dövrü hansı erada baş vermişdir?",
-     "options": [
-      "Arxey",
-      "Proterozoy",
-      "Paleozoy",
-      "Mezozoy",
-      "Kaynozoy"
-     ],
-     "answer": 2,
-     "topic": "litosfer",
-     "explanation": "Daş kömür dövrü Paleozoy erasına aiddir; bu dövrdə geniş bataqlıq meşələrindən daş kömür yataqları yaranmışdır."
-    },
-    {
-     "id": "lit1_q4",
-     "text": "Kriptozoy eonu üçün səciyyəvi olan əlamət hansıdır?",
-     "options": [
-      "Skeletli heyvanların kütləvi yayılması",
-      "Üzvi aləmin skelet və qabıq əmələ gətirməyən sadə formaları",
-      "Çiçəkli bitkilərin geniş yayılması",
-      "İnsanın meydana gəlməsi",
-      "Sürünənlərin hökmranlığı"
-     ],
-     "answer": 1,
-     "topic": "litosfer",
-     "explanation": "Kriptozoy ('gizli həyat') eonunda orqanizmlərin skeleti olmadığından onların qalıqları az qalmışdır."
-    },
-    {
-     "id": "lit1_q5",
-     "text": "Pangeyanın Laurasiya və Qondvanaya parçalanması hansı erada başlamışdır?",
-     "options": [
-      "Arxey",
-      "Proterozoy",
-      "Paleozoy",
-      "Mezozoy",
-      "Kaynozoy"
-     ],
-     "answer": 3,
-     "topic": "litosfer",
-     "explanation": "Pangeyanın parçalanması Mezozoy erasında başlamış, materiklərin müasir görünüşü sonradan formalaşmışdır."
-    },
-    {
-     "id": "lit1_q6",
-     "text": "Aşağıdakı materiklərdən hansı Qondvananın tərkibinə daxil olmamışdır?",
-     "options": [
-      "Afrika",
-      "Cənubi Amerika",
-      "Avstraliya",
-      "Şimali Amerika",
-      "Antarktida"
-     ],
-     "answer": 3,
-     "topic": "litosfer",
-     "explanation": "Şimali Amerika Laurasiyanın tərkibində olmuşdur. Qondvanaya Afrika, Cənubi Amerika, Avstraliya, Antarktida və Hindistan daxil idi."
-    },
-    {
-     "id": "lit1_q7",
-     "text": "Alp-Himalay qırışıqlığı hansı erada baş vermişdir?",
-     "options": [
-      "Arxey",
-      "Paleozoy",
-      "Mezozoy",
-      "Kaynozoy",
-      "Proterozoy"
-     ],
-     "answer": 3,
-     "topic": "litosfer",
-     "explanation": "Himalay, Alp və Qafqaz kimi cavan dağlar Kaynozoy erasında yaranmışdır."
-    },
-    {
-     "id": "lit1_q8",
-     "text": "Yerin yaşı təxminən neçə milyard ildir?",
-     "options": [
-      "2,5",
-      "3,8",
-      "4,6",
-      "6,0",
-      "10"
-     ],
-     "answer": 2,
-     "topic": "litosfer",
-     "explanation": "Yerin yaşı təxminən 4,6 milyard il hesab olunur."
-    },
-    {
-     "id": "lit1_q9",
-     "text": "İnsanın meydana gəldiyi geoloji dövr hansıdır?",
-     "options": [
-      "Neogen",
-      "Paleogen",
-      "Təbaşir",
-      "Antropogen",
-      "Trias"
-     ],
-     "answer": 3,
-     "topic": "litosfer",
-     "explanation": "İnsan Antropogen (dördüncü) dövrdə, Kaynozoy erasında formalaşmışdır."
-    },
-    {
-     "id": "lit1_q10",
-     "text": "Mezozoy erasına daxil olan dövrlər hansı sırada düzgün verilmişdir?",
-     "options": [
-      "Trias, Yura, Təbaşir",
-      "Perm, Trias, Yura",
-      "Devon, Silur, Kembri",
-      "Paleogen, Neogen, Antropogen",
-      "Daş kömür, Perm, Trias"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Mezozoy erası Trias, Yura və Təbaşir dövrlərindən ibarətdir."
-    }
-   ]
-  },
-  {
-   "id": "lit2",
-   "kind": "Mövzu",
-   "code": "LİTOSFER 2",
-   "title": "Süxurlar və minerallar",
-   "level": "Orta",
-   "desc": "Maqmatik, çökmə və metamorfik süxurlar, onların mənşəyi, faydalı qazıntılar və süxur laylarının nisbi yaşı.",
-   "passScore": 6,
-   "timeSec": 900,
-   "questions": [
-    {
-     "id": "lit2_q1",
-     "text": "Maqmatik süxurlar necə əmələ gəlir?",
-     "options": [
-      "Maqmanın yer qabığında və ya səthində soyuyub bərkiməsi ilə",
-      "Üzvi qalıqların toplanması ilə",
-      "Süxurların yüksək təzyiq altında dəyişməsi ilə",
-      "Suyun buxarlanması ilə",
-      "Küləyin qum daşıması ilə"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Maqmatik süxurlar maqmanın soyuyub kristallaşması nəticəsində yaranır."
-    },
-    {
-     "id": "lit2_q2",
-     "text": "Yalnız maqmatik süxurlardan ibarət sıranı seçin:",
-     "options": [
-      "Qranit, bazalt, pemza",
-      "Mərmər, qranit, gnays",
-      "Əhəngdaşı, gil, qum",
-      "Çınqıl, torf, gips",
-      "Kvarsit, mərmər, gillicəli şist"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Qranit (intruziv), bazalt və pemza (effuziv) maqmatik süxurlardır."
-    },
-    {
-     "id": "lit2_q3",
-     "text": "Üzvi mənşəli çökmə süxurlar hansı sırada verilmişdir?",
-     "options": [
-      "Qranit, bazalt, pemza",
-      "Torf, daş kömür, üzvi əhəngdaşı",
-      "Mərmər, gnays, kvarsit",
-      "Gips, xörək duzu, kalium duzu",
-      "Qum, çınqıl, gil"
-     ],
-     "answer": 1,
-     "topic": "litosfer",
-     "explanation": "Torf, daş kömür və üzvi əhəngdaşı bitki və heyvan qalıqlarından yaranır."
-    },
-    {
-     "id": "lit2_q4",
-     "text": "Aşağıdakılardan hansı kimyəvi mənşəli çökmə süxurdur?",
-     "options": [
-      "Xörək duzu",
-      "Daş kömür",
-      "Qranit",
-      "Mərmər",
-      "Torf"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Xörək duzu, gips və kalium duzu suda həll olmuş maddələrin çökməsi ilə yaranır."
-    },
-    {
-     "id": "lit2_q5",
-     "text": "Metamorfik süxurlar necə yaranır?",
-     "options": [
-      "Maqmanın səthdə soyuması ilə",
-      "Yüksək temperatur və təzyiq təsirilə mövcud süxurların dəyişməsi ilə",
-      "Bitki qalıqlarının yığılması ilə",
-      "Çayların gətirdiyi qumun çökməsi ilə",
-      "Göl suyunun buxarlanması ilə"
-     ],
-     "answer": 1,
-     "topic": "litosfer",
-     "explanation": "Metamorfizm — süxurun əriməmiş halda tərkibinin və quruluşunun dəyişməsidir."
-    },
-    {
-     "id": "lit2_q6",
-     "text": "Metamorfik süxurlar hansı sırada düzgün göstərilmişdir?",
-     "options": [
-      "Mərmər, gnays, kvarsit",
-      "Qranit, mərmər, gips",
-      "Bazalt, gil, qum",
-      "Torf, mərmər, pemza",
-      "Əhəngdaşı, qum, gnays"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Mərmər, gnays və kvarsit metamorfik süxurlardır."
-    },
-    {
-     "id": "lit2_q7",
-     "text": "Mərmər hansı süxurun dəyişməsi nəticəsində əmələ gəlir?",
-     "options": [
-      "Qranit",
-      "Əhəngdaşı",
-      "Gil",
-      "Bazalt",
-      "Qum"
-     ],
-     "answer": 1,
-     "topic": "litosfer",
-     "explanation": "Əhəngdaşı yüksək temperatur və təzyiq altında mərmərə çevrilir."
-    },
-    {
-     "id": "lit2_q8",
-     "text": "Çökmə mənşəli faydalı qazıntılar hansı sırada verilmişdir?",
-     "options": [
-      "Daş kömür, neft, xörək duzu",
-      "Mis, nikel, xrom",
-      "Qızıl, platin, almaz",
-      "Qranit, mis, qalay",
-      "Xrom, nikel, platin"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Daş kömür, neft və duz yataqları çökmə süxurlarla bağlıdır; filiz yataqları əsasən maqmatik və metamorfik mənşəlidir."
-    },
-    {
-     "id": "lit2_q9",
-     "text": "Aşağıdakılardan hansı metamorfik mənşəli faydalı qazıntıdır?",
-     "options": [
-      "Qrafit",
-      "Neft",
-      "Torf",
-      "Xörək duzu",
-      "Daş kömür"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Qrafit metamorfizm nəticəsində yaranan faydalı qazıntıdır."
-    },
-    {
-     "id": "lit2_q10",
-     "text": "Pozulmamış yatımda alt süxur layları üst laylara nisbətən necədir?",
-     "options": [
-      "Daha cavandır",
-      "Daha qədimdir",
-      "Eyni yaşdadır",
-      "Yaşı müəyyən edilə bilməz",
-      "Yaşı lay qalınlığından asılıdır"
-     ],
-     "answer": 1,
-     "topic": "litosfer",
-     "explanation": "Normal yatımda altdakı layların yaşı üstdəkilərdən qədimdir."
-    }
-   ]
-  },
-  {
-   "id": "lit3",
-   "kind": "Mövzu",
-   "code": "LİTOSFER 3",
-   "title": "Platformalar, vulkanlar və zəlzələlər",
-   "level": "Orta",
-   "desc": "Platforma və geosinklinallar, litosfer tavaları, vulkanlar, zəlzələ ocağı və episentr.",
-   "passScore": 6,
-   "timeSec": 900,
-   "questions": [
-    {
-     "id": "lit3_q1",
-     "text": "Zəlzələnin Yer səthində ən güclü hiss edildiyi nöqtə necə adlanır?",
-     "options": [
-      "Hiposentr",
-      "Episentr",
-      "Krater",
-      "Nüvə",
-      "Vulkan konusu"
-     ],
-     "answer": 1,
-     "topic": "litosfer",
-     "explanation": "Episentr — hiposentrin (zəlzələ ocağının) üstündə, Yer səthində yerləşən nöqtədir."
-    },
-    {
-     "id": "lit3_q2",
-     "text": "Zəlzələlər Yer qabığının hansı sahələrində daha çox baş verir?",
-     "options": [
-      "Litosfer tavalarının sərhədlərində və fəal çat zonalarında",
-      "Qədim platformaların mərkəzi hissələrində",
-      "Akkumulyativ düzənliklərdə",
-      "Qalxan sahələrdə",
-      "Okeanların sakit dərin çökəkliklərində"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Zəlzələlər əsasən tektonik cəhətdən fəal sahələrdə, tavaların toqquşma və ayrılma zonalarında olur."
-    },
-    {
-     "id": "lit3_q3",
-     "text": "Vulkan kraterindən Yer səthinə çıxan maqma necə adlanır?",
-     "options": [
-      "Lava",
-      "Maqmatik süxur",
-      "Episentr",
-      "Kül",
-      "Hiposentr"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Maqma Yer səthinə çıxdıqda lava adlanır."
-    },
-    {
-     "id": "lit3_q4",
-     "text": "Vulkan konusunun zirvəsindəki qıfşəkilli çökəklik necə adlanır?",
-     "options": [
-      "Krater",
-      "Episentr",
-      "Hiposentr",
-      "Lava",
-      "Delta"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Krater vulkan kanalının yer səthindəki ağzıdır."
-    },
-    {
-     "id": "lit3_q5",
-     "text": "Şimal yarımkürəsində yerləşən vulkanlar hansı sırada verilmişdir?",
-     "options": [
-      "Fudziyama, Hekla, Etna",
-      "Kilimancaro, Krakatau, Erebus",
-      "Kotopaxi, Kilimancaro, Krakatau",
-      "Kotopaxi, Erebus, Krakatau",
-      "Vezuvi, Kilimancaro, Kotopaxi"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Fudziyama (Yaponiya), Hekla (İslandiya) və Etna (İtaliya) Şimal yarımkürəsindədir."
-    },
-    {
-     "id": "lit3_q6",
-     "text": "Aşağıdakı vulkanlardan hansı Afrikada yerləşir?",
-     "options": [
-      "Kilimancaro",
-      "Etna",
-      "Hekla",
-      "Fudziyama",
-      "Vezuvi"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Kilimancaro Şərqi Afrikada (Tanzaniya) yerləşir."
-    },
-    {
-     "id": "lit3_q7",
-     "text": "Qədim platformaların əsas əlaməti hansıdır?",
-     "options": [
-      "Kristallik bünövrənin üzərində çökmə süxur örtüyünün olması",
-      "Güclü vulkanizm",
-      "Yüksək seysmiklik",
-      "Intensiv dağəmələgəlmə",
-      "Dərin okean çökəklikləri"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Platformalar kristallik bünövrə və onu örtən çökmə süxurlardan ibarətdir, tektonik cəhətdən sakitdir."
-    },
-    {
-     "id": "lit3_q8",
-     "text": "Qədim platformaların qalxan sahələrində hansı faydalı qazıntılar daha çoxdur?",
-     "options": [
-      "Maqmatik və metamorfik mənşəli filiz yataqları",
-      "Neft və təbii qaz",
-      "Daş duz",
-      "Torf",
-      "Daş kömür"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Qalxanlarda kristallik bünövrə səthə yaxın olduğundan filiz yataqları çoxdur."
-    },
-    {
-     "id": "lit3_q9",
-     "text": "Geosinklinal nədir?",
-     "options": [
-      "Yer qabığının hərəkətli, güclü çökən və sonra qırışıqlığa uğrayan sahəsi",
-      "Qədim sabit platforma sahəsi",
-      "Okean dibinin düzənlik hissəsi",
-      "Vulkan konusunun zirvəsi",
-      "Çayın delta sahəsi"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Geosinklinallar hərəkətli sahələrdir, sonradan qırışıqlığa uğrayıb dağlıq ərazilərə çevrilir."
-    },
-    {
-     "id": "lit3_q10",
-     "text": "Materik və okean tipli litosfer tavaları toqquşduqda adətən nə baş verir?",
-     "options": [
-      "Okean tavası materik tavasının altına dalır",
-      "İki tava bir-birindən uzaqlaşır",
-      "Tavalar tamamilə yox olur",
-      "Okean tavası materik üzərinə qalxır",
-      "Heç bir dəyişiklik olmur"
-     ],
-     "answer": 0,
-     "topic": "litosfer",
-     "explanation": "Daha ağır okean tavası materik tavasının altına dalır; nəticədə dərin okean çökəkliyi və vulkanlı dağ silsiləsi yaranır."
-    }
-   ]
-  }
- ]
+  ]
 }
