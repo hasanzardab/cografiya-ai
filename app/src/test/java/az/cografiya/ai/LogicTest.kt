@@ -163,4 +163,14 @@ class AssetsTest {
             }
         }
     }
+    @Test fun weightedPointsDeterminePercentAndPass() {
+        val qs = listOf(q("a").copy(points = 3), q("b").copy(points = 1))
+        val r = TestEngine.buildResult("r", "t", "T", qs, mapOf(0 to 1), 0, 1000)
+        assertEquals(3, r.effectiveEarnedPoints)
+        assertEquals(4, r.effectiveMaxPoints)
+        assertEquals(75, r.percent)
+        val t = TestDef("t", "BSQ", "BSQ", "T", passScore = 3, questions = qs)
+        assertTrue(TestEngine.isPassed(t, r))
+    }
+
 }
