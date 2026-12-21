@@ -150,11 +150,9 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
     fun go(started: Boolean) { if (started) nav.navigate("run") { launchSingleTop = true } }
     fun openTopic(id: String) { nav.navigate("topic/${Uri.encode(id)}") }
 
-    // Arxa fon: bulanıq vulkan püskürməsi. Ekranların öz fonu şəffaf edilir ki, görünsün.
+    // Oxunaqlılıq üçün bütün tətbiqdə vahid, tək rəngli fon.
     val scheme = MaterialTheme.colorScheme
     Box(Modifier.fillMaxSize().background(scheme.background)) {
-    Image(painterResource(R.drawable.bg_volcano), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop,
-        alpha = if (scheme.background.luminance() < 0.5f) 0.45f else 0.35f)
     MaterialTheme(colorScheme = scheme.copy(background = Color.Transparent)) {
     CompositionLocalProvider(LocalContentColor provides scheme.onBackground) {
     Scaffold(
@@ -210,12 +208,15 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
             }
             composable("settings") { az.cografiya.ai.ui.screens.SettingsScreen(vm, onBack = { nav.popBackStack() }) }
             composable("yaris") { az.cografiya.ai.ui.screens.YarisScreen(vm, onBack = { nav.popBackStack() }) }
+            composable("yaris-teacher") { az.cografiya.ai.ui.screens.YarisScreen(vm, onBack = { nav.popBackStack() }, startPage = "teacher") }
+            composable("yaris-student") { az.cografiya.ai.ui.screens.YarisScreen(vm, onBack = { nav.popBackStack() }, startPage = "home") }
             composable("tests") {
                 TestsScreen(
                     vm,
                     onOpenSection = { key -> nav.navigate("testsection/${Uri.encode(key)}") },
                     onMistakes = { nav.navigate("mistakes") },
-                    onYaris = { nav.navigate("yaris") },
+                    onTeacher = { nav.navigate("yaris-teacher") },
+                    onStudent = { nav.navigate("yaris-student") },
                 )
             }
             composable("testsection/{key}", arguments = listOf(navArgument("key") { type = NavType.StringType })) { e ->
