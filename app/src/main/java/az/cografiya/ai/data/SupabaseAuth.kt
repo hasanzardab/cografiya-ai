@@ -137,18 +137,26 @@ object SupabaseAuth {
         var shotPath: String? = null
         if (screenshot != null) {
             val name = "${System.currentTimeMillis()}-${SecureRandom().nextInt(Int.MAX_VALUE)}.jpg"
-            val code = postBytes("/storage/v1/object/feedback-shots/$name", screenshot, "image/jpeg")
-            if (code !in 200..299) throw AuthException("Ekran şəkli yüklənmədi. Şəkilsiz göndərin və ya bir az sonra yenidən cəhd edin.")
+            val (code, body) = postBytes("/storage/v1/object/feedback-shots/$name", screenshot, "image/jpeg")
+            if (code !in 200..299) throw AuthException("Ekran şəkli yüklənmədi (${serverReason(code, body)}). Şəkilsiz göndərin və ya bir az sonra yenidən cəhd edin.")
             shotPath = name
         }
-        val (code, _) = post("/rest/v1/feedback", buildJsonObject {
+        val (code, body) = post("/rest/v1/feedback", buildJsonObject {
             put("kind", kind); put("message", message); put("contact", contact); put("app_version", appVersion)
             if (shotPath != null) put("screenshot_path", shotPath)
-        })
-        if (code !in 200..299) throw AuthException("Göndərilmədi. Bir az sonra yenidən cəhd edin.")
+        }, prefer = "return=minimal")
+        if (code !in 200..299) throw AuthException("Göndərilmədi (${serverReason(code, body)}). Bir az sonra yenidən cəhd edin.")
     }.mapNetwork()
 
     // ---------- daxili ----------
+    /** Serverin cavabından qısa səbəb: «HTTP 404: relation ... does not exist». Xətanın səbəbini görmək üçün. */
+    private fun serverReason(code: Int, body: String): String {
+        val o = runCatching { parse(body) }.getOrNull()
+        val m = listOf("message", "msg", "error_description", "error")
+            .firstNotNullOfOrNull { k -> o?.get(k)?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() } }
+        return "HTTP $code" + (m?.let { ": " + it.take(120) } ?: "")
+    }
+
     private fun <T> Result<T>.mapNetwork(): Result<T> = recoverCatching { e ->
         if (e is AuthException) throw e
         throw AuthException("İnternet bağlantısını yoxlayın.")
@@ -185,7 +193,7 @@ object SupabaseAuth {
         }
     }
 
-    private suspend fun post(path: String, json: JsonObject, bearer: String? = null): Pair<Int, String> = withContext(Dispatchers.IO) {
+    private suspend fun post(path: String, json: JsonObject, bearer: String? = null, prefer: String? = null): Pair<Int, String> = withContext(Dispatchers.IO) {
         val c = URL(URL_BASE + path).openConnection() as HttpURLConnection
         try {
             c.requestMethod = "POST"
@@ -195,6 +203,7 @@ object SupabaseAuth {
             c.setRequestProperty("Content-Type", "application/json; charset=utf-8")
             c.setRequestProperty("apikey", ANON_KEY)
             if (bearer != null) c.setRequestProperty("Authorization", "Bearer $bearer")
+            if (prefer != null) c.setRequestProperty("Prefer", prefer)
             c.outputStream.use { it.write(json.toString().toByteArray(Charsets.UTF_8)) }
             val code = c.responseCode
             val stream = if (code in 200..299) c.inputStream else c.errorStream
@@ -204,7 +213,7 @@ object SupabaseAuth {
         }
     }
 
-    private suspend fun postBytes(path: String, data: ByteArray, mime: String): Int = withContext(Dispatchers.IO) {
+    private suspend fun postBytes(path: String, data: ByteArray, mime: String): Pair<Int, String> = withContext(Dispatchers.IO) {
         val c = URL(URL_BASE + path).openConnection() as HttpURLConnection
         try {
             c.requestMethod = "POST"
@@ -215,7 +224,9 @@ object SupabaseAuth {
             c.setRequestProperty("Content-Type", mime)
             c.setRequestProperty("apikey", ANON_KEY)
             c.outputStream.use { it.write(data) }
-            c.responseCode
+            val code = c.responseCode
+            val stream = if (code in 200..299) c.inputStream else c.errorStream
+            code to (stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty())
         } finally {
             c.disconnect()
         }

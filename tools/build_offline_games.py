@@ -37,7 +37,9 @@ for page in PAGES:
             # oyunun daxili «Oyunlar» keçidləri gizlənir: tətbiqin öz «Geri» düyməsi var
             '<style>a[href*="tools.html"],a[href*="oyunlar.html"],.breadcrumb-bar,.ga-back{display:none!important}</style>'
             '<script src="lib/lucide.min.js"></script></head><body class="bg-slate-50">' + body +
-            '<script>window.lucide&&lucide.createIcons()</script></body></html>')
+            '<script>window.lucide&&lucide.createIcons()</script>' +
+            # xəritə tapmacalarında böyütmə/sürüşdürmə (lib/mapzoom.js repoda saxlanılır)
+            ('<script src="lib/mapzoom.js"></script>' if 'id="mc"' in body else '') + '</body></html>')
     with open(os.path.join(OUT, page + '.html'), 'w', encoding='utf-8') as f:
         f.write(html)
     print(page, len(html) // 1024, 'KB')

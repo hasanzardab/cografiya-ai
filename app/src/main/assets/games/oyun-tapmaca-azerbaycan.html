@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="lib/games.css"><link rel="stylesheet" href="lib/style.css"><script>if(/dark=1/.test(location.hash))document.documentElement.classList.add('dark')</script><style>a[href*="tools.html"],a[href*="oyunlar.html"],.breadcrumb-bar,.ga-back{display:none!important}</style><script src="lib/lucide.min.js"></script></head><body class="bg-slate-50">
+<!DOCTYPE html><html lang="az"><head><script>(function(){function s(){var h=window.innerHeight||document.documentElement.clientHeight||0;if(h<200)h=(screen.height/(window.devicePixelRatio||1))*0.8;document.documentElement.style.setProperty('--vh',(h/100)+'px')}s();addEventListener('resize',s)})()</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="lib/games.css"><link rel="stylesheet" href="lib/style.css"><script>if(/dark=1/.test(location.hash))document.documentElement.classList.add('dark')</script><style>a[href*="tools.html"],a[href*="oyunlar.html"],.breadcrumb-bar,.ga-back{display:none!important}</style><script src="lib/lucide.min.js"></script></head><body class="bg-slate-50">
 <div class="ga-back"><a href="tools.html#oyunlar">← Oyunlar</a></div>
 <style>.ga{
     --panel:#ffffff;--line:rgb(14 20 32 / .10);--muted:#5d6879;--text:#0e1420;
@@ -91,7 +91,7 @@
     overflow:hidden;
     touch-action:none;
     aspect-ratio:1000/790.71;
-    max-height:60vh;
+    max-height:calc(var(--vh,1vh)*60);
 }
 .ga .map-stage svg{display:block;width:100%;height:100%;cursor:grab;}
 .ga .map-stage svg.dragging{cursor:grabbing;}
