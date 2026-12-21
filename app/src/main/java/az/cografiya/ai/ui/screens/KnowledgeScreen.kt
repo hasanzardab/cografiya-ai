@@ -74,6 +74,6 @@ internal fun TopicCard(t: Topic, progress: Float, onClick: () -> Unit) {
     ColorCard(
         t.section, "📘", "${t.section}${if (t.grade.isNotBlank()) " · ${t.grade}" else ""}", t.title,
         "${t.readMin} dəq oxu" + if (progress > 0f) " · ${(progress * 100).toInt()}% oxunub" else "",
-        Modifier.fillMaxWidth(), onClick,
+        Modifier.fillMaxWidth(), onClick = onClick,
     )
 }
