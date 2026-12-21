@@ -21,7 +21,7 @@ data class TestDef(
     val title: String,
     val level: String = "Orta",    // "Asan" | "Orta" | "Peşəkar"
     val desc: String = "",
-    val passScore: Int = 0,        // keçid balı (düzgün cavab sayı)
+    val passScore: Int = 0,        // keçid üçün tələb olunan bal
     val timeSec: Int = 0,          // 0 = limitsiz
     val questions: List<Question> = emptyList(),
     val grade: String = "",        // "6".."11"; boşdursa sinifə bağlı deyil (ümumiləşdirici / MİQ)
@@ -36,6 +36,7 @@ data class Question(
     val explanation: String? = null,
     val topic: String = "umumi",   // kateqoriya id-si (knowledge.json categories)
     val figure: Figure? = null,    // sxem / xəritə
+    val points: Int = 1,          // sualın bal çəkisi
 )
 
 @Serializable
@@ -82,7 +83,7 @@ data class Block(
 
 // ---------- İstifadəçi vəziyyəti ----------
 @Serializable
-data class AnswerRecord(val questionId: String, val topic: String, val chosen: Int, val correct: Boolean)
+data class AnswerRecord(val questionId: String, val topic: String, val chosen: Int, val correct: Boolean, val points: Int = 1)
 
 @Serializable
 data class TestResult(
@@ -94,8 +95,13 @@ data class TestResult(
     val correct: Int,
     val durationSec: Int,
     val answers: List<AnswerRecord>,
+    val earnedPoints: Int = 0,
+    val maxPoints: Int = 0,
 ) {
-    val percent: Int get() = if (total == 0) 0 else Math.round(correct * 100f / total)
+    // Köhnə saxlanmış nəticələrdə bal sahələri olmadığından düzgün cavab sayına geri dön.
+    val effectiveEarnedPoints: Int get() = if (maxPoints > 0) earnedPoints else correct
+    val effectiveMaxPoints: Int get() = if (maxPoints > 0) maxPoints else total
+    val percent: Int get() = if (effectiveMaxPoints == 0) 0 else Math.round(effectiveEarnedPoints * 100f / effectiveMaxPoints)
 }
 
 @Serializable
