@@ -23,7 +23,7 @@ import az.cografiya.ai.logic.TestSections
  * bölmə ekranı (sinif bölmələrində KSQ/BSQ/DQ filtri) → giriş səhifəsi → imtahan.
  */
 @Composable
-fun TestsScreen(vm: AppViewModel, onOpenSection: (String) -> Unit, onMistakes: () -> Unit, onYaris: () -> Unit) {
+fun TestsScreen(vm: AppViewModel, onOpenSection: (String) -> Unit, onMistakes: () -> Unit, onTeacher: () -> Unit, onStudent: () -> Unit) {
     val content by vm.content.collectAsStateWithLifecycle()
     val st by vm.state.collectAsStateWithLifecycle()
     val c = content ?: return
@@ -41,7 +41,17 @@ fun TestsScreen(vm: AppViewModel, onOpenSection: (String) -> Unit, onMistakes: (
                 Text("Bölməni seçin, sonra testi vaxtla həll edin.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        item { androidx.compose.material3.Button(onClick = onYaris, modifier = Modifier.fillMaxWidth()) { Text("🏆 Yarışlar: yarat və ya kodla qoşul") } }
+        item {
+            ExamCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("İmtahan mərkəzi", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, color = BlueA)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Button(onClick = onTeacher, modifier = Modifier.weight(1f), shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)) { Text("Müəllim üçün") }
+                        Button(onClick = onStudent, modifier = Modifier.weight(1f), shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0E7490))) { Text("Şagird üçün") }
+                    }
+                }
+            }
+        }
         item {
             val open = st.mistakes.count { !it.mastered }
             if (open > 0) OutlinedButton(onClick = onMistakes, modifier = Modifier.fillMaxWidth()) { Text("Səhv dəftəri ($open)") }
@@ -78,7 +88,7 @@ fun TestsScreen(vm: AppViewModel, onOpenSection: (String) -> Unit, onMistakes: (
 /** Bir testin kartı (bölmə ekranında istifadə olunur). */
 @Composable
 internal fun TestCard(t: TestDef, mine: List<az.cografiya.ai.data.TestResult>, onClick: () -> Unit) {
-    val best = mine.maxByOrNull { it.correct }
+    val best = mine.maxByOrNull { it.effectiveEarnedPoints }
     val passed = mine.any { TestEngine.isPassed(t, it) }
     ExamCard(Modifier.fillMaxWidth(), onClick = onClick) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -96,12 +106,12 @@ internal fun TestCard(t: TestDef, mine: List<az.cografiya.ai.data.TestResult>, o
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StatTile("${t.questions.size}", "sual", Modifier.weight(1f))
                 StatTile(limitLabel(t.timeSec), "vaxt", Modifier.weight(1f))
-                StatTile("${t.passScore}/${t.questions.size}", "keçid balı", Modifier.weight(1f))
+                StatTile("${t.passScore} bal", "keçid balı", Modifier.weight(1f))
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (best != null) {
                     Text(
-                        (if (passed) "✓ Keçid balı əldə edilib · " else "") + "Ən yaxşı: ${best.correct}/${best.total} · ${mine.size} cəhd",
+                        (if (passed) "✓ Keçid balı əldə edilib · " else "") + "Ən yaxşı: ${best.effectiveEarnedPoints}/${best.effectiveMaxPoints} bal · ${mine.size} cəhd",
                         fontSize = 11.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f),
                         color = if (passed) Color(0xFF059669) else MaterialTheme.colorScheme.onSurfaceVariant,
                     )

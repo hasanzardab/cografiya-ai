@@ -30,7 +30,7 @@ fun TestIntroScreen(vm: AppViewModel, testId: String, onBack: () -> Unit, onStar
     val t = content?.tests?.firstOrNull { it.id == testId }
     if (t == null) { LaunchedEffect(Unit) { onBack() }; return }
     val mine = st.results.filter { it.testId == t.id }
-    val best = mine.maxByOrNull { it.correct }
+    val best = mine.maxByOrNull { it.effectiveEarnedPoints }
     val hasImg = t.questions.any { it.figure != null }
 
     Column(
@@ -53,7 +53,7 @@ fun TestIntroScreen(vm: AppViewModel, testId: String, onBack: () -> Unit, onStar
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     StatTile("${t.questions.size}", "Sual sayı", Modifier.weight(1f))
                     StatTile(limitLabel(t.timeSec), "Vaxt limiti", Modifier.weight(1f))
-                    StatTile("${t.passScore} / ${t.questions.size}", "Keçid balı", Modifier.weight(1f))
+                    StatTile("${t.passScore} bal", "Keçid balı", Modifier.weight(1f))
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(
@@ -62,7 +62,7 @@ fun TestIntroScreen(vm: AppViewModel, testId: String, onBack: () -> Unit, onStar
                         if (t.timeSec > 0) "Vaxt bitəndə test avtomatik tamamlanır." else "Bu testdə vaxt limiti yoxdur.",
                     ).forEach { Text("•  $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
-                if (best != null) Text("Əvvəlki ən yaxşı nəticən: ${best.correct} / ${best.total} (${mine.size} cəhd)", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (best != null) Text("Əvvəlki ən yaxşı nəticən: ${best.effectiveEarnedPoints} / ${best.effectiveMaxPoints} bal (${mine.size} cəhd)", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (hasImg) Text("Qeyd: bəzi suallar xəritə, diaqram və ya şəkil əsasındadır.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

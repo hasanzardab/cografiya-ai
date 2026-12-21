@@ -82,9 +82,9 @@ fun ResultScreen(vm: AppViewModel, resultId: String, onHome: () -> Unit, onRetry
                             if (passed) "Keçid balını topladın!" else "Bu dəfə keçid balına çatmadı",
                             style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, textAlign = TextAlign.Center,
                         )
-                        Text("${r.correct} / ${r.total}", fontSize = 48.sp, fontWeight = FontWeight.Black, color = if (passed) Ok else Bad)
+                        Text("${r.effectiveEarnedPoints} / ${r.effectiveMaxPoints} bal", fontSize = 40.sp, fontWeight = FontWeight.Black, color = if (passed) Ok else Bad)
                         Text(
-                            "${r.percent}%" + (pass?.let { " · keçid balı $it" } ?: "") + " · sərf olunan vaxt ${formatClock(r.durationSec)}",
+                            "${r.percent}% · ${r.correct}/${r.total} düzgün" + (pass?.let { " · keçid balı $it" } ?: "") + " · sərf olunan vaxt ${formatClock(r.durationSec)}",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                         )
                         Text(
