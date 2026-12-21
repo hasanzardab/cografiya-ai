@@ -127,10 +127,23 @@ object SupabaseAuth {
         if (status !in 200..299) throw AuthException("Hesab silinmədi. Bir az sonra yenidən cəhd edin.")
     }.mapNetwork()
 
-    /** «Bildir» bölməsi: mesaj `feedback` cədvəlinə yazılır (supabase/feedback.sql). */
-    suspend fun sendFeedback(kind: String, message: String, contact: String, appVersion: String): Result<Unit> = runCatching {
+    /**
+     * Xəta/təklif göndərir (supabase/feedback.sql). [screenshot] verilibsə əvvəlcə `feedback-shots` bucket-inə
+     * yüklənir, yolu `screenshot_path` sütununa yazılır.
+     */
+    suspend fun sendFeedback(
+        kind: String, message: String, contact: String, appVersion: String, screenshot: ByteArray? = null,
+    ): Result<Unit> = runCatching {
+        var shotPath: String? = null
+        if (screenshot != null) {
+            val name = "${System.currentTimeMillis()}-${SecureRandom().nextInt(Int.MAX_VALUE)}.jpg"
+            val code = postBytes("/storage/v1/object/feedback-shots/$name", screenshot, "image/jpeg")
+            if (code !in 200..299) throw AuthException("Ekran şəkli yüklənmədi. Şəkilsiz göndərin və ya bir az sonra yenidən cəhd edin.")
+            shotPath = name
+        }
         val (code, _) = post("/rest/v1/feedback", buildJsonObject {
             put("kind", kind); put("message", message); put("contact", contact); put("app_version", appVersion)
+            if (shotPath != null) put("screenshot_path", shotPath)
         })
         if (code !in 200..299) throw AuthException("Göndərilmədi. Bir az sonra yenidən cəhd edin.")
     }.mapNetwork()
@@ -186,6 +199,23 @@ object SupabaseAuth {
             val code = c.responseCode
             val stream = if (code in 200..299) c.inputStream else c.errorStream
             code to (stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty())
+        } finally {
+            c.disconnect()
+        }
+    }
+
+    private suspend fun postBytes(path: String, data: ByteArray, mime: String): Int = withContext(Dispatchers.IO) {
+        val c = URL(URL_BASE + path).openConnection() as HttpURLConnection
+        try {
+            c.requestMethod = "POST"
+            c.connectTimeout = 10_000
+            c.readTimeout = 40_000
+            c.doOutput = true
+            c.setFixedLengthStreamingMode(data.size)
+            c.setRequestProperty("Content-Type", mime)
+            c.setRequestProperty("apikey", ANON_KEY)
+            c.outputStream.use { it.write(data) }
+            c.responseCode
         } finally {
             c.disconnect()
         }

@@ -33,6 +33,7 @@ fun ColorCard(
     title: String,
     meta: String,
     modifier: Modifier = Modifier,
+    description: String? = null,
     onClick: () -> Unit,
 ) {
     val (from, to) = PALETTE[Math.floorMod(seed.hashCode(), PALETTE.size)]
@@ -47,7 +48,10 @@ fun ColorCard(
             Text(emoji, fontSize = 28.sp)
             Text(label, color = Color.White.copy(alpha = 0.8f), style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(title, color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(meta, color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.labelMedium)
+            if (!description.isNullOrBlank()) {
+                Text(description, color = Color.White.copy(alpha = 0.88f), style = MaterialTheme.typography.bodySmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            }
+            Text(meta, color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
         }
     }
 }

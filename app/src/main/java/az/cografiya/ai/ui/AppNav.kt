@@ -8,10 +8,30 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Quiz
-import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -53,14 +73,58 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import az.cografiya.ai.R
 
-private data class Tab(val route: String, val label: String, val icon: ImageVector)
+private data class Tab(val route: String, val label: String, val icon: ImageVector, val from: Color, val to: Color)
 
 private val TABS = listOf(
-    Tab("home", "Ana səhifə", Icons.Filled.Home),
-    Tab("tests", "Testlər", Icons.Filled.Quiz),
-    Tab("knowledge", "Məlumat", Icons.Filled.MenuBook),
-    Tab("maps", "Xəritələr", Icons.Filled.Map),
+    Tab("home", "Ana səhifə", Icons.Filled.Home, Color(0xFFF59E0B), Color(0xFFEA580C)),
+    Tab("tests", "Testlər", Icons.Filled.Quiz, Color(0xFF8B5CF6), Color(0xFFDB2777)),
+    Tab("knowledge", "Məlumat", Icons.Filled.MenuBook, Color(0xFF10B981), Color(0xFF0F766E)),
+    Tab("maps", "Xəritələr", Icons.Filled.Explore, Color(0xFF38BDF8), Color(0xFF2563EB)),
 )
+
+/**
+ * Rəngli, animasiyalı naviqasiya ikonu. Seçilməyəndə solğun rəngli lövhə üzərində öz rəngində,
+ * seçiləndə gradient lövhə + ağ ikon: zıplayır (spring) və hər bölmənin öz hərəkəti var
+ * (ev yuxarı-aşağı, test yırğalanır, kitab səhifə çevirir, kompas əyilir).
+ */
+@Composable
+private fun AnimatedTabIcon(tab: Tab, index: Int, selected: Boolean) {
+    val pop by animateFloatAsState(
+        if (selected) 1.14f else 1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium), label = "pop",
+    )
+    val fill by animateFloatAsState(if (selected) 1f else 0f, tween(280), label = "fill")
+    val idle = rememberInfiniteTransition(label = "idle")
+    val phase by idle.animateFloat(
+        -1f, 1f, infiniteRepeatable(tween(1100, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "phase",
+    )
+    val k = phase * fill
+    val density = LocalDensity.current.density
+    val shape = RoundedCornerShape(16.dp)
+    val bgFrom = tab.from.copy(alpha = 0.18f + 0.82f * fill)
+    val bgTo = tab.to.copy(alpha = 0.18f + 0.82f * fill)
+    Box(
+        Modifier
+            .graphicsLayer { scaleX = pop; scaleY = pop }
+            .shadow((8 * fill).dp, shape, ambientColor = tab.from, spotColor = tab.from)
+            .size(width = 54.dp, height = 34.dp)
+            .clip(shape)
+            .background(Brush.linearGradient(listOf(bgFrom, bgTo))),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            tab.icon, contentDescription = tab.label,
+            tint = lerp(tab.from, Color.White, fill),
+            modifier = Modifier.size(24.dp).graphicsLayer {
+                when (index) {
+                    0 -> translationY = -3f * density * k
+                    1 -> rotationZ = 14f * k
+                    2 -> { cameraDistance = 12f * density; rotationY = 28f * k }
+                    else -> rotationZ = 22f * k
+                }
+            },
+        )
+    }
+}
 
 @Composable
 fun AppRoot(vm: AppViewModel = viewModel()) {
@@ -98,8 +162,12 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             if (showBar) {
-                NavigationBar {
-                    TABS.forEach { t ->
+                NavigationBar(
+                    containerColor = scheme.surfaceContainerLowest,
+                    tonalElevation = 0.dp,
+                    modifier = Modifier.shadow(16.dp),
+                ) {
+                    TABS.forEachIndexed { i, t ->
                         NavigationBarItem(
                             selected = route == t.route,
                             onClick = {
@@ -109,8 +177,9 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                                     restoreState = true
                                 }
                             },
-                            icon = { Icon(t.icon, contentDescription = t.label) },
-                            label = { Text(t.label) },
+                            icon = { AnimatedTabIcon(t, i, route == t.route) },
+                            label = { Text(t.label, fontWeight = if (route == t.route) FontWeight.Bold else FontWeight.Medium) },
+                            colors = NavigationBarItemDefaults.colors(indicatorColor = Color.Transparent),
                         )
                     }
                 }

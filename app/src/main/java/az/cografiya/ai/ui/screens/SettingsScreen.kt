@@ -10,6 +10,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -66,6 +68,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     var confirmDelete by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf(false) }
     var deleteErr by remember { mutableStateOf<String?>(null) }
+    var showReport by remember { mutableStateOf(false) }
 
     // ---- Yeniləmə yoxlanışı ----
     val scope = rememberCoroutineScope()
@@ -236,11 +239,6 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             }
         }
         item {
-            Panel("Bildir") {
-                FeedbackForm(defaultContact = st.email)
-            }
-        }
-        item {
             Panel("Haqqında") {
                 Text("Coğrafiya.org tətbiqi", style = MaterialTheme.typography.titleSmall)
                 Text("cografiya.org coğrafiya üzrə dərsləri, testləri, xəritələri və interaktiv öyrənmə imkanlarını bir araya gətirən təhsil platformasıdır. Veb-sayt və mobil tətbiq eyni hesab sistemi ilə əlaqələndirilir.",
@@ -248,9 +246,23 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text("cografiya.org saytını aç", color = BlueA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable { uri.openUri("https://cografiya.org") })
                 Text("Gizlilik siyasəti", color = BlueA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable { uri.openUri("https://cografiya.org/gizlilik.html") })
+                OutlinedButton(onClick = { showReport = true }, modifier = Modifier.fillMaxWidth()) { Text("🐞 Xəta bildir (ekran şəkli ilə)") }
                 Text("Developed by Hasan Hasanov", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+    }
+
+    if (showReport) {
+        AlertDialog(
+            onDismissRequest = { showReport = false },
+            title = { Text("Xəta bildir") },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    FeedbackForm(defaultContact = st.email)
+                }
+            },
+            confirmButton = { TextButton(onClick = { showReport = false }) { Text("Bağla") } },
+        )
     }
 
     if (confirmDelete) {
