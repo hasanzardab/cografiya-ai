@@ -53,7 +53,8 @@ for key, e in exams.items():
         opts = [latex(o) for o in q['opts']]
         item = {
             "id": f"{key}_q{n}", "text": text, "options": opts, "answer": q['ans'],
-            "topic": forced or guess(text + " " + q.get('exp', ''))
+            "topic": forced or guess(text + " " + q.get('exp', '')),
+            "points": max(1, int(q.get('pts', 1) or 1))
         }
         if q.get('exp'): item["explanation"] = latex(q['exp'])
         if q.get('img'):  # sual şəkli (xəritə/sxem/diaqram) -> tətbiqdə Question.figure
