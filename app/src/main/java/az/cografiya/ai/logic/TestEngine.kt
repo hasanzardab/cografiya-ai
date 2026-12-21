@@ -33,12 +33,14 @@ object TestEngine {
     ): TestResult {
         val answers = questions.mapIndexed { i, q ->
             val c = chosen[i] ?: UNANSWERED
-            AnswerRecord(q.id, q.topic, c, c == q.answer)
+            AnswerRecord(q.id, q.topic, c, c == q.answer, q.points.coerceAtLeast(1))
         }
         return TestResult(
             id = id, testId = testId, title = title, timestamp = now,
             total = questions.size, correct = answers.count { it.correct },
             durationSec = ((now - startedAt) / 1000).toInt().coerceAtLeast(0), answers = answers,
+            earnedPoints = answers.filter { it.correct }.sumOf { it.points },
+            maxPoints = answers.sumOf { it.points },
         )
     }
 
@@ -57,5 +59,5 @@ object TestEngine {
     }
 
     fun isPassed(test: TestDef?, result: TestResult): Boolean =
-        if (test == null || test.passScore <= 0) result.percent >= 50 else result.correct >= test.passScore
+        if (test == null || test.passScore <= 0) result.percent >= 50 else result.effectiveEarnedPoints >= test.passScore
 }
