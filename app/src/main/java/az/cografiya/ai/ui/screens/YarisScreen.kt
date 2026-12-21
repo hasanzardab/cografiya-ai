@@ -33,8 +33,8 @@ private suspend fun safe(onError: (String) -> Unit, block: suspend () -> Unit) {
 }
 
 @Composable
-fun YarisScreen(vm: AppViewModel, onBack: () -> Unit) {
-    var page by rememberSaveable { mutableStateOf("home") }
+fun YarisScreen(vm: AppViewModel, onBack: () -> Unit, startPage: String = "home") {
+    var page by rememberSaveable { mutableStateOf(startPage) }
     var player by rememberSaveable { mutableStateOf("") }   // şagird tokeni
     var hosted by rememberSaveable { mutableStateOf("") }   // müəllimin yarış kodu
     var msg by remember { mutableStateOf("") }
