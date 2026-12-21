@@ -25,10 +25,10 @@ import az.cografiya.ai.data.Topic
 import az.cografiya.ai.ui.components.MdText
 import coil.compose.AsyncImage
 
-/** Oxu ekranı: mövzu başlığı, tərəqqi zolağı, A-/A+, bloklar, "5 sual yoxla" və "AI-yə soruş". */
+/** Oxu ekranı: mövzu başlığı, tərəqqi zolağı, A-/A+ və bloklar. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TopicScreen(vm: AppViewModel, topicId: String, onBack: () -> Unit, onQuiz: (String) -> Unit) {
+fun TopicScreen(vm: AppViewModel, topicId: String, onBack: () -> Unit) {
     val content by vm.content.collectAsStateWithLifecycle()
     val st by vm.state.collectAsStateWithLifecycle()
     val topic: Topic = content?.topicById?.get(topicId) ?: run {
@@ -60,13 +60,6 @@ fun TopicScreen(vm: AppViewModel, topicId: String, onBack: () -> Unit, onQuiz: (
                     },
                 )
                 LinearProgressIndicator(progress = { progress.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-            }
-        },
-        bottomBar = {
-            Surface(tonalElevation = 3.dp) {
-                Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilledTonalButton(onClick = { onQuiz(topic.category) }, modifier = Modifier.weight(1f)) { Text("5 sual yoxla") }
-                }
             }
         },
     ) { pad ->

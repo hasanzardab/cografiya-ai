@@ -127,6 +127,14 @@ object SupabaseAuth {
         if (status !in 200..299) throw AuthException("Hesab silinmədi. Bir az sonra yenidən cəhd edin.")
     }.mapNetwork()
 
+    /** «Bildir» bölməsi: mesaj `feedback` cədvəlinə yazılır (supabase/feedback.sql). */
+    suspend fun sendFeedback(kind: String, message: String, contact: String, appVersion: String): Result<Unit> = runCatching {
+        val (code, _) = post("/rest/v1/feedback", buildJsonObject {
+            put("kind", kind); put("message", message); put("contact", contact); put("app_version", appVersion)
+        })
+        if (code !in 200..299) throw AuthException("Göndərilmədi. Bir az sonra yenidən cəhd edin.")
+    }.mapNetwork()
+
     // ---------- daxili ----------
     private fun <T> Result<T>.mapNetwork(): Result<T> = recoverCatching { e ->
         if (e is AuthException) throw e

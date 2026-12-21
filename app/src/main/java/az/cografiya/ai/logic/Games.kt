@@ -9,8 +9,19 @@ data class GameItem(
     val page: String,
     val key: String,
 ) {
-    val emoji: String get() = if (page == "duzenlik-tapmaca") "🌾" else "⛰️"
-    val unit: String get() = if (page == "duzenlik-tapmaca") "obyekt" else "zirvə"
+    val emoji: String get() = when {
+        page == "duzenlik-tapmaca" -> "🏜️"
+        page == "dag-tapmaca" -> "⛰️"
+        page == "oyun-carx" -> "🎡"
+        page == "oyun-milyoncu" -> "💰"
+        else -> "🗺️"
+    }
+    val meta: String get() = when {
+        page == "duzenlik-tapmaca" -> "$count obyekt · internetsiz"
+        page == "dag-tapmaca" -> "$count zirvə · internetsiz"
+        page == "oyun-milyoncu" -> "$count sual · internetsiz"
+        else -> "internetsiz"
+    }
 }
 
 object Games {
@@ -29,13 +40,27 @@ object Games {
         duz("cenubi", "Cənubi Amerika", 5), duz("simali", "Şimali Amerika", 5),
     )
 
-    /** Dağlar tapmacası, onun alt hissəsində düzənliklər tapmacası. */
-    val all: List<GameItem> = mountains + plains
+    private fun site(page: String, title: String, kind: String, count: Int = 0) =
+        GameItem(page, title, kind, count, page, "")
 
-    val kinds: List<String> = listOf("Dağlar", "Düzənliklər")
+    private fun map(k: String, title: String) = site("oyun-tapmaca-$k", title, "Xəritə tapmacaları")
+
+    /** Saytdakı oyunlar (tools/build_offline_games.py ilə yaradılır). */
+    val siteGames: List<GameItem> = listOf(
+        site("oyun-milyoncu", "Coğrafiya Milyonçusu", "Quiz oyunları", 15),
+        site("oyun-carx", "Test çarxı", "Təsadüfi"),
+        map("azerbaycan", "Azərbaycan rayonları"),
+        map("avropa", "Avropa ölkələri"), map("asiya", "Asiya ölkələri"), map("afrika", "Afrika ölkələri"),
+        map("amerika", "Amerika ölkələri"), map("simali-amerika", "Şimali Amerika ölkələri"),
+        map("cenubi-amerika", "Cənubi Amerika ölkələri"),
+    )
+
+    val all: List<GameItem> = siteGames + mountains + plains
+
+    val kinds: List<String> = listOf("Xəritə tapmacaları", "Quiz oyunları", "Təsadüfi", "Dağlar", "Düzənliklər")
 
     /** Ana səhifə üçün qısa seçmə: hər növdən bir neçə kart (qalanı "Hamısı"nda). */
-    val featured: List<GameItem> = mountains.take(3) + plains.take(3)
+    val featured: List<GameItem> = siteGames + mountains.take(2) + plains.take(2)
 
     fun byId(id: String): GameItem? = all.firstOrNull { it.id == id }
 }

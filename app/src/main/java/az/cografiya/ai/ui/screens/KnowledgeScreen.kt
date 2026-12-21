@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
 import az.cografiya.ai.data.Topic
+import az.cografiya.ai.ui.components.ColorCard
 import az.cografiya.ai.logic.KnowledgeGroups
 
 /**
@@ -61,22 +62,7 @@ fun KnowledgeScreen(vm: AppViewModel, onOpen: (String) -> Unit, onOpenGroup: (St
         } else {
             items(groups, key = { it.key }) { g ->
                 val n = KnowledgeGroups.topicsIn(c.topics, g.key).size
-                ExamCard(Modifier.fillMaxWidth(), onClick = { onOpenGroup(g.key) }) {
-                    Row(
-                        Modifier.padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    ) {
-                        IconTile(g.emoji)
-                        Text(g.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold)
-                        Text(
-                            if (n == 0) "Tezliklə" else "$n mövzu",
-                            fontWeight = FontWeight.Bold, fontSize = 13.sp,
-                            color = if (n == 0) MaterialTheme.colorScheme.onSurfaceVariant else BlueA,
-                        )
-                        Text("›", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
+                ColorCard(g.key, g.emoji, if (n == 0) "Tezliklə" else "$n mövzu", g.title, "Bölməni aç ›", Modifier.fillMaxWidth()) { onOpenGroup(g.key) }
             }
         }
     }
@@ -85,17 +71,9 @@ fun KnowledgeScreen(vm: AppViewModel, onOpen: (String) -> Unit, onOpenGroup: (St
 /** Bir mövzunun kartı (qrup ekranında və axtarış nəticələrində). */
 @Composable
 internal fun TopicCard(t: Topic, progress: Float, onClick: () -> Unit) {
-    Card(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("${t.section}${if (t.grade.isNotBlank()) " · ${t.grade}" else ""} · ${t.readMin} dəq", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-            Text(t.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            if (t.summary.isNotBlank()) Text(t.summary, style = MaterialTheme.typography.bodySmall, maxLines = 2, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (progress > 0f) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LinearProgressIndicator(progress = { progress }, modifier = Modifier.weight(1f))
-                    Text("${(progress * 100).toInt()}%", style = MaterialTheme.typography.labelSmall)
-                }
-            }
-        }
-    }
+    ColorCard(
+        t.section, "📘", "${t.section}${if (t.grade.isNotBlank()) " · ${t.grade}" else ""}", t.title,
+        "${t.readMin} dəq oxu" + if (progress > 0f) " · ${(progress * 100).toInt()}% oxunub" else "",
+        Modifier.fillMaxWidth(), onClick,
+    )
 }

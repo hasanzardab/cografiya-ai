@@ -32,7 +32,7 @@ import az.cografiya.ai.logic.Games
 fun GameScreen(gameId: String, onBack: () -> Unit) {
     val game = Games.byId(gameId)
     if (game == null) { LaunchedEffect(Unit) { onBack() }; return }
-    val bg = MaterialTheme.colorScheme.background
+    val bg = MaterialTheme.colorScheme.surface
     val dark = bg.luminance() < 0.5f
     val bgArgb = bg.toArgb()
     BackHandler { onBack() }

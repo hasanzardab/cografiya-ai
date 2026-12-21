@@ -26,7 +26,7 @@ object Notifier {
     fun ensureChannels(c: Context) {
         val nm = c.getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CH_FACT, "Günün faktı", NotificationManager.IMPORTANCE_DEFAULT)
+            NotificationChannel(CH_FACT, "Bilirsinizmi?", NotificationManager.IMPORTANCE_DEFAULT)
                 .apply { description = "Hər səhər bir maraqlı coğrafiya faktı" },
         )
         nm.createNotificationChannel(
@@ -50,7 +50,7 @@ object Notifier {
         ensureChannels(c)
         val n = NotificationCompat.Builder(c, CH_FACT)
             .setSmallIcon(R.drawable.ic_stat_notify)
-            .setContentTitle("Günün faktı · ${DailyFact.label(day)}")
+            .setContentTitle("Bilirsinizmi? · ${DailyFact.label(day)}")
             .setContentText(fact.text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(fact.text))
             .setContentIntent(openApp(c))

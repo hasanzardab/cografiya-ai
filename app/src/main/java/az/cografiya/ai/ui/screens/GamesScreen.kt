@@ -12,6 +12,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import az.cografiya.ai.logic.Games
 import az.cografiya.ai.ui.components.ChipRow
+import az.cografiya.ai.ui.components.ColorCard
 
 /** Bütün oyun kartları: "Hamısı" / Dağlar / Düzənliklər filtri ilə. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -34,13 +35,7 @@ fun GamesScreen(onBack: () -> Unit, onOpenGame: (String) -> Unit) {
         ) {
             item { ChipRow(Games.kinds, kind, { kind = it }) }
             items(list, key = { it.id }) { g ->
-                Card(onClick = { onOpenGame(g.id) }, modifier = Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("${g.emoji} OYUN · ${g.kind.uppercase()}", style = MaterialTheme.typography.labelSmall, color = BlueA)
-                        Text(g.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                        Text("${g.count} ${g.unit} · internetsiz", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
+                ColorCard(g.id, g.emoji, g.kind, g.title, g.meta, Modifier.fillMaxWidth()) { onOpenGame(g.id) }
             }
         }
     }

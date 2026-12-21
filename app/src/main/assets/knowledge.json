@@ -2619,7 +2619,7 @@
     },
     {
      "type": "image",
-     "src": "https://hasanzardab.github.io/share/iii.jpg",
+     "src": "https://img.cografiya.org/articles/iii.jpg",
      "alt": "İnsan İnkişafı İndeksinə görə ölkələrin qrupları, 2022",
      "caption": "İnsan İnkişafı İndeksinə görə ölkələrin qrupları, 2022"
     },
@@ -2952,17 +2952,7 @@
    "category": "umumi",
    "readMin": 6,
    "summary": "Qədim dövrdən müasir dövrədək coğrafiya elminin inkişafı, böyük coğrafi kəşflər, görkəmli alimlər və səyyahların elmi nailiyyətləri.",
-   "blocks": [
-{
-     "type": "p",
-     "text": "Tezliklə əlavə ediləcək"
-    },
-    {
-     "type": "p",
-     "text": "cografiya.org"
-    }
-    
-   ]
+   "blocks": []
   }
  ]
 }

@@ -12,8 +12,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material3.*
@@ -30,27 +28,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
-import az.cografiya.ai.logic.Analytics
 import az.cografiya.ai.logic.DailyFact
 import az.cografiya.ai.logic.Games
+import az.cografiya.ai.ui.components.ColorCard
 import az.cografiya.ai.ui.components.SectionTitle
-import az.cografiya.ai.ui.components.formatDate
-import java.time.LocalDate
 
 private val CardShape = RoundedCornerShape(24.dp)
-
-/** Yumşaq, qabarıq kart (giriş ekranı üslubu). */
-@Composable
-private fun SoftCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    val color = MaterialTheme.colorScheme.surfaceContainerLowest
-    val base = modifier.shadow(6.dp, CardShape).clip(CardShape).background(color)
-    Column(if (onClick != null) base.clickable(onClick = onClick) else base, content = content)
-}
 
 @Composable
 fun HomeScreen(
     vm: AppViewModel,
-    onQuick: () -> Unit,
     onMistakes: () -> Unit,
     onOpenTopic: (String) -> Unit,
     onAllTopics: () -> Unit,
@@ -61,9 +48,6 @@ fun HomeScreen(
     val st by vm.state.collectAsStateWithLifecycle()
     val content by vm.content.collectAsStateWithLifecycle()
     val c = content ?: return
-    val today = LocalDate.now()
-    val streak = Analytics.streak(st.activeDays, today)
-    val doneToday = today.toString() in st.activeDays
     val openMistakes = st.mistakes.count { !it.mastered }
     val fact = remember(c) { DailyFact.pick(c.facts) }
     val first = st.username.trim().split(Regex("\\s+")).firstOrNull().orEmpty()
@@ -75,36 +59,20 @@ fun HomeScreen(
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
-        // Seriya
-        item {
-            SoftCard(Modifier.fillMaxWidth()) {
-                Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Icon(Icons.Filled.LocalFireDepartment, null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(34.dp))
-                    Column {
-                        Text("$streak gün ardıcıl", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                        Text(
-                            if (doneToday) "Bu gün məşq tamamlandı" else "Bu gün bir məşq et və seriyanı qoru",
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
-        }
-        // Günün faktı
+        // Bilirsinizmi?
         if (fact != null) item {
             Column(
-                Modifier.fillMaxWidth().shadow(10.dp, CardShape, ambientColor = BlueA, spotColor = BlueA).clip(CardShape)
-                    .background(Brush.linearGradient(listOf(BlueA, BlueB))).padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                Modifier.fillMaxWidth().shadow(8.dp, CardShape, ambientColor = BlueA, spotColor = BlueA).clip(CardShape)
+                    .background(Brush.linearGradient(listOf(BlueA, BlueB))).padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(Icons.Filled.Public, null, tint = Color.White, modifier = Modifier.size(20.dp))
-                    Text("Günün coğrafi faktı", color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Icon(Icons.Filled.Public, null, tint = Color.White, modifier = Modifier.size(18.dp))
+                    Text("Bilirsinizmi?", color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.weight(1f))
-                    Text(DailyFact.label(), color = Color.White.copy(alpha = 0.8f), style = MaterialTheme.typography.labelMedium)
+                    Text(DailyFact.label(), color = Color.White.copy(alpha = 0.8f), style = MaterialTheme.typography.labelSmall)
                 }
-                Text(fact.text, color = Color.White, style = MaterialTheme.typography.bodyLarge)
-                if (fact.tag.isNotBlank()) Text(fact.tag.uppercase(), color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.5.sp)
+                Text(fact.text, color = Color.White, style = MaterialTheme.typography.bodyMedium)
             }
         }
         // Mövzu kartları
@@ -118,17 +86,10 @@ fun HomeScreen(
             LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 10.dp)) {
                 items(c.topics.take(12), key = { it.id }) { t ->
                     val p = st.readProgress[t.id] ?: 0f
-                    SoftCard(Modifier.width(220.dp), onClick = { onOpenTopic(t.id) }) {
-                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text(
-                                "${t.section}${if (t.grade.isNotBlank()) " · ${t.grade}" else ""}",
-                                style = MaterialTheme.typography.labelSmall, color = BlueA, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(t.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, minLines = 2)
-                            Text("${t.readMin} dəq oxu", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            if (p > 0f) LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth(), color = BlueA)
-                        }
-                    }
+                    ColorCard(
+                        t.section, "📘", "${t.section}${if (t.grade.isNotBlank()) " · ${t.grade}" else ""}", t.title,
+                        "${t.readMin} dəq oxu" + if (p > 0f) " · ${(p * 100).toInt()}%" else "", Modifier.width(200.dp),
+                    ) { onOpenTopic(t.id) }
                 }
             }
         }
@@ -142,30 +103,8 @@ fun HomeScreen(
         item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 10.dp)) {
                 items(Games.featured, key = { it.id }) { g ->
-                    SoftCard(Modifier.width(220.dp), onClick = { onOpenGame(g.id) }) {
-                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text(
-                                "${g.emoji} OYUN · ${g.kind.uppercase()}",
-                                style = MaterialTheme.typography.labelSmall, color = BlueA, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(g.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, minLines = 2)
-                            Text("${g.count} ${g.unit} · internetsiz", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
+                    ColorCard(g.id, g.emoji, g.kind, g.title, g.meta, Modifier.width(200.dp)) { onOpenGame(g.id) }
                 }
-            }
-        }
-        // Sürətli 10 sual
-        item {
-            val shape = RoundedCornerShape(30.dp)
-            Row(
-                Modifier.fillMaxWidth().height(58.dp).shadow(12.dp, shape, ambientColor = BlueA, spotColor = BlueA).clip(shape)
-                    .background(Brush.horizontalGradient(listOf(BlueA, BlueB))).clickable(onClick = onQuick),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
-            ) {
-                Icon(Icons.Filled.Bolt, null, tint = Color.White)
-                Spacer(Modifier.width(8.dp))
-                Text("Sürətli 10 sual (${st.goal})", color = Color.White, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             }
         }
         if (openMistakes > 0) {
@@ -210,7 +149,7 @@ private fun WaveHeader(first: String, onSettings: () -> Unit) {
     ) {
         Column(Modifier.weight(1f)) {
             Text(
-                if (first.isNotEmpty()) "Xoş gəlmisiniz, $first" else "Xoş gəlmisiniz",
+                "Coğrafiya.org",
                 style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold,
                 color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )

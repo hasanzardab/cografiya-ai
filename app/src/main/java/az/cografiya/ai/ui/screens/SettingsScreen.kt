@@ -38,6 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
 import az.cografiya.ai.BuildConfig
 import az.cografiya.ai.data.AppUpdate
+import az.cografiya.ai.ui.components.FeedbackForm
 import az.cografiya.ai.data.fetchUpdate
 import kotlinx.coroutines.launch
 
@@ -85,7 +86,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     fun needPermission() { if (Build.VERSION.SDK_INT >= 33 && !canPost) askPermission.launch(Manifest.permission.POST_NOTIFICATIONS) }
 
     LazyColumn(
-        Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(),
+        Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding(),
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
@@ -140,7 +141,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             Panel("Bildirişlər") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Günün faktı", style = MaterialTheme.typography.titleSmall)
+                        Text("Bilirsinizmi?", style = MaterialTheme.typography.titleSmall)
                         Text("Hər səhər saat 09:00-da", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(checked = factOn, onCheckedChange = {
@@ -232,6 +233,11 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 } else if (BuildConfig.SELF_UPDATE && checked) {
                     Text("Yeni versiya tapılmadı. Ən son versiyadasınız (internet bağlantısı yoxdursa, yoxlamaq mümkün olmur).", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+            }
+        }
+        item {
+            Panel("Bildir") {
+                FeedbackForm(defaultContact = st.email)
             }
         }
         item {

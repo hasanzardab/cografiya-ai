@@ -40,6 +40,18 @@ import az.cografiya.ai.ui.screens.RunnerScreen
 import az.cografiya.ai.ui.screens.TestsScreen
 import az.cografiya.ai.ui.screens.TopicScreen
 import android.net.Uri
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import az.cografiya.ai.R
 
 private data class Tab(val route: String, val label: String, val icon: ImageVector)
 
@@ -73,7 +85,16 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
     fun go(started: Boolean) { if (started) nav.navigate("run") { launchSingleTop = true } }
     fun openTopic(id: String) { nav.navigate("topic/${Uri.encode(id)}") }
 
+    // Arxa fon: bulanıq vulkan püskürməsi. Ekranların öz fonu şəffaf edilir ki, görünsün.
+    val scheme = MaterialTheme.colorScheme
+    Box(Modifier.fillMaxSize().background(scheme.background)) {
+    Image(painterResource(R.drawable.bg_volcano), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop,
+        alpha = if (scheme.background.luminance() < 0.5f) 0.45f else 0.35f)
+    MaterialTheme(colorScheme = scheme.copy(background = Color.Transparent)) {
+    CompositionLocalProvider(LocalContentColor provides scheme.onBackground) {
     Scaffold(
+        containerColor = Color.Transparent,
+        contentColor = scheme.onBackground,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             if (showBar) {
@@ -100,7 +121,6 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
             composable("home") {
                 HomeScreen(
                     vm,
-                    onQuick = { go(vm.startQuick(10)) },
                     onMistakes = { nav.navigate("mistakes") },
                     onOpenTopic = ::openTopic,
                     onAllTopics = {
@@ -183,12 +203,14 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                 TopicScreen(
                     vm, Uri.decode(e.arguments?.getString("id").orEmpty()),
                     onBack = { nav.popBackStack() },
-                    onQuiz = { cat -> go(vm.startCategoryQuiz(cat, 5)) },
                 )
             }
             composable("mistakes") {
                 MistakesScreen(vm, onBack = { nav.popBackStack() }, onStart = { nav.navigate("run") { launchSingleTop = true } })
             }
         }
+    }
+    }
+    }
     }
 }

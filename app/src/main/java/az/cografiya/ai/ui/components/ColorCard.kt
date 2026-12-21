@@ -1,0 +1,53 @@
+package az.cografiya.ai.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+private val PALETTE = listOf(
+    0xFF0F766E to 0xFF155E75, 0xFF1D4ED8 to 0xFF1E3A8A, 0xFFB91C1C to 0xFF7F1D1D, 0xFFB45309 to 0xFF7C2D12,
+    0xFF6D28D9 to 0xFF4C1D95, 0xFF0369A1 to 0xFF0C4A6E, 0xFF15803D to 0xFF14532D, 0xFFBE185D to 0xFF831843,
+)
+
+/** Saytdakı kimi rəngli gradient kart. Rəng [seed] açarından seçilir, ona görə hər dəfə eyni qalır. */
+@Composable
+fun ColorCard(
+    seed: String,
+    emoji: String,
+    label: String,
+    title: String,
+    meta: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val (from, to) = PALETTE[Math.floorMod(seed.hashCode(), PALETTE.size)]
+    val shape = RoundedCornerShape(22.dp)
+    Box(
+        modifier.shadow(8.dp, shape).clip(shape)
+            .background(Brush.linearGradient(listOf(Color(from), Color(to))))
+            .clickable(onClick = onClick),
+    ) {
+        Box(Modifier.align(Alignment.TopEnd).offset(x = 28.dp, y = (-28).dp).size(100.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.14f)))
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(emoji, fontSize = 28.sp)
+            Text(label, color = Color.White.copy(alpha = 0.8f), style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(meta, color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.labelMedium)
+        }
+    }
+}
