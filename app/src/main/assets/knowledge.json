@@ -1173,6 +1173,139 @@
    ]
   },
   {
+    "id": "avropa-ve-asiyanin-iqlimi",
+    "group": "atmosfer",
+    "title": "Avropanın və Asiyanın iqlimi",
+    "section": "Avrasiya materiki",
+    "category": "avrasiya",
+    "readMin": 8,
+    "summary": "Avropada qərb küləkləri və okean cərəyanlarının, Asiyada isə materikin böyüklüyünün, mussonların və relyefin iqlimə təsiri; Arktika, subarktika, mülayim, subtropik, tropik, subekvatorial və ekvatorial iqlim qurşaqları.",
+    "blocks": [
+     {
+      "type": "h",
+      "text": "Avropa"
+     },
+     {
+      "type": "p",
+      "text": "Avropada iqlimin formalaşmasında ən mühüm amil onun coğrafi mövqeyidir. Bu qitədə il ərzində Günəş şüalarının düşmə bucağı kəskin dəyişdiyi üçün fəsillər aydın nəzərə çarpır. Ərazi dəniz sahilində yerləşdiyinə görə yay və qış temperaturları arasındakı mövsümi fərq azdır."
+     },
+     {
+      "type": "p",
+      "text": "Avropanın iqlimində hakim küləklərin rolu böyükdür. Mülayim iqlim qurşağında əsən daimi qərb küləkləri Atlantik okeanından Avropaya daxil olur və qitəyə rütubətli dəniz hava kütlələri gətirir. Hava qitənin içərilərinə doğru irəlilədikcə öz rütubətini itirir və yağıntıların miqdarı azalır."
+     },
+     {
+      "type": "p",
+      "text": "Avropa sahillərinin girintili-çıxıntılı olması rütubətli dəniz hava kütlələrinin qitənin içəri hissələrinə qədər gəlib çıxmasına səbəb olur. Bu da yağıntının daha çox düşməsi ilə nəticələnir. Qitənin sahillərindən keçən isti Şimali Atlantik və Norveç cərəyanları səth sularının buxarlanması nəticəsində rütubətin artmasına və qış aylarında havanın temperaturunun yüksəlməsinə səbəb olur."
+     },
+     {
+      "type": "h",
+      "text": "Avropanın iqlim qurşaqları"
+     },
+     {
+      "type": "p",
+      "text": "**Arktik iqlim qurşağı:** Avropanın Şimal Buzlu okeanındakı adaları bu qurşağa daxildir. Burada yalnız yayda temperatur 0°C-dən yuxarı olur."
+     },
+     {
+      "type": "p",
+      "text": "**Subarktik iqlim qurşağı:** Skandinaviya yarımadasının şimalını əhatə edir. Yağıntılar qeyri-bərabər paylanır və yayda mülayim hava kütlələrinin təsiri ilə maksimuma çatır. Qışda arktik hava kütlələrinin daxil olması hava şəraitini soyuq və quru edir."
+     },
+     {
+      "type": "p",
+      "text": "**Mülayim iqlim qurşağı:** Avropanın böyük bir hissəsini tutur. Qərb hissəsində rütubətli mülayim-dəniz, şərqində isə nisbətən quru mülayim-kontinental iqlim vilayətləri formalaşmışdır."
+     },
+     {
+      "type": "p",
+      "text": "**Subtropik iqlim qurşağı:** Aralıq dənizi iqlim vilayəti Cənubi Avropanı əhatə edir. Yay ayları isti və quru, ilin soyuq dövründə isə əsasən yağıntılı keçir."
+     },
+     {
+      "type": "h",
+      "text": "Asiya"
+     },
+     {
+      "type": "p",
+      "text": "Asiyanın şimaldan cənuba doğru böyük məsafədə uzanması onu Şimal yarımkürəsinin bütün iqlim qurşaqlarında yerləşdirir. Ərazinin böyüklüyü, sahillərin xüsusiyyətləri və geniş quru ərazi mərkəzi hissədə iqlimin kontinentallığına səbəb olur."
+     },
+     {
+      "type": "p",
+      "text": "Asiyanın şimalında şimal-şərq, cənub-qərbində isə passat küləkləri daimi küləklərin rolunu oynayır. İqlimin formalaşmasında daha çox mövsümi musson küləkləri təsir göstərir. Cənubi, Cənub-Şərqi və Şərqi Asiyanın sahil bölgələri yayda bol yağıntı gətirən mussonlar ilə səciyyələnir."
+     },
+     {
+      "type": "h",
+      "text": "Asiyanın iqlim qurşaqları"
+     },
+     {
+      "type": "p",
+      "text": "**Arktik iqlim qurşağı:** Şimal Buzlu okeanı sahillərini əhatə edir. Bu ərazilər ilboyu çox soyuq və quru hava kütlələrinin təsiri altında olur. Şimal-şərq küləkləri okeandan materikə doğru əsir, lakin okeanın səthi buzla örtülü olduğundan buxarlanma və yağıntı miqdarı çox azdır."
+     },
+     {
+      "type": "p",
+      "text": "**Subarktik iqlim qurşağı:** Arktik və mülayim hava kütlələrinin növbəli təsiri altında Arktik qurşaqdan cənubda formalaşır. Yay mülayim, qış çox sərt keçir. Bu qurşağın çox soyuq məntəqələrindən biri Oymyakon kəndidir, burada temperatur -72°C-yə qədər düşə bilir."
+     },
+     {
+      "type": "p",
+      "text": "**Mülayim iqlim qurşağı:** Asiyanın böyük bir hissəsini əhatə edir. Mülayim-kontinental və kəskin-kontinental iqlim vilayətləri üstünlük təşkil edir. Qərbi və Şərqi Sibirdə yay qızmar, qış çox sərt olur. Şaxtalar bütün qış davam edir və temperatur -50°C-dən aşağı düşə bilir. Qar örtüyü olmayan torpaq çox dərin donur və çoxillik donuşluq yaranır."
+     },
+     {
+      "type": "p",
+      "text": "Kamçatkada mülayim-dəniz, Saxalin və Kuril adalarında, Sixote-Alin dağlarının ətəklərində isə mülayim musson iqlimi formalaşmışdır."
+     },
+     {
+      "type": "p",
+      "text": "**Subtropik iqlim qurşağı:** Aralıq dənizi sahilindən Sakit okean sahilinə qədər uzanır. Qərbdən şərqə doğru Aralıq dənizi, kontinental və musson iqlim vilayətləri bir-birini əvəz edir."
+     },
+     {
+      "type": "p",
+      "text": "**Tropik iqlim qurşağı:** Cənub-Qərbi Asiya ölkələrinin əsas hissəsini əhatə edir və Tar səhrası rayonunda kəsilir, çünki Hind okeanından gələn rütubətli hava daxili ərazilərə daha az təsir edir. Asiya qitəsində ən yüksək temperaturun müşahidə olunduğu qurşaqdır."
+     },
+     {
+      "type": "p",
+      "text": "**Subekvatorial iqlim qurşağı:** Cənubi, Cənub-Şərqi və Şərqi Asiyada tropik qurşağı əvəz edir. Qışda tropik, yayda ekvatorial hava kütlələrinin təsiri altında olur. Yay mussonları bol yağıntı gətirir. Relyefin də iqlimə güclü təsiri vardır: Himalayların cənub yamacında Çerrapunci məntəqəsində ildə orta hesabla 11 min mm-dən artıq yağıntı düşür."
+     },
+     {
+      "type": "p",
+      "text": "**Ekvatorial iqlim qurşağı:** Asiyanın cənub-şərq ucqarında yerləşən adaları və yarımadaları əhatə edir. Bu ərazilərdə temperatur ilboyu +25°C-yə yaxın olur və bol yağıntı düşür."
+     },
+     {
+      "type": "table",
+      "headers": [
+       "Bölgə",
+       "İqlim xüsusiyyəti"
+      ],
+      "rows": [
+       [
+        "Avropanın şimalı",
+        "Arktik və subarktik iqlim; rütubət və temperatur iqlim qurşaqlarından asılı olaraq dəyişir"
+       ],
+       [
+        "Avropanın mülayim qurşağı",
+        "Qərbdə mülayim-dəniz, şərqdə mülayim-kontinental iqlim"
+       ],
+       [
+        "Cənubi Avropa",
+        "Subtropik Aralıq dənizi iqlimi: isti və quru yay, mülayim və rütubətli qış"
+       ],
+       [
+        "Asiyanın şimalı",
+        "Arktik və subarktik iqlim; uzun və sərt qış"
+       ],
+       [
+        "Asiyanın daxili hissələri",
+        "Kəskin kontinental iqlim, az yağıntı və çoxillik donuşluq"
+       ],
+       [
+        "Cənubi və Cənub-Şərqi Asiya",
+        "Subekvatorial və musson iqlimi; yay yağışları bol"
+       ],
+       [
+        "Asiyanın cənub-şərq adaları",
+        "Ekvatorial iqlim; ilboyu isti və rütubətli hava"
+       ]
+      ],
+      "caption": "Avropanın və Asiyanın iqlim xüsusiyyətləri"
+     }
+    ]
+   },
+   {
    "id": "avrasiyanin-iqlim-qurshaqlari-ve-iqlim-tipleri",
    "group": "atmosfer",
    "title": "Avrasiyanın iqlim qurşaqları və iqlim tipləri",
