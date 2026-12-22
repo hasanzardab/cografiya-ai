@@ -19,6 +19,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import az.cografiya.ai.AppViewModel
+import az.cografiya.ai.data.YarisApi
+import kotlinx.serialization.json.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -26,15 +29,36 @@ import kotlinx.coroutines.withContext
 
 private val Fields = listOf("name" to "Ad və soyad", "school" to "Məktəb", "grade" to "Sinif / vəzifə", "city" to "Şəhər və ya rayon", "about" to "Haqqımda")
 
-/** Profil sətri: toxunanda məlumatlar və şəkil redaktə olunur. Yalnız bu telefonda saxlanılır. */
+/** Profil sətri. Hesaba daxil olubsa, məlumatlar serverlə sinxronlaşır (supabase/profile.sql). */
 @Composable
-internal fun ProfileHeader(fallbackName: String) {
+internal fun ProfileHeader(fallbackName: String, account: String, vm: AppViewModel) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val prefs = remember { context.getSharedPreferences("cg_profile", Context.MODE_PRIVATE) }
-    var data by remember { mutableStateOf((Fields.map { it.first } + "photo").associateWith { prefs.getString(it, "").orEmpty() }) }
+    // Hər hesabın öz yaddaşı var ki, bir istifadəçinin profili başqasına yazılmasın.
+    val prefs = remember(account) { context.getSharedPreferences("cg_profile_$account", Context.MODE_PRIVATE) }
+    var status by remember(account) { mutableStateOf("") }
+    var data by remember(account) { mutableStateOf((Fields.map { it.first } + "photo").associateWith { prefs.getString(it, "").orEmpty() }) }
     var editing by remember { mutableStateOf(false) }
-    fun put(key: String, value: String) { data = data + (key to value); prefs.edit().putString(key, value).apply() }
+    fun put(key: String, value: String) { data = data + (key to value); prefs.edit().putString(key, value).putBoolean("dirty", true).apply() }
+    // Göndərilməmiş dəyişiklik varsa serverə yazır, yoxdursa serverdəkini götürür.
+    suspend fun sync() {
+        if (account.isEmpty()) return
+        status = runCatching {
+            val token = vm.teacherToken() ?: error("token")
+            if (prefs.getBoolean("dirty", false)) {
+                YarisApi.rpc("profile_set", token) { put("p_data", JsonObject(data.mapValues { JsonPrimitive(it.value) })) }
+                prefs.edit().putBoolean("dirty", false).apply()
+            } else {
+                val remote = YarisApi.rpc("profile_get", token) {}.jsonObject
+                if (remote.isNotEmpty()) {
+                    data = data.mapValues { remote[it.key]?.jsonPrimitive?.contentOrNull.orEmpty() }
+                    prefs.edit().apply { data.forEach { putString(it.key, it.value) } }.apply()
+                }
+            }
+            "☁️ Hesabla sinxrondur"
+        }.getOrDefault("⚠️ Sinxronlaşmadı, bu telefonda saxlanıldı")
+    }
+    LaunchedEffect(account) { sync() }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) scope.launch { withContext(Dispatchers.IO) { encodeImage(context, uri) }?.let { put("photo", it) } }
     }
@@ -56,8 +80,9 @@ internal fun ProfileHeader(fallbackName: String) {
         }
         Text("✏️")
     }
+    if (status.isNotEmpty()) Text(status, style = MaterialTheme.typography.labelSmall)
     if (editing) AlertDialog(
-        onDismissRequest = { editing = false },
+        onDismissRequest = { editing = false; scope.launch { sync() } },
         title = { Text("Profil") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -67,7 +92,7 @@ internal fun ProfileHeader(fallbackName: String) {
                 Fields.forEach { (key, label) -> OutlinedTextField(data[key].orEmpty(), { put(key, it.take(120)) }, Modifier.fillMaxWidth(), label = { Text(label) }) }
             }
         },
-        confirmButton = { TextButton({ editing = false }) { Text("Hazırdır") } },
+        confirmButton = { TextButton({ editing = false; scope.launch { sync() } }) { Text("Hazırdır") } },
     )
 }
 

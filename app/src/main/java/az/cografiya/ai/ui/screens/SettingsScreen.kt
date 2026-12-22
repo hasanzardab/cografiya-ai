@@ -106,7 +106,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 Text("Profil və sazlamalar", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             }
         }
-        item { ProfileHeader(name); HorizontalDivider() }
+        item { ProfileHeader(name, st.email.ifBlank { st.username }, vm); HorizontalDivider() }
         item {
             Panel("Hesab", "👤", "Giriş, çıxış, hesabı silmək") {
                 Text(if (guest) "Qeydiyyatsız istifadə (nəticələr yalnız bu telefondadır)" else st.email.ifBlank { "cografiya.org hesabı" }, style = MaterialTheme.typography.bodySmall)
