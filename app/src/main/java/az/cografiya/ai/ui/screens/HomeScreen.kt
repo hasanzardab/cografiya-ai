@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
 import az.cografiya.ai.logic.DailyFact
+import az.cografiya.ai.logic.DailyQuestion
+import java.time.LocalTime
 import az.cografiya.ai.logic.Games
 import az.cografiya.ai.ui.components.ColorCard
 import az.cografiya.ai.ui.components.SectionTitle
@@ -55,6 +57,8 @@ fun HomeScreen(
     val c = content ?: return
     val openMistakes = st.mistakes.count { !it.mastered }
     val fact = remember(c) { DailyFact.pick(c.facts) }
+    val question = remember(c) { DailyQuestion.pick(c.allQuestions, DailyFact.today()) }
+    val unfinished = st.readProgress.entries.lastOrNull { it.value in 0.05f..0.95f && it.key in c.topicById }
     val first = st.username.trim().split(Regex("\\s+")).firstOrNull().orEmpty()
 
     Column(Modifier.fillMaxSize()) {
@@ -64,6 +68,11 @@ fun HomeScreen(
         contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
+        if (st.results.isNotEmpty()) item { ProgressStrip(st) }
+        if (unfinished != null) item {
+            ContinueReading(c.topicById.getValue(unfinished.key), unfinished.value) { onOpenTopic(unfinished.key) }
+        }
+        if (question != null) item(key = "daily-question") { DailyQuestionCard(question) }
         // Bilirsinizmi?
         if (fact != null) item {
             Column(
@@ -170,7 +179,8 @@ private fun WaveHeader(first: String, onSettings: () -> Unit) {
                 style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold,
                 color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
-            Text("Coğrafiyanı kəşf etməyə başla", style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.85f))
+            val hello = when (LocalTime.now().hour) { in 5..11 -> "Sabahın xeyir"; in 12..17 -> "Günortan xeyir"; in 18..22 -> "Axşamın xeyir"; else -> "Gecən xeyrə" }
+            Text(if (first.isEmpty()) "Coğrafiyanı kəşf etməyə başla" else "$hello, $first!", style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.85f))
         }
         Box(
             Modifier.size(48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.25f)).clickable(onClick = onSettings),
