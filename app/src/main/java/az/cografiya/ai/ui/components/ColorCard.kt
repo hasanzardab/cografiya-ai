@@ -55,3 +55,22 @@ fun ColorCard(
         }
     }
 }
+
+/** Yığcam blok (təqribən 1 sm): yalnız ikon, ad və «Aç». */
+@Composable
+fun SlimCard(seed: String, emoji: String, title: String, modifier: Modifier = Modifier, action: String = "Aç ›", onClick: () -> Unit) {
+    val (from, to) = PALETTE[Math.floorMod(seed.hashCode(), PALETTE.size)]
+    val shape = RoundedCornerShape(16.dp)
+    androidx.compose.foundation.layout.Row(
+        modifier.fillMaxWidth().shadow(4.dp, shape).clip(shape)
+            .background(Brush.linearGradient(listOf(Color(from), Color(to))))
+            .clickable(onClick = onClick)
+            .heightIn(min = 63.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Text(emoji, fontSize = 24.sp)
+        Text(title, Modifier.weight(1f), color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(action, color = Color.White, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+    }
+}

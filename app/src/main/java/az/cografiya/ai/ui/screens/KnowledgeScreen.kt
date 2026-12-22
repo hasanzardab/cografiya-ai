@@ -15,6 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import az.cografiya.ai.ui.components.SlimCard
 import az.cografiya.ai.AppViewModel
 import az.cografiya.ai.data.Topic
 import az.cografiya.ai.ui.components.ColorCard
@@ -62,7 +63,7 @@ fun KnowledgeScreen(vm: AppViewModel, onOpen: (String) -> Unit, onOpenGroup: (St
         } else {
             items(groups, key = { it.key }) { g ->
                 val n = KnowledgeGroups.topicsIn(c.topics, g.key).size
-                ColorCard(g.key, g.emoji, if (n == 0) "Tezliklə" else "$n mövzu", g.title, "Bölməni aç ›", Modifier.fillMaxWidth()) { onOpenGroup(g.key) }
+                SlimCard(g.key, g.emoji, g.title) { onOpenGroup(g.key) }
             }
         }
     }
@@ -71,9 +72,5 @@ fun KnowledgeScreen(vm: AppViewModel, onOpen: (String) -> Unit, onOpenGroup: (St
 /** Bir mövzunun kartı (qrup ekranında və axtarış nəticələrində). */
 @Composable
 internal fun TopicCard(t: Topic, progress: Float, onClick: () -> Unit) {
-    ColorCard(
-        t.section, "📘", "${t.section}${if (t.grade.isNotBlank()) " · ${t.grade}" else ""}", t.title,
-        "${t.readMin} dəq oxu" + if (progress > 0f) " · ${(progress * 100).toInt()}% oxunub" else "",
-        Modifier.fillMaxWidth(), onClick = onClick,
-    )
+    SlimCard(t.section, "📘", t.title, onClick = onClick)
 }
