@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
 import az.cografiya.ai.logic.DailyFact
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import az.cografiya.ai.logic.DailyQuestion
 import java.time.LocalTime
 import az.cografiya.ai.logic.Games
@@ -61,11 +63,14 @@ fun HomeScreen(
     val unfinished = st.readProgress.entries.lastOrNull { it.value in 0.05f..0.95f && it.key in c.topicById }
     val first = st.username.trim().split(Regex("\\s+")).firstOrNull().orEmpty()
 
-    Column(Modifier.fillMaxSize()) {
-    WaveHeader(first, onSettings)
+    // Başlıq siyahının üstündə durur: bloklar düz xətlə kəsilmədən dalğanın altına keçir.
+    var headerPx by remember { mutableIntStateOf(0) }
+    val headerHeight = with(LocalDensity.current) { headerPx.toDp() }
+
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
-        Modifier.weight(1f).fillMaxWidth().fadingEdges(top = 24.dp),
-        contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp),
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(top = (headerHeight - 16.dp).coerceAtLeast(0.dp), bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
         if (st.results.isNotEmpty()) item { ProgressStrip(st) }
@@ -97,7 +102,7 @@ fun HomeScreen(
             }
         }
         item {
-            LazyRow(Modifier.fadingEdges(side = 24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 10.dp)) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp)) {
                 items(c.topics.take(12), key = { it.id }) { t ->
                     val p = st.readProgress[t.id] ?: 0f
                     ColorCard(
@@ -115,7 +120,7 @@ fun HomeScreen(
             }
         }
         item {
-            LazyRow(Modifier.fadingEdges(side = 24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 10.dp)) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp)) {
                 items(Games.featured, key = { it.id }) { g ->
                     ColorCard(g.id, g.emoji, g.kind, g.title, g.meta, Modifier.width(200.dp)) { onOpenGame(g.id) }
                 }
@@ -135,20 +140,9 @@ fun HomeScreen(
             }
         }
     }
+    Box(Modifier.onSizeChanged { headerPx = it.height }) { WaveHeader(first, onSettings) }
     }
 }
-
-/** Kənarlarda məzmunu kəskin kəsmək əvəzinə tədricən şəffaflaşdırır. */
-private fun Modifier.fadingEdges(top: Dp = 0.dp, side: Dp = 0.dp) =
-    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
-        drawContent()
-        val clear = listOf(Color.Transparent, Color.Black)
-        if (top > 0.dp) drawRect(Brush.verticalGradient(clear, 0f, top.toPx()), blendMode = BlendMode.DstIn)
-        if (side > 0.dp) {
-            val f = side.toPx() / size.width
-            drawRect(Brush.horizontalGradient(0f to Color.Transparent, f to Color.Black, 1f - f to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn)
-        }
-    }
 
 @Composable
 private fun WaveHeader(first: String, onSettings: () -> Unit) {
