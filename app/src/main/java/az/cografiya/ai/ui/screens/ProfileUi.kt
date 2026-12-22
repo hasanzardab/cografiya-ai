@@ -1,0 +1,94 @@
+package az.cografiya.ai.ui.screens
+
+import android.content.Context
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+private val Fields = listOf("name" to "Ad və soyad", "school" to "Məktəb", "grade" to "Sinif / vəzifə", "city" to "Şəhər və ya rayon", "about" to "Haqqımda")
+
+/** Profil sətri: toxunanda məlumatlar və şəkil redaktə olunur. Yalnız bu telefonda saxlanılır. */
+@Composable
+internal fun ProfileHeader(fallbackName: String) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val prefs = remember { context.getSharedPreferences("cg_profile", Context.MODE_PRIVATE) }
+    var data by remember { mutableStateOf((Fields.map { it.first } + "photo").associateWith { prefs.getString(it, "").orEmpty() }) }
+    var editing by remember { mutableStateOf(false) }
+    fun put(key: String, value: String) { data = data + (key to value); prefs.edit().putString(key, value).apply() }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) scope.launch { withContext(Dispatchers.IO) { encodeImage(context, uri) }?.let { put("photo", it) } }
+    }
+    val name = data["name"].orEmpty().ifBlank { fallbackName }
+
+    @Composable
+    fun Avatar(size: Int) = Box(Modifier.size(size.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
+        val photo = data["photo"].orEmpty()
+        if (photo.isEmpty()) Text(name.take(1).uppercase(), fontSize = (size / 2).sp)
+        else AsyncImage(remember(photo) { imageModel(photo) }, "Profil şəkli", Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+    }
+
+    Row(Modifier.fillMaxWidth().clickable { editing = true }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Avatar(64)
+        Column(Modifier.weight(1f)) {
+            Text(name, style = MaterialTheme.typography.titleMedium)
+            val info = listOf("school", "grade", "city").mapNotNull { data[it]?.takeIf(String::isNotBlank) }.joinToString(" · ")
+            Text(info.ifEmpty { "Profili doldurmaq üçün toxunun" }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text("✏️")
+    }
+    if (editing) AlertDialog(
+        onDismissRequest = { editing = false },
+        title = { Text("Profil") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Avatar(96)
+                TextButton({ picker.launch("image/*") }) { Text("Şəkil seç") }
+                if (data["photo"].orEmpty().isNotEmpty()) TextButton({ put("photo", "") }) { Text("Şəkli sil") }
+                Fields.forEach { (key, label) -> OutlinedTextField(data[key].orEmpty(), { put(key, it.take(120)) }, Modifier.fillMaxWidth(), label = { Text(label) }) }
+            }
+        },
+        confirmButton = { TextButton({ editing = false }) { Text("Hazırdır") } },
+    )
+}
+
+private val Tips = listOf(
+    "🌍 cografiya.org" to "Coğrafiya üzrə dərslər, testlər, xəritələr və interaktiv öyrənmə imkanlarını bir araya gətirən təhsil portalıdır.",
+    "📱 Tətbiq haqqında" to "Coğrafiyanı telefonda rahat öyrənmək üçün hazırlanıb. Müəllif: Hasan Hasanov.",
+    "📝 Testlər" to "Test işlə, səhvlərini təkrarla və nəticələrini izlə.",
+    "🗺️ Xəritələr və oyunlar" to "Xəritələrə bax, oyunlarla biliyini möhkəmləndir.",
+    "🏆 Yarış" to "Müəllim yarış yaradır, şagirdlər 6 rəqəmli kodla qoşulur.",
+)
+
+/** Gözləmə pəncərəsi: məlumatlar 6 saniyədən bir dəyişir, toxunanda növbətisinə keçir. */
+@Composable
+internal fun WaitingInfo() {
+    var i by remember { mutableIntStateOf(0) }
+    LaunchedEffect(i) { delay(6000); i = (i + 1) % Tips.size }
+    Card(Modifier.fillMaxWidth().clickable { i = (i + 1) % Tips.size }) {
+        Column(Modifier.padding(20.dp).heightIn(min = 110.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(Tips[i].first, style = MaterialTheme.typography.titleMedium)
+            Text(Tips[i].second)
+            Text("${i + 1} / ${Tips.size}", style = MaterialTheme.typography.labelSmall)
+        }
+    }
+}

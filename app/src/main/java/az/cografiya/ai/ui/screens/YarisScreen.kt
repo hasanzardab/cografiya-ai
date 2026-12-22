@@ -142,6 +142,7 @@ private fun Play(token: String, say: (String) -> Unit) {
     when (st.str("status")) {
         "lobby" -> {
             Text("${st.str("nick")}, qoşuldunuz. Müəllimin başlamasını gözləyin.")
+            WaitingInfo()
             if (st.str("team").isNotEmpty()) Text(st.str("team"), fontWeight = FontWeight.Bold)
         }
         "running" -> {
@@ -232,7 +233,7 @@ private fun Teacher(vm: AppViewModel, say: (String) -> Unit, open: (String) -> U
         Field(own, "Öz suallarınız", 6, "Düzgün variantın əvvəlinə * qoyun. Sualları boş sətirlə ayırın.",
             "Ən böyük okean hansıdır?\n*A) Sakit\nB) Atlantik") { own = it }
         val total = if (own.isBlank()) 0 else own.trim().split(Regex("""\n\s*\n""")).size
-        repeat(total) { n ->
+        repeat(total.coerceAtLeast(1)) { n ->
             OutlinedButton({ if (images.remove(n) == null) { target = n; picker.launch("image/*") } }, Modifier.fillMaxWidth()) {
                 Text(if (n in images) "✅ ${n + 1}-ci sualın şəklini sil" else "🖼️ ${n + 1}-ci suala şəkil əlavə et")
             }

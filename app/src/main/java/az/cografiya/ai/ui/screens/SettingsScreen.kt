@@ -46,14 +46,21 @@ import kotlinx.coroutines.launch
 
 private val Shape = RoundedCornerShape(24.dp)
 
+/** Telefon ayarlarındakı kimi sətir: toxunanda içi açılır. */
 @Composable
-private fun Panel(title: String, content: @Composable ColumnScope.() -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Column(
-            Modifier.fillMaxWidth().shadow(6.dp, Shape).clip(Shape).background(MaterialTheme.colorScheme.surfaceContainerLowest).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp), content = content,
-        )
+private fun Panel(title: String, icon: String, hint: String, content: @Composable ColumnScope.() -> Unit) {
+    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    Column {
+        Row(Modifier.fillMaxWidth().clickable { open = !open }.padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(icon, style = MaterialTheme.typography.titleLarge)
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Text(if (open) "▾" else "›", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (open) Column(Modifier.padding(start = 40.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+        HorizontalDivider()
     }
 }
 
@@ -91,7 +98,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     LazyColumn(
         Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding(),
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
+        verticalArrangement = Arrangement.spacedBy(0.dp),
     ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -99,21 +106,10 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 Text("Profil və sazlamalar", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             }
         }
+        item { ProfileHeader(name); HorizontalDivider() }
         item {
-            Panel("Hesab") {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Box(Modifier.size(56.dp).clip(CircleShape).background(Brush.linearGradient(listOf(BlueA, BlueB))), contentAlignment = Alignment.Center) {
-                        if (guest) Icon(Icons.Filled.Person, null, tint = Color.White)
-                        else Text(name.first().uppercase(), color = Color.White, style = MaterialTheme.typography.titleLarge)
-                    }
-                    Column {
-                        Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                        Text(
-                            if (guest) "Qeydiyyatsız istifadə (nəticələr yalnız bu telefondadır)" else st.email.ifBlank { "cografiya.org hesabı" },
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+            Panel("Hesab", "👤", "Giriş, çıxış, hesabı silmək") {
+                Text(if (guest) "Qeydiyyatsız istifadə (nəticələr yalnız bu telefondadır)" else st.email.ifBlank { "cografiya.org hesabı" }, style = MaterialTheme.typography.bodySmall)
                 if (guest) {
                     Button(onClick = { vm.signOut() }, modifier = Modifier.fillMaxWidth()) { Text("Daxil ol / Qeydiyyatdan keç") }
                 } else {
@@ -129,7 +125,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             }
         }
         item {
-            Panel("Görünüş") {
+            Panel("Görünüş", "🎨", "Tema və mətn ölçüsü") {
                 Text("Tema", style = MaterialTheme.typography.titleSmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(selected = st.darkMode == null, onClick = { vm.setDarkMode(null) }, label = { Text("Sistem") })
@@ -141,7 +137,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             }
         }
         item {
-            Panel("Bildirişlər") {
+            Panel("Bildirişlər", "🔔", "Gündəlik məlumat və yeniləmə xəbəri") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Bilirsinizmi?", style = MaterialTheme.typography.titleSmall)
@@ -189,7 +185,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             }
         }
         item {
-            Panel("Hədəf imtahan") {
+            Panel("Hədəf imtahan", "🎯", "MİQ, KSQ, BSQ") {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("MİQ", "KSQ", "BSQ").forEach { g ->
                         FilterChip(selected = st.goal == g, onClick = { vm.setGoal(g) }, label = { Text(g) })
@@ -198,7 +194,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             }
         }
         item {
-            Panel("Yeniləmələr") {
+            Panel("Yeniləmələr", "🔄", "Versiya və məzmun") {
                 Text("Versiya ${BuildConfig.VERSION_NAME.removeSuffix("-debug")}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (BuildConfig.SELF_UPDATE) {
                     Button(
@@ -239,7 +235,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             }
         }
         item {
-            Panel("Haqqında") {
+            Panel("Haqqında", "ℹ️", "Sayt, gizlilik, xəta bildirmək") {
                 Text("Coğrafiya.org tətbiqi", style = MaterialTheme.typography.titleSmall)
                 Text("cografiya.org coğrafiya üzrə dərsləri, testləri, xəritələri və interaktiv öyrənmə imkanlarını bir araya gətirən təhsil platformasıdır. Veb-sayt və mobil tətbiq eyni hesab sistemi ilə əlaqələndirilir.",
                         style = MaterialTheme.typography.bodySmall,
