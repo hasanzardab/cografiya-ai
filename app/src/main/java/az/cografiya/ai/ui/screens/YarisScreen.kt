@@ -1,6 +1,12 @@
 package az.cografiya.ai.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import android.content.Context
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -62,12 +68,13 @@ fun YarisScreen(vm: AppViewModel, onBack: () -> Unit, startPage: String = "home"
 }
 
 @Composable
-private fun Field(value: String, label: String, lines: Int = 1, onChange: (String) -> Unit) =
-    OutlinedTextField(value, onChange, Modifier.fillMaxWidth(), label = { Text(label) }, singleLine = lines == 1, minLines = lines)
+private fun Field(value: String, label: String, lines: Int = 1, hint: String = "", example: String = "", onChange: (String) -> Unit) =
+    OutlinedTextField(value, onChange, Modifier.fillMaxWidth(), label = { Text(label) }, singleLine = lines == 1, minLines = lines,
+        placeholder = { Text(example) }, supportingText = if (hint.isEmpty()) null else ({ Text(hint) }))
 
 @Composable
 private fun Wide(text: String, enabled: Boolean = true, onClick: () -> Unit) =
-    Button(onClick, Modifier.fillMaxWidth(), enabled = enabled) { Text(text) }
+    Button(onClick, Modifier.fillMaxWidth().heightIn(min = 52.dp), enabled = enabled) { Text(text, fontWeight = FontWeight.Bold) }
 
 @Composable
 private fun Pick(label: String, options: List<String>, selected: Int, onPick: (Int) -> Unit) {
@@ -87,14 +94,14 @@ private fun Join(say: (String) -> Unit, onTeacher: () -> Unit, resume: Boolean, 
     var nick by rememberSaveable { mutableStateOf("") }
     var info by remember { mutableStateOf<JsonElement?>(null) }
     var school by remember { mutableIntStateOf(-1) }
-    Field(code, "6 rəqəmli kod") { code = it.filter(Char::isDigit).take(6); info = null }
+    Field(code, "6 rəqəmli kod", hint = "Kodu müəllimdən alın", example = "123456") { code = it.filter(Char::isDigit).take(6); info = null }
     val i = info
     if (i == null) Wide("Davam et", code.length == 6) {
         scope.launch { safe(say) { info = YarisApi.rpc("yaris_join") { put("p_code", code) }; say("") } }
     } else {
         val schools = i.list("schools").map { it.jsonPrimitive.content }
         Text(i.str("title"), style = MaterialTheme.typography.titleLarge)
-        Field(nick, "Adınız və ya ləqəbiniz") { nick = it.take(40) }
+        Field(nick, "Adınız və ya ləqəbiniz", hint = "Reytinqdə bu ad görünəcək") { nick = it.take(40) }
         if (i.str("mode") == "mekteb") Pick("Məktəb", schools, school) { school = it }
         Wide("Qoşul", nick.isNotBlank()) {
             scope.launch {
@@ -147,7 +154,7 @@ private fun Play(token: String, say: (String) -> Unit) {
                 val q = qs[qi]
                 Text(q.str("q"), style = MaterialTheme.typography.titleMedium)
                 val img = q.str("img")
-                if (img.isNotEmpty()) AsyncImage(if (img.startsWith("https://")) img else "https://cografiya.org/$img", "Sualın şəkli", Modifier.fillMaxWidth().heightIn(max = 260.dp))
+                if (img.isNotEmpty()) AsyncImage(remember(img) { imageModel(img) }, "Sualın şəkli", Modifier.fillMaxWidth().heightIn(max = 260.dp))
                 q.list("opts").forEachIndexed { c, o ->
                     OutlinedButton({
                         busy = true
@@ -190,6 +197,18 @@ private fun Teacher(vm: AppViewModel, say: (String) -> Unit, open: (String) -> U
     var minutes by rememberSaveable { mutableStateOf("10") }
     var schools by rememberSaveable { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("cg_yaris", Context.MODE_PRIVATE) }
+    var hidden by remember { mutableStateOf(prefs.getStringSet("hidden", emptySet()).orEmpty().toSet()) }
+    var doomed by remember { mutableStateOf<String?>(null) }
+    val images = remember { mutableStateMapOf<Int, String>() }   // sual nömrəsi → şəkil
+    var target by rememberSaveable { mutableIntStateOf(0) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) scope.launch {
+            val data = withContext(Dispatchers.IO) { encodeImage(context, uri) }
+            if (data == null) say("Şəkil oxunmadı. Başqa şəkil seçin.") else images[target] = data
+        }
+    }
     LaunchedEffect(Unit) {
         safe(say) {
             token = vm.teacherToken()
@@ -205,19 +224,29 @@ private fun Teacher(vm: AppViewModel, say: (String) -> Unit, open: (String) -> U
     }
     if (loading) return CircularProgressIndicator()
     val t = token ?: return Text("Yarış yaratmaq üçün hesabınıza daxil olun (Sazlamalar → çıxış edib yenidən daxil olun).")
-    Field(title, "Yarışın adı") { title = it.take(100) }
+    Field(title, "Yarışın adı", hint = "Şagirdlər qoşulanda bu adı görəcək", example = "7-ci sinif: Materiklər") { title = it.take(100) }
     val keys = MODES.keys.toList()
     Pick("Format", MODES.values.toList(), mode) { mode = it }
     Pick("Suallar", listOf("Öz suallarım") + sources.map { "${it.first} (${it.second.size})" }, source + 1) { source = it - 1 }
-    if (source < 0) Field(own, "Sual, sonra A) B) variantları; düzgünə *; boş sətirlə ayırın", 6) { own = it }
-    else Field(count, "Sual sayı") { count = it.filter(Char::isDigit).take(3) }
-    Field(minutes, "Vaxt (dəqiqə)") { minutes = it.filter(Char::isDigit).take(3) }
-    if (keys[mode] == "mekteb") Field(schools, "Hər sətirdə bir məktəb", 3) { schools = it }
+    if (source < 0) {
+        Field(own, "Öz suallarınız", 6, "Düzgün variantın əvvəlinə * qoyun. Sualları boş sətirlə ayırın.",
+            "Ən böyük okean hansıdır?\n*A) Sakit\nB) Atlantik") { own = it }
+        val total = if (own.isBlank()) 0 else own.trim().split(Regex("""\n\s*\n""")).size
+        repeat(total) { n ->
+            OutlinedButton({ if (images.remove(n) == null) { target = n; picker.launch("image/*") } }, Modifier.fillMaxWidth()) {
+                Text(if (n in images) "✅ ${n + 1}-ci sualın şəklini sil" else "🖼️ ${n + 1}-ci suala şəkil əlavə et")
+            }
+            images[n]?.let { AsyncImage(remember(it) { imageModel(it) }, "Seçilən şəkil", Modifier.fillMaxWidth().heightIn(max = 160.dp)) }
+        }
+    }
+    else Field(count, "Sual sayı", hint = "Seçilən testdən təsadüfi götürüləcək") { count = it.filter(Char::isDigit).take(3) }
+    Field(minutes, "Vaxt (dəqiqə)", hint = "1–120 dəqiqə") { minutes = it.filter(Char::isDigit).take(3) }
+    if (keys[mode] == "mekteb") Field(schools, "Hər sətirdə bir məktəb", 3, "Ən azı 2 məktəb yazın") { schools = it }
     Wide("Yarış yarat", !busy) {
         busy = true
         scope.launch {
             safe(say) {
-                val qs = if (source < 0) parse(own) else JsonArray(sources[source].second.shuffled().take((count.toIntOrNull() ?: 15).coerceIn(1, 100)))
+                val qs = if (source < 0) JsonArray(parse(own).mapIndexed { n, q -> images[n]?.let { JsonObject(q.jsonObject + ("img" to JsonPrimitive(it))) } ?: q }) else JsonArray(sources[source].second.shuffled().take((count.toIntOrNull() ?: 15).coerceIn(1, 100)))
                 val code = YarisApi.rpc("yaris_create", vm.teacherToken() ?: t) {
                     put("p_title", title); put("p_mode", keys[mode]); put("p_questions", qs)
                     put("p_duration", (minutes.toIntOrNull() ?: 10).coerceIn(1, 120) * 60)
@@ -228,8 +257,23 @@ private fun Teacher(vm: AppViewModel, say: (String) -> Unit, open: (String) -> U
             busy = false
         }
     }
-    if (mine.isNotEmpty()) Text("Yarışlarım", fontWeight = FontWeight.Bold)
-    mine.forEach { y -> OutlinedButton({ open(y.str("code")) }, Modifier.fillMaxWidth()) { Text("${y.str("title")} · ${y.str("code")}") } }
+    val visible = mine.filter { it.str("code") !in hidden }
+    if (visible.isNotEmpty()) Text("Yarışlarım", fontWeight = FontWeight.Bold)
+    visible.forEach { y ->
+        Row {
+            OutlinedButton({ open(y.str("code")) }, Modifier.weight(1f)) { Text("${y.str("title")} · ${y.str("code")}") }
+            TextButton({ doomed = y.str("code") }) { Text("🗑️ Sil") }
+        }
+    }
+    doomed?.let { code ->
+        AlertDialog(
+            onDismissRequest = { doomed = null },
+            title = { Text("Yarış siyahıdan silinsin?") },
+            text = { Text("Kod: $code. Bu cihazdakı siyahıdan silinəcək.") },
+            confirmButton = { TextButton({ hidden = hidden + code; prefs.edit().putStringSet("hidden", hidden).apply(); doomed = null }) { Text("Sil") } },
+            dismissButton = { TextButton({ doomed = null }) { Text("Ləğv et") } },
+        )
+    }
 }
 
 /** Saytdakı "öz suallarım" formatı. */

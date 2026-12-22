@@ -45,9 +45,9 @@ fun TestsScreen(vm: AppViewModel, onOpenSection: (String) -> Unit, onMistakes: (
             ExamCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("İmtahan mərkəzi", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, color = BlueA)
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Button(onClick = onTeacher, modifier = Modifier.weight(1f), shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)) { Text("Müəllim üçün") }
-                        Button(onClick = onStudent, modifier = Modifier.weight(1f), shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0E7490))) { Text("Şagird üçün") }
+                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        ActionTile("👩‍🏫", "Müəllim üçün", "Yarış yarat, kodu paylaş, nəticəni izlə", listOf(Color(0xFF047857), Color(0xFF0F766E)), Modifier.weight(1f).fillMaxHeight(), onTeacher)
+                        ActionTile("🎒", "Şagird üçün", "Müəllimin verdiyi 6 rəqəmli kodla qoşul", listOf(Color(0xFF0E7490), Color(0xFF1D4ED8)), Modifier.weight(1f).fillMaxHeight(), onStudent)
                     }
                 }
             }
