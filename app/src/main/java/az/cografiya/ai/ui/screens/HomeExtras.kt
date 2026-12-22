@@ -1,5 +1,6 @@
 package az.cografiya.ai.ui.screens
 
+import android.content.Context
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -10,6 +11,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import az.cografiya.ai.data.Question
@@ -57,18 +59,30 @@ fun ContinueReading(topic: Topic, progress: Float, onOpen: () -> Unit) {
 /** Günün sualı: cavab seçiləndə dərhal düz/səhv və izah göstərilir. */
 @Composable
 fun DailyQuestionCard(q: Question) {
-    var picked by rememberSaveable(q.id) { mutableStateOf(-1) }
+    // Cavab yadda saxlanılır ki, tətbiq yenidən açılanda da kart yığılmış qalsın.
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("cg_daily", Context.MODE_PRIVATE) }
+    val key = "${LocalDate.now()}:${q.id}"
+    var picked by remember(key) { mutableStateOf(if (prefs.getString("key", "") == key) prefs.getInt("picked", -1) else -1) }
+    var expanded by rememberSaveable(key) { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
     Card(Side, shape = MaterialTheme.shapes.large, colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLowest)) {
         Column(Modifier.animateContentSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Günün sualı", style = MaterialTheme.typography.labelLarge, color = colors.primary)
+            if (picked >= 0) {
+                Row(Modifier.fillMaxWidth().clickable { expanded = !expanded }, verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (picked == q.answer) "✅ Günün sualı: düz cavab" else "❌ Günün sualı: səhv cavab",
+                        Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                    Text(if (expanded) "▴" else "▾", color = colors.primary)
+                }
+            } else Text("Günün sualı", style = MaterialTheme.typography.labelLarge, color = colors.primary)
+            if (picked < 0 || expanded) {
             Text(q.text, style = MaterialTheme.typography.titleMedium)
             q.options.forEachIndexed { i, option ->
                 val done = picked >= 0
                 val right = done && i == q.answer
                 val wrong = done && i == picked && i != q.answer
                 Surface(
-                    Modifier.fillMaxWidth().clickable(enabled = !done) { picked = i },
+                    Modifier.fillMaxWidth().clickable(enabled = !done) { picked = i; prefs.edit().putString("key", key).putInt("picked", i).apply() },
                     shape = MaterialTheme.shapes.medium,
                     color = when { right -> colors.primaryContainer; wrong -> colors.errorContainer; else -> Color.Transparent },
                     border = BorderStroke(1.dp, colors.outlineVariant),
@@ -81,6 +95,7 @@ fun DailyQuestionCard(q: Question) {
                 Text(if (picked == q.answer) "Əla, düzdür! Sabah yeni sual gələcək." else "Bu dəfə alınmadı. Sabah yeni sual gələcək.",
                     fontWeight = FontWeight.SemiBold)
                 q.explanation?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant) }
+            }
             }
         }
     }
