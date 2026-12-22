@@ -58,6 +58,23 @@ internal fun encodeImage(context: Context, uri: Uri): String? = runCatching {
     "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
 }.getOrNull()
 
+/** Profil şəkli: mərkəzdən kvadrat kəsilir, saytdakı limitə (3200 simvol) sığana qədər kiçildilir. */
+internal fun encodeAvatar(context: Context, uri: Uri): String? = runCatching {
+    val data = encodeImage(context, uri)!!.substringAfter(',')
+    val bytes = Base64.decode(data, Base64.DEFAULT)
+    val src = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+    val side = minOf(src.width, src.height)
+    val square = Bitmap.createBitmap(src, (src.width - side) / 2, (src.height - side) / 2, side, side)
+    listOf(96, 80, 64, 48).asSequence().flatMap { size ->
+        val small = Bitmap.createScaledBitmap(square, size, size, true)
+        sequenceOf(75, 60, 45, 30).map { quality ->
+            val out = ByteArrayOutputStream()
+            small.compress(Bitmap.CompressFormat.JPEG, quality, out)
+            "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+        }
+    }.first { it.length <= 3200 }
+}.getOrNull()
+
 /** Coil üçün sualın şəkli: data URI, tam ünvan və ya saytdakı nisbi yol. */
 internal fun imageModel(img: String): Any = when {
     img.startsWith("data:") -> ByteBuffer.wrap(Base64.decode(img.substringAfter(','), Base64.DEFAULT))

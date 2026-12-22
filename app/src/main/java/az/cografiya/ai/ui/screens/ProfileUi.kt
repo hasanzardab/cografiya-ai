@@ -60,7 +60,7 @@ internal fun ProfileHeader(fallbackName: String, account: String, vm: AppViewMod
     }
     LaunchedEffect(account) { sync() }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null) scope.launch { withContext(Dispatchers.IO) { encodeImage(context, uri) }?.let { put("photo", it) } }
+        if (uri != null) scope.launch { withContext(Dispatchers.IO) { encodeAvatar(context, uri) }?.let { put("photo", it) } }
     }
     val name = data["name"].orEmpty().ifBlank { fallbackName }
 
@@ -89,7 +89,7 @@ internal fun ProfileHeader(fallbackName: String, account: String, vm: AppViewMod
                 Avatar(96)
                 TextButton({ picker.launch("image/*") }) { Text("Şəkil seç") }
                 if (data["photo"].orEmpty().isNotEmpty()) TextButton({ put("photo", "") }) { Text("Şəkli sil") }
-                Fields.forEach { (key, label) -> OutlinedTextField(data[key].orEmpty(), { put(key, it.take(120)) }, Modifier.fillMaxWidth(), label = { Text(label) }) }
+                Fields.forEach { (key, label) -> OutlinedTextField(data[key].orEmpty(), { put(key, it.take(if (key == "about") 300 else 120)) }, Modifier.fillMaxWidth(), label = { Text(label) }) }
             }
         },
         confirmButton = { TextButton({ editing = false; scope.launch { sync() } }) { Text("Hazırdır") } },
