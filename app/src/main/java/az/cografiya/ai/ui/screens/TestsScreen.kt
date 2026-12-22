@@ -103,6 +103,9 @@ internal fun TestCard(t: TestDef, mine: List<az.cografiya.ai.data.TestResult>, o
             if (t.desc.isNotBlank()) {
                 Text(t.desc, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
+            if (t.author.isNotBlank()) {
+                Text("Müəllif: ${t.author}", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StatTile("${t.questions.size}", "sual", Modifier.weight(1f))
                 StatTile(limitLabel(t.timeSec), "vaxt", Modifier.weight(1f))

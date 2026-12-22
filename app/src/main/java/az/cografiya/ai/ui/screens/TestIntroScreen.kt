@@ -50,6 +50,7 @@ fun TestIntroScreen(vm: AppViewModel, testId: String, onBack: () -> Unit, onStar
                     }
                 }
                 if (t.desc.isNotBlank()) Text(t.desc, style = MaterialTheme.typography.bodyMedium)
+                if (t.author.isNotBlank()) Text("Müəllif: ${t.author}", fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     StatTile("${t.questions.size}", "Sual sayı", Modifier.weight(1f))
                     StatTile(limitLabel(t.timeSec), "Vaxt limiti", Modifier.weight(1f))

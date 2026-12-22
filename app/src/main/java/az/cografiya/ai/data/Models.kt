@@ -25,6 +25,7 @@ data class TestDef(
     val timeSec: Int = 0,          // 0 = limitsiz
     val questions: List<Question> = emptyList(),
     val grade: String = "",        // "6".."11"; boşdursa sinifə bağlı deyil (ümumiləşdirici / MİQ)
+    val author: String = "",       // testin müəllifi (varsa göstərilir)
 )
 
 @Serializable
