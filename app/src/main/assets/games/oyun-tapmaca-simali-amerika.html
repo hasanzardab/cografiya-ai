@@ -27,7 +27,11 @@
 .ga .res{text-align:center;padding:24px}
 .ga .res b{font-size:40px;color:var(--ac)}
 .ga .res ul{text-align:left;max-width:360px;margin:12px auto;color:var(--mut)}
-.ga .pri{background:var(--ac);color:#fff;border-color:var(--ac)}</style>
+.ga .pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ga .w{padding-top:10px}
+.ga h1{font-size:19px;margin-bottom:8px}
+.ga #mc svg{max-height:max(180px,34vh)}
+.ga #mc.click svg{max-height:max(260px,56vh)}</style>
 <div class="ga" id="ga">
 <div class="w"><h1><a href="https://cografiya.org/" style="text-decoration: none; color: inherit;"><span>cografiya.org</span> · Şimali Amerika Quiz</a></h1>
 <div class="tabs" id="tabs"></div><div class="bar"><span id="pr"></span><span id="sc"></span></div>
@@ -37,15 +41,15 @@
 Promise.resolve({ok:true,status:200,json:()=>Promise.resolve({"countries":{"mx":["Meksika","Mexiko"],"bz":["Belize","Belmopan"],"do":["Dominikan Respublikası","Santo-Dominqo"],"cu":["Kuba","Havana"],"gt":["Qvatemala","Qvatemala"],"pa":["Panama","Panama"],"cr":["Kosta-Rika","San-Xose"],"ht":["Haiti","Port-o-Prens"],"ca":["Kanada","Ottava"],"sv":["Salvador","San-Salvador"],"hn":["Honduras","Tequsiqalpa"],"ni":["Nikaraqua","Managua"],"us":["ABŞ","Vaşinqton"],"bs":["Baham adaları","Nassau"],"jm":["Yamayka","Kinqston"],"tt":["Trinidad və Tobaqo","Port-of-Spein"]},"questions":10,"skip":["bz","sv","bs","jm","tt"]})}).then(r=>{if(!r.ok)throw new Error('Oyun məlumatları yüklənmədi');return r.json()}).then(data=>{
  const D=data.countries,N=data.questions,SKIP=data.skip;
 const M={click:'Xəritədə tap',name:'Ölkəni tanı',cap:'Paytaxt'};
-let mode='click',list,i,score,wrong,lock;
+let mode='click',list,i,score,wrong,lock,T;
 const $=id=>document.getElementById(id),P=id=>[...document.querySelectorAll('path[data-id="'+id+'"]')];
 const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 $('tabs').innerHTML=Object.keys(M).map(k=>`<button data-m="${k}">${M[k]}</button>`).join('');
 $('tabs').onclick=e=>{if(e.target.dataset.m){mode=e.target.dataset.m;start()}};
-function clr(){document.querySelectorAll('path').forEach(p=>p.removeAttribute('class'))}
+function clr(){clearTimeout(T);document.querySelectorAll('#mc path').forEach(p=>p.classList.remove('t','ok','no'))}
 function start(){let ids=Object.keys(D);if(mode=='click')ids=ids.filter(x=>!SKIP.includes(x));list=sh(ids).slice(0,N);i=0;score=0;wrong=[];
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m==mode));
- $('mc').classList.toggle('click',mode=='click');$('rs').innerHTML='';next()}
+ $('mc').classList.toggle('click',mode=='click');$('rs').innerHTML='';$('mc').style.display='';scrollTo(0,0);next()}
 function next(){clr();lock=false;$('op').innerHTML='';if(i>=N)return end();
  const id=list[i];$('pr').textContent=`Sual ${i+1}/${N}`;$('sc').textContent=`Xal: ${score}`;
  if(mode=='click')$('q').textContent='Haradadır: '+D[id][0]+'?';
@@ -55,15 +59,15 @@ function next(){clr();lock=false;$('op').innerHTML='';if(i>=N)return end();
 function answer(ok,id,btn){if(lock)return;lock=true;if(ok)score++;else wrong.push(id);
  P(id).forEach(p=>{p.classList.remove('t');p.classList.add(ok?'ok':'no')});
  if(btn){btn.classList.add(ok?'ok':'no');const c=document.querySelector(`#op button[data-id="${id}"]`);if(c)c.classList.add('ok')}
- $('sc').textContent=`Xal: ${score}`;setTimeout(()=>{i++;next()},ok?700:1400)}
+ $('sc').textContent=`Xal: ${score}`;T=setTimeout(()=>{i++;next()},ok?700:1400)}
 $('mc').onclick=e=>{if(mode!='click'||lock)return;const hit=e.target.closest('path[data-id]');if(!hit)return;const g=hit.dataset.id,t=list[i];
  if(g==t)answer(true,t);else{P(g).forEach(p=>p.classList.add('no'));answer(false,t)}}
 $('op').onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;const t=list[i];
  if(b.dataset.id==t)answer(true,t,b);else{lock=true;wrong.push(t);b.classList.add('no');
-  P(t).forEach(p=>{p.classList.remove('t');p.classList.add('ok')});const c=document.querySelector(`#op button[data-id="${t}"]`);c.classList.add('ok');setTimeout(()=>{i++;next()},1400)}}
-function end(){clr();$('q').textContent='';$('pr').textContent='';$('sc').textContent='';
+  P(t).forEach(p=>{p.classList.remove('t');p.classList.add('ok')});const c=document.querySelector(`#op button[data-id="${t}"]`);c.classList.add('ok');T=setTimeout(()=>{i++;next()},1400)}}
+function end(){clr();$('q').textContent='Oyun bitdi';$('mc').style.display='none';scrollTo(0,0);$('pr').textContent='';$('sc').textContent='';
  const k=mode=='cap'?1:0;$('rs').innerHTML=`<div class="card res"><b>${score}/${N}</b><p>${score>=9?'Əla! Əsl coğrafiyaçısan 🌍':score>=6?'Yaxşıdır, davam et!':'Bir az da məşq lazımdır'}</p>`+
- (wrong.length?`<ul>${wrong.map(x=>`<li>${D[x][0]}${mode=='cap'?' — '+D[x][1]:''}</li>`).join('')}</ul>`:'')+`<button class="pri" onclick="start()">Yenidən oyna</button></div>`}
+ (wrong.length?`<ul>${wrong.map(x=>`<li>${D[x][0]}${mode=='cap'?' — '+D[x][1]:''}</li>`).join('')}</ul>`:'')+`<button class="pri" id="again">Yenidən oyna</button></div>`;$('again').onclick=start}
 start();
 }).catch(e=>console.error(e));
 </script><!-- cografiya.org ortaq menyu (kiçik üzən düymə) -->

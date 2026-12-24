@@ -71,7 +71,7 @@ fun HomeScreen(
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = (headerHeight - 16.dp).coerceAtLeast(0.dp), bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         if (st.results.isNotEmpty()) item { ProgressStrip(st) }
         if (unfinished != null) item {
@@ -102,7 +102,7 @@ fun HomeScreen(
             }
         }
         item {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp)) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 8.dp)) {
                 items(c.topics.take(12), key = { it.id }) { t ->
                     val p = st.readProgress[t.id] ?: 0f
                     ColorCard(
@@ -120,7 +120,7 @@ fun HomeScreen(
             }
         }
         item {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp)) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 8.dp)) {
                 items(Games.featured, key = { it.id }) { g ->
                     ColorCard(g.id, g.emoji, g.kind, g.title, g.meta, Modifier.width(200.dp)) { onOpenGame(g.id) }
                 }

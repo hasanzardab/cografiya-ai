@@ -4,6 +4,7 @@
            python3 tools/build_offline_games.py /yol/cografiyaorg-main /yol/node_modules
 """
 import os, re, shutil, subprocess, sys, tempfile
+from quiz_fix import patch_quiz
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'app', 'src', 'main', 'assets', 'games')
@@ -40,6 +41,9 @@ for page in PAGES:
             '<script>window.lucide&&lucide.createIcons()</script>' +
             # xəritə tapmacalarında böyütmə/sürüşdürmə (lib/mapzoom.js repoda saxlanılır)
             ('<script src="lib/mapzoom.js"></script>' if 'id="mc"' in body else '') + '</body></html>')
+    # ölkə tapmacaları (Azərbaycan rayon oyununun kodu fərqlidir)
+    if page.startswith('oyun-tapmaca-') and page != 'oyun-tapmaca-azerbaycan':
+        html = patch_quiz(html)
     with open(os.path.join(OUT, page + '.html'), 'w', encoding='utf-8') as f:
         f.write(html)
     print(page, len(html) // 1024, 'KB')
