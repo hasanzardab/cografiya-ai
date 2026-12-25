@@ -2,6 +2,7 @@ package az.cografiya.ai.ui.screens
 
 import android.annotation.SuppressLint
 import android.view.HapticFeedbackConstants
+import android.view.ViewGroup
 import android.util.Log
 import android.webkit.ConsoleMessage
 import android.webkit.JavascriptInterface
@@ -57,6 +58,8 @@ fun GameScreen(gameId: String, onBack: () -> Unit) {
             factory = { ctx ->
                 WebView(ctx).apply {
                     val view = this
+                    // WRAP_CONTENT olduqda WebView-da vh/% = 0 çıxır və sual qutusu əzilir
+                    layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
                     setBackgroundColor(bgArgb)
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true
