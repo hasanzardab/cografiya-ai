@@ -1,2 +1,0 @@
-Gradle wrapper (gradlew / gradle-wrapper.jar) bu arxivdə YOXDUR: workflow gradle/actions/setup-gradle ilə Gradle 8.9 qurur.
-Lokal Android Studio-da açanda wrapper avtomatik yaradılır; istəsəniz: `gradle wrapper --gradle-version 8.9` (bir dəfə) və yaranan faylları commit edin.
