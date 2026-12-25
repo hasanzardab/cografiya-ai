@@ -13,14 +13,14 @@ data class GameItem(
         page == "duzenlik-tapmaca" -> "🏜️"
         page == "dag-tapmaca" -> "⛰️"
         page == "oyun-carx" -> "🎡"
-        page == "oyun-milyoncu" -> "💰"
+        page.startsWith("oyun-milyoncu") -> "💰"
         page == "oyun-lovhe" -> "🎁"
         else -> "🗺️"
     }
     val meta: String get() = when {
         page == "duzenlik-tapmaca" -> "$count obyekt · internetsiz"
         page == "dag-tapmaca" -> "$count zirvə · internetsiz"
-        page == "oyun-milyoncu" || page == "oyun-lovhe" -> "$count sual · internetsiz"
+        page.startsWith("oyun-milyoncu") || page == "oyun-lovhe" -> "$count sual · internetsiz"
         else -> "internetsiz"
     }
 }
@@ -49,6 +49,7 @@ object Games {
     /** Saytdakı oyunlar (tools/build_offline_games.py ilə yaradılır). */
     val siteGames: List<GameItem> = listOf(
         site("oyun-milyoncu", "Coğrafiya Milyonçusu", "Quiz oyunları", 15),
+        site("oyun-milyoncu2", "Milyonçu 2: Atmosfer", "Quiz oyunları", 15),
         site("oyun-carx", "Test çarxı", "Təsadüfi"),
         site("oyun-lovhe", "Sual lövhəsi", "Quiz oyunları", 21),
         map("azerbaycan", "Azərbaycan rayonları"),
