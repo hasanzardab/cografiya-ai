@@ -191,13 +191,6 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                     vm,
                     onMistakes = { nav.navigate("mistakes") },
                     onOpenTopic = ::openTopic,
-                    onAllTopics = {
-                        nav.navigate("knowledge") {
-                            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
                     onOpenGame = { id -> nav.navigate("game/${Uri.encode(id)}") },
                     onAllGames = { nav.navigate("games") },
                     onSettings = { nav.navigate("settings") },
@@ -264,10 +257,10 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                     onRetry = { nav.navigate("run") { launchSingleTop = true } },
                     onMistakes = { nav.navigate("mistakes") },
                     onTests = {
+                        // saveState/restoreState olmaz: nəticə ekranı saxlanılıb dərhal geri qayıdırdı
                         nav.navigate("tests") {
-                            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                            popUpTo(nav.graph.findStartDestination().id)
                             launchSingleTop = true
-                            restoreState = true
                         }
                     },
                 )
