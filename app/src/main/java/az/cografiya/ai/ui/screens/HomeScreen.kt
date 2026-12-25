@@ -39,7 +39,7 @@ import androidx.compose.ui.platform.LocalDensity
 import az.cografiya.ai.logic.DailyQuestion
 import java.time.LocalTime
 import az.cografiya.ai.logic.Games
-import az.cografiya.ai.ui.components.ColorCard
+import az.cografiya.ai.ui.components.GameCarousel
 import az.cografiya.ai.ui.components.SectionTitle
 
 private val CardShape = RoundedCornerShape(24.dp)
@@ -49,7 +49,6 @@ fun HomeScreen(
     vm: AppViewModel,
     onMistakes: () -> Unit,
     onOpenTopic: (String) -> Unit,
-    onAllTopics: () -> Unit,
     onOpenGame: (String) -> Unit,
     onAllGames: () -> Unit,
     onSettings: () -> Unit,
@@ -94,24 +93,6 @@ fun HomeScreen(
                 Text(fact.text, color = Color.White, style = MaterialTheme.typography.bodyMedium)
             }
         }
-        // Mövzu kartları
-        item {
-            Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-                SectionTitle("Mövzular", Modifier.weight(1f))
-                Text("Hamısı", color = BlueA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable(onClick = onAllTopics))
-            }
-        }
-        item {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 8.dp)) {
-                items(c.topics.take(12), key = { it.id }) { t ->
-                    val p = st.readProgress[t.id] ?: 0f
-                    ColorCard(
-                        t.section, "📘", "${t.section}${if (t.grade.isNotBlank()) " · ${t.grade}" else ""}", t.title,
-                        "${t.readMin} dəq oxu" + if (p > 0f) " · ${(p * 100).toInt()}%" else "", Modifier.width(200.dp),
-                    ) { onOpenTopic(t.id) }
-                }
-            }
-        }
         // Oyunlar
         item {
             Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -119,13 +100,7 @@ fun HomeScreen(
                 Text("Hamısı", color = BlueA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable(onClick = onAllGames))
             }
         }
-        item {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 8.dp)) {
-                items(Games.featured, key = { it.id }) { g ->
-                    ColorCard(g.id, g.emoji, g.kind, g.title, g.meta, Modifier.width(200.dp)) { onOpenGame(g.id) }
-                }
-            }
-        }
+        item { GameCarousel(Games.featured, onOpenGame) }
         if (openMistakes > 0) {
             item {
                 Card(
