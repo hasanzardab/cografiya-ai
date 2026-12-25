@@ -33,6 +33,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
+import az.cografiya.ai.data.News
+import az.cografiya.ai.notify.NotifPrefs
+import android.content.Context
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material.icons.filled.Notifications
 import az.cografiya.ai.logic.DailyFact
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -52,7 +57,11 @@ fun HomeScreen(
     onOpenGame: (String) -> Unit,
     onAllGames: () -> Unit,
     onSettings: () -> Unit,
+    onNotifications: () -> Unit,
 ) {
+    val ctx = LocalContext.current
+    val showFact = remember { NotifPrefs.homeFact(ctx) }
+    LaunchedEffect(Unit) { News.refresh() }
     val st by vm.state.collectAsStateWithLifecycle()
     val content by vm.content.collectAsStateWithLifecycle()
     val c = content ?: return
@@ -77,22 +86,7 @@ fun HomeScreen(
             ContinueReading(c.topicById.getValue(unfinished.key), unfinished.value) { onOpenTopic(unfinished.key) }
         }
         if (question != null) item(key = "daily-question") { DailyQuestionCard(question) }
-        // Bilirsinizmi?
-        if (fact != null) item {
-            Column(
-                Modifier.padding(horizontal = 20.dp).fillMaxWidth().shadow(8.dp, CardShape, ambientColor = BlueA, spotColor = BlueA).clip(CardShape)
-                    .background(Brush.linearGradient(listOf(BlueA, BlueB))).padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Icon(Icons.Filled.Public, null, tint = Color.White, modifier = Modifier.size(18.dp))
-                    Text("Bilirsinizmi?", color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
-                    Spacer(Modifier.weight(1f))
-                    Text(DailyFact.label(), color = Color.White.copy(alpha = 0.8f), style = MaterialTheme.typography.labelSmall)
-                }
-                Text(fact.text, color = Color.White, style = MaterialTheme.typography.bodyMedium)
-            }
-        }
+        if (fact != null && showFact) item { FactCard(fact.text) }
         // Oyunlar
         item {
             Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -115,12 +109,34 @@ fun HomeScreen(
             }
         }
     }
-    Box(Modifier.onSizeChanged { headerPx = it.height }) { WaveHeader(first, onSettings) }
+    Box(Modifier.onSizeChanged { headerPx = it.height }) { WaveHeader(first, hasNews(ctx), onNotifications, onSettings) }
+    }
+}
+
+private fun hasNews(c: Context): Boolean {
+    val seen = NotifPrefs.seenNews(c)
+    return "fact:${DailyFact.today()}" !in seen || News.items.any { it.id !in seen }
+}
+
+@Composable
+internal fun FactCard(text: String) {
+    Column(
+        Modifier.padding(horizontal = 20.dp).fillMaxWidth().shadow(8.dp, CardShape, ambientColor = BlueA, spotColor = BlueA).clip(CardShape)
+            .background(Brush.linearGradient(listOf(BlueA, BlueB))).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(Icons.Filled.Public, null, tint = Color.White, modifier = Modifier.size(18.dp))
+            Text("Bilirsinizmi?", color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+            Spacer(Modifier.weight(1f))
+            Text(DailyFact.label(), color = Color.White.copy(alpha = 0.8f), style = MaterialTheme.typography.labelSmall)
+        }
+        Text(text, color = Color.White, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
 @Composable
-private fun WaveHeader(first: String, onSettings: () -> Unit) {
+private fun WaveHeader(first: String, hasNews: Boolean, onNotifications: () -> Unit, onSettings: () -> Unit) {
     val accent = MaterialTheme.colorScheme.tertiary
     Row(
         Modifier.fillMaxWidth()
@@ -150,6 +166,12 @@ private fun WaveHeader(first: String, onSettings: () -> Unit) {
             )
             val hello = when (LocalTime.now().hour) { in 5..11 -> "Sabahın xeyir"; in 12..17 -> "Günortan xeyir"; in 18..22 -> "Axşamın xeyir"; else -> "Gecən xeyrə" }
             Text(if (first.isEmpty()) "Coğrafiyanı kəşf etməyə başla" else "$hello, $first!", style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.85f))
+        }
+        Box(
+            Modifier.padding(end = 10.dp).size(48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.25f)).clickable(onClick = onNotifications),
+            contentAlignment = Alignment.Center,
+        ) {
+            BadgedBox(badge = { if (hasNews) Badge() }) { Icon(Icons.Filled.Notifications, "Bildirişlər", tint = Color.White) }
         }
         Box(
             Modifier.size(48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.25f)).clickable(onClick = onSettings),

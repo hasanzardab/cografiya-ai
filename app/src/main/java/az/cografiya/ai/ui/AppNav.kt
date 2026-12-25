@@ -177,7 +177,10 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                                 }
                             },
                             icon = { AnimatedTabIcon(t, i, route == t.route) },
-                            label = { Text(t.label, fontWeight = if (route == t.route) FontWeight.Bold else FontWeight.Medium) },
+                            label = {
+                                // Ad bir sətirdə qalsın («Ana səhifə» iki yerə bölünürdü)
+                                Text(t.label, style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, fontWeight = if (route == t.route) FontWeight.Bold else FontWeight.Medium)
+                            },
                             colors = NavigationBarItemDefaults.colors(indicatorColor = Color.Transparent),
                         )
                     }
@@ -194,7 +197,11 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                     onOpenGame = { id -> nav.navigate("game/${Uri.encode(id)}") },
                     onAllGames = { nav.navigate("games") },
                     onSettings = { nav.navigate("settings") },
+                    onNotifications = { nav.navigate("notifications") },
                 )
+            }
+            composable("notifications") {
+                az.cografiya.ai.ui.screens.NotificationsScreen(vm, onBack = { nav.popBackStack() }, onOpenGame = { id -> nav.navigate("game/${Uri.encode(id)}") })
             }
             composable("games") {
                 az.cografiya.ai.ui.screens.GamesScreen(onBack = { nav.popBackStack() }, onOpenGame = { id -> nav.navigate("game/${Uri.encode(id)}") })

@@ -9,6 +9,14 @@ object NotifPrefs {
     fun dailyFact(c: Context) = p(c).getBoolean("daily_fact", true)
     fun setDailyFact(c: Context, v: Boolean) = p(c).edit().putBoolean("daily_fact", v).apply()
 
+    /** «Bilirsinizmi?» bloku ana səhifədə də göstərilsin (ilkin halda yalnız bildirişlərdə). */
+    fun homeFact(c: Context) = p(c).getBoolean("home_fact", false)
+    fun setHomeFact(c: Context, v: Boolean) = p(c).edit().putBoolean("home_fact", v).apply()
+
+    /** Zəng bölməsində artıq baxılmış yeniliklər. */
+    fun seenNews(c: Context): Set<String> = p(c).getStringSet("seen_news", emptySet()).orEmpty().toSet()
+    fun setSeenNews(c: Context, v: Set<String>) = p(c).edit().putStringSet("seen_news", v).apply()
+
     fun updates(c: Context) = p(c).getBoolean("updates", true)
     fun setUpdates(c: Context, v: Boolean) = p(c).edit().putBoolean("updates", v).apply()
 

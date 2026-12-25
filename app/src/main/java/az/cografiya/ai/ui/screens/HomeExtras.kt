@@ -68,14 +68,14 @@ fun DailyQuestionCard(q: Question) {
     val colors = MaterialTheme.colorScheme
     Card(Side, shape = MaterialTheme.shapes.large, colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLowest)) {
         Column(Modifier.animateContentSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (picked >= 0) {
-                Row(Modifier.fillMaxWidth().clickable { expanded = !expanded }, verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (picked == q.answer) "✅ Günün sualı: düz cavab" else "❌ Günün sualı: səhv cavab",
-                        Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, maxLines = 1)
-                    Text(if (expanded) "▴" else "▾", color = colors.primary)
-                }
-            } else Text("Günün sualı", style = MaterialTheme.typography.labelLarge, color = colors.primary)
-            if (picked < 0 || expanded) {
+            Row(Modifier.fillMaxWidth().clickable { expanded = !expanded }, verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    when { picked < 0 -> "❓ Günün sualı: həll etmək üçün toxun"; picked == q.answer -> "✅ Günün sualı: düz cavab"; else -> "❌ Günün sualı: səhv cavab" },
+                    Modifier.weight(1f), style = MaterialTheme.typography.labelLarge,
+                )
+                Text(if (expanded) "▴" else "▾", color = colors.primary)
+            }
+            if (expanded) {
             Text(q.text, style = MaterialTheme.typography.titleMedium)
             q.options.forEachIndexed { i, option ->
                 val done = picked >= 0

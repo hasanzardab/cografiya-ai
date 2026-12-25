@@ -88,6 +88,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     // ---- Bildirişlər ----
     val ctx = LocalContext.current
     val content by vm.content.collectAsStateWithLifecycle()
+    var homeFact by remember { mutableStateOf(NotifPrefs.homeFact(ctx)) }
     var factOn by remember { mutableStateOf(NotifPrefs.dailyFact(ctx)) }
     var updOn by remember { mutableStateOf(NotifPrefs.updates(ctx)) }
     var canPost by remember { mutableStateOf(Notifier.canPost(ctx)) }
@@ -146,6 +147,13 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                     Switch(checked = factOn, onCheckedChange = {
                         factOn = it; NotifPrefs.setDailyFact(ctx, it); NotifScheduler.sync(ctx); if (it) needPermission()
                     })
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Ana səhifədə göstər", style = MaterialTheme.typography.titleSmall)
+                        Text("«Bilirsinizmi?» bloku", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(checked = homeFact, onCheckedChange = { homeFact = it; NotifPrefs.setHomeFact(ctx, it) })
                 }
                 if (BuildConfig.SELF_UPDATE) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
