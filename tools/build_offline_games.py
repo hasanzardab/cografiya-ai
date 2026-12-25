@@ -48,6 +48,12 @@ for page in PAGES:
         f.write(html)
     print(page, len(html) // 1024, 'KB')
 
+# Sual lövhəsi öz stilləri ilə müstəqil səhifədir: yalnız sayt keçidi və statistika çıxarılır
+html = re.sub(r'<a href="tools\.html#oyunlar">[^<]*</a>', '<span></span>', read('oyun-lovhe.html'))
+html = html.replace('<script src="js/game-stats.js" defer></script>', '')
+with open(os.path.join(OUT, 'oyun-lovhe.html'), 'w', encoding='utf-8') as f:
+    f.write(html)
+
 shutil.copy(os.path.join(MODULES, 'lucide', 'dist', 'umd', 'lucide.min.js'), os.path.join(OUT, 'lib', 'lucide.min.js'))
 for c in ['style.css', 'geoatlas-port.css']:
     shutil.copy(os.path.join(SITE, 'css', c), os.path.join(OUT, 'lib', c))
