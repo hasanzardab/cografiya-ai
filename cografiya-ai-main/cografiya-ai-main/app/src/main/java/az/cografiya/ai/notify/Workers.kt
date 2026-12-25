@@ -1,0 +1,85 @@
+package az.cografiya.ai.notify
+
+import android.content.Context
+import androidx.work.Constraints
+import androidx.work.CoroutineWorker
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.NetworkType
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.WorkerParameters
+import az.cografiya.ai.BuildConfig
+import az.cografiya.ai.data.AppJson
+import az.cografiya.ai.data.FactsFile
+import az.cografiya.ai.data.fetchUpdate
+import az.cografiya.ai.logic.DailyFact
+import java.time.Duration
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/** Hər gün Bakı vaxtı ilə təxminən 09:00-da «Günün faktı» bildirişi. */
+class DailyFactWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
+    override suspend fun doWork(): Result {
+        val c = applicationContext
+        if (!NotifPrefs.dailyFact(c)) return Result.success()
+        val today = DailyFact.today()
+        if (NotifPrefs.lastFactDay(c) == today.toString()) return Result.success()
+        val facts = withContext(Dispatchers.IO) {
+            runCatching {
+                c.assets.open("facts.json").bufferedReader(Charsets.UTF_8).use {
+                    AppJson.decodeFromString<FactsFile>(it.readText()).items
+                }
+            }.getOrDefault(emptyList())
+        }
+        val fact = DailyFact.pick(facts, today) ?: return Result.success()
+        if (Notifier.showDailyFact(c, fact, today)) NotifPrefs.setLastFactDay(c, today.toString())
+        return Result.success()
+    }
+}
+
+/** GitHub-da yeni versiya olub-olmadığını yoxlayır; hər yeniləmə üçün bir dəfə bildiriş göndərir. */
+class UpdateCheckWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
+    override suspend fun doWork(): Result {
+        val c = applicationContext
+        if (!NotifPrefs.updates(c)) return Result.success()
+        val u = fetchUpdate(BuildConfig.VERSION_CODE) ?: return Result.success()
+        if (u.code <= NotifPrefs.lastUpdateCode(c)) return Result.success()
+        if (Notifier.showUpdate(c, u)) NotifPrefs.setLastUpdateCode(c, u.code)
+        return Result.success()
+    }
+}
+
+object NotifScheduler {
+    private const val FACT = "daily_fact_work"
+    private const val UPDATE = "update_check_work"
+    private val BAKU = ZoneId.of("Asia/Baku")
+
+    private fun delayToNine(): Long {
+        val now = ZonedDateTime.now(BAKU)
+        var target = now.toLocalDate().atTime(9, 0).atZone(BAKU)
+        if (!target.isAfter(now)) target = target.plusDays(1)
+        return Duration.between(now, target).toMillis()
+    }
+
+    /** Açar vəziyyətinə görə işləri qurur və ya ləğv edir. Tətbiq açılanda və açar dəyişəndə çağırılır. */
+    fun sync(c: Context) {
+        Notifier.ensureChannels(c)
+        val wm = WorkManager.getInstance(c)
+        if (NotifPrefs.dailyFact(c)) {
+            val req = PeriodicWorkRequestBuilder<DailyFactWorker>(24, TimeUnit.HOURS)
+                .setInitialDelay(delayToNine(), TimeUnit.MILLISECONDS)
+                .build()
+            wm.enqueueUniquePeriodicWork(FACT, ExistingPeriodicWorkPolicy.KEEP, req)
+        } else wm.cancelUniqueWork(FACT)
+
+        if (BuildConfig.SELF_UPDATE && NotifPrefs.updates(c)) {
+            val req = PeriodicWorkRequestBuilder<UpdateCheckWorker>(12, TimeUnit.HOURS)
+                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                .build()
+            wm.enqueueUniquePeriodicWork(UPDATE, ExistingPeriodicWorkPolicy.KEEP, req)
+        } else wm.cancelUniqueWork(UPDATE)
+    }
+}

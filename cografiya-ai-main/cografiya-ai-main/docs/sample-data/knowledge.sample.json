@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "categories": [ { "id": "kosmos", "title": "Yer və Kosmos" }, { "id": "xerite", "title": "Xəritə və koordinat" } ],
+  "topics": [
+    {
+      "id": "saat-qurshaqlari", "title": "Saat qurşaqları", "section": "Yer və Kosmos", "category": "kosmos",
+      "grade": "6-cı sinif", "readMin": 3, "summary": "24 qurşaq, hər biri 15°.",
+      "blocks": [
+        { "type": "h", "text": "Əsas anlayışlar" },
+        { "type": "term", "term": "Saat qurşağı", "definition": "Eyni yerli vaxtdan istifadə edilən, eni 15° olan ərazi." },
+        { "type": "p", "text": "Yer **24 saat** ərzində bir dövr edir; 360° : 24 = **15°**." },
+        { "type": "list", "items": ["**Şərqə** getdikcə vaxt irəli düşür.", "**Qərbə** getdikcə vaxt geri qalır."] },
+        { "type": "table", "headers": ["Göstərici", "Qiymət"], "rows": [["Qurşaqların sayı", "24"], ["Bir qurşağın eni", "15°"]], "caption": "Xülasə" },
+        { "type": "image", "src": "https://img.cografiya.org/nümunə/sxem.jpg", "alt": "Sxem", "caption": "Sxem: saat qurşaqları" }
+      ]
+    }
+  ]
+}

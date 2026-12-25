@@ -51,11 +51,6 @@ for page in PAGES:
 # Sual lövhəsi öz stilləri ilə müstəqil səhifədir: yalnız sayt keçidi və statistika çıxarılır
 html = re.sub(r'<a href="tools\.html#oyunlar">[^<]*</a>', '<span></span>', read('oyun-lovhe.html'))
 html = html.replace('<script src="js/game-stats.js" defer></script>', '')
-html = html.replace('</style>', '''/* Sual pəncərəsi: böyük və vh-dan asılı olmayan ölçü */
-#ov{overflow:auto}#ov.on{display:flex}
-#card{width:min(900px,100%);min-height:max(260px,70vh);max-height:none;margin:auto;display:flex;flex-direction:column;justify-content:center}
-#qt{font-size:clamp(26px,6vw,48px);line-height:1.3}
-</style>''')
 with open(os.path.join(OUT, 'oyun-lovhe.html'), 'w', encoding='utf-8') as f:
     f.write(html)
 

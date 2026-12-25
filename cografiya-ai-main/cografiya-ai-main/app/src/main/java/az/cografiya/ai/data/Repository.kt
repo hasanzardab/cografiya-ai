@@ -1,0 +1,96 @@
+package az.cografiya.ai.data
+
+import android.content.Context
+import az.cografiya.ai.BuildConfig
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withContext
+
+/** Məzmun assets-dən oxunur; istifadəçi vəziyyəti SharedPreferences-də JSON kimi saxlanır (Room/KSP lazım deyil). */
+class AppRepository(private val context: Context) {
+    private val prefs = context.getSharedPreferences("cografiya_ai", Context.MODE_PRIVATE)
+
+    private val _state = MutableStateFlow(loadState())
+    val state: StateFlow<UserState> = _state.asStateFlow()
+
+    private val contentDir get() = File(context.filesDir, "content")
+
+    /** Yüklənmiş məzmun yalnız eyni APK versiyası üçün etibarlıdır; yeni APK gələndə assets-dəki daha təzə olur. */
+    private fun overrideValid() = prefs.getInt(KEY_BASE, -1) == BuildConfig.VERSION_CODE
+
+    private fun readBundled(name: String) =
+        context.assets.open(name).bufferedReader(Charsets.UTF_8).use { it.readText() }
+
+    private fun readDownloaded(name: String): String? =
+        File(contentDir, name).takeIf { overrideValid() && it.isFile }?.readText(Charsets.UTF_8)
+
+    private fun parse(read: (String) -> String?): Content {
+        val tests = AppJson.decodeFromString<TestsFile>(read("tests.json")!!).tests
+        val kb = AppJson.decodeFromString<KnowledgeFile>(read("knowledge.json")!!)
+        val facts = runCatching { AppJson.decodeFromString<FactsFile>(read("facts.json")!!).items }.getOrDefault(emptyList())
+        val maps = runCatching { AppJson.decodeFromString<MapsFile>(read("maps.json")!!).items }.getOrDefault(emptyList())
+        return Content(tests, kb.categories, kb.topics, facts, maps)
+    }
+
+    suspend fun loadContent(): Content = withContext(Dispatchers.IO) {
+        // Əvvəl yüklənmiş (yenilənmiş) məzmun; xətalı/yarımçıq olarsa APK-dakı məzmuna qayıdır.
+        runCatching { parse { readDownloaded(it) ?: readBundled(it) } }
+            .getOrElse { parse(::readBundled) }
+    }
+
+    /**
+     * GitHub-dan test, bilik, fakt və xəritə siyahısı fayllarını yükləyir.
+     * Əvvəl hamısını yoxlayır (parse), yalnız sonra diskə yazır — yarımçıq yükləmə mövcud məzmunu pozmur.
+     * Nəticə: true = məzmun dəyişdi, false = artıq aktual idi. İnternet/server xətasında Result.failure.
+     */
+    suspend fun syncContent(): Result<Boolean> = withContext(Dispatchers.IO) {
+        runCatching {
+            val fresh = FILES.associateWith { download(it) }
+            parse { fresh[it] } // yararsız JSON olarsa burada istisna atılır, heç nə yazılmır
+            val changed = FILES.any { fresh[it] != (readDownloaded(it) ?: readBundled(it)) }
+            if (changed) {
+                contentDir.mkdirs()
+                FILES.forEach { name ->
+                    val tmp = File(contentDir, "$name.tmp")
+                    tmp.writeText(fresh.getValue(name), Charsets.UTF_8)
+                    val dst = File(contentDir, name)
+                    if (!tmp.renameTo(dst)) { tmp.copyTo(dst, overwrite = true); tmp.delete() }
+                }
+                prefs.edit().putInt(KEY_BASE, BuildConfig.VERSION_CODE).apply()
+            }
+            changed
+        }
+    }
+
+    private fun download(name: String): String {
+        val c = URL("$RAW_BASE/$name").openConnection() as HttpURLConnection
+        try {
+            c.connectTimeout = 8000
+            c.readTimeout = 15000
+            check(c.responseCode == 200) { "HTTP ${c.responseCode}: $name" }
+            return c.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+        } finally { c.disconnect() }
+    }
+
+    fun update(transform: (UserState) -> UserState) {
+        _state.update(transform)
+        runCatching { prefs.edit().putString(KEY, AppJson.encodeToString(UserState.serializer(), _state.value)).apply() }
+    }
+
+    private fun loadState(): UserState = runCatching {
+        prefs.getString(KEY, null)?.let { AppJson.decodeFromString(UserState.serializer(), it) }
+    }.getOrNull() ?: UserState()
+
+    private companion object {
+        const val KEY = "user_state_v1"
+        const val KEY_BASE = "content_base_code"
+        const val RAW_BASE = "https://raw.githubusercontent.com/hasanzardab/cografiya-ai/main/app/src/main/assets"
+        val FILES = listOf("tests.json", "knowledge.json", "facts.json", "maps.json")
+    }
+}

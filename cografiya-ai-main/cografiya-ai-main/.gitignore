@@ -1,0 +1,10 @@
+node_modules/
+android/
+.DS_Store
+# Release imzası: heç vaxt commit etməyin və itirməyin
+release.keystore
+*.jks
+keystore.properties
+local.properties
+.gradle/
+build/
