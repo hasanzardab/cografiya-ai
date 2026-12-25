@@ -9,7 +9,7 @@
       "title": "Coğrafi mövqe və sərhədlər",
       "level": "Asan",
       "desc": "Azərbaycanın coğrafi mövqeyi, qonşu ölkələri, əsas şəhərləri və inzibati bölgüsü üzrə əsas anlayışlar.",
-      "passScore": 6,
+      "passScore": 5,
       "timeSec": 0,
       "questions": [
         {
@@ -65,32 +65,6 @@
           "points": 1
         },
         {
-          "id": "ksq_q5",
-          "text": "cografiya.org-un xəritəsində Azərbaycanın neçə inzibati ərazisi (rayon və şəhər) qeyd olunub?",
-          "options": [
-            "51",
-            "66",
-            "77",
-            "82"
-          ],
-          "answer": 2,
-          "topic": "xerite",
-          "points": 1
-        },
-        {
-          "id": "ksq_q6",
-          "text": "Azərbaycanın əhaliyə görə ikinci böyük şəhəri hansıdır?",
-          "options": [
-            "Sumqayıt",
-            "Gəncə",
-            "Mingəçevir",
-            "Naxçıvan şəhəri"
-          ],
-          "answer": 0,
-          "topic": "azerbaycan",
-          "points": 1
-        },
-        {
           "id": "ksq_q7",
           "text": "Şəki şəhəri hansı iqtisadi rayona daxildir?",
           "options": [
@@ -125,7 +99,7 @@
       "title": "Coğrafiya müəllimliyi üzrə sınaq",
       "level": "Peşəkar",
       "desc": "Xəritə-sxem, diaqram və hesablama tipli tapşırıqlarla real imtahan formatına yaxın peşəkar sınaq.",
-      "passScore": 28,
+      "passScore": 27,
       "timeSec": 3600,
       "questions": [
         {
@@ -230,7 +204,7 @@
         },
         {
           "id": "miq_q7",
-          "text": "Ərazisi üç yarımkürədə yerləşən hansı ölkələrin xəritələrinin silindirik proyeksiyada tərtib edilməsi daha məqsədəuyğundur?\n1. Qabon\n2. Keniya\n3. Nigeriya\n4. Kolumbiya\n6. P.Y.Qvineya",
+          "text": "Ərazisi üç yarımkürədə yerləşən hansı ölkələrin xəritələrinin silindirik proyeksiyada tərtib edilməsi daha məqsədəuyğundur?\n1. Qabon\n2. Keniya\n3. Nigeriya\n4. Kolumbiya\n5. P.Y.Qvineya",
           "options": [
             "1, 4",
             "1, 2, 5",
@@ -238,22 +212,8 @@
             "2, 3, 4",
             "1, 2, 4"
           ],
-          "answer": 0,
+          "answer": 4,
           "topic": "xerite",
-          "points": 1
-        },
-        {
-          "id": "miq_q8",
-          "text": "Kiçik Qafqaz tektonik zonasında yerləşən mineral bulaqları müəyyən edin:\n1. Donuzütən\n2. Şirlan\n3. Şıx\n4. Xaşı\n5. Aşağı Ağköprü\n6. Cimi",
-          "options": [
-            "1, 3, 4",
-            "2, 3, 5",
-            "2, 4, 6",
-            "1, 5, 6",
-            "1, 2, 3"
-          ],
-          "answer": 1,
-          "topic": "litosfer",
           "points": 1
         },
         {
@@ -280,7 +240,7 @@
             "2, 4, 6",
             "3, 4, 5"
           ],
-          "answer": 2,
+          "answer": 0,
           "topic": "atmosfer",
           "points": 1
         },
@@ -331,16 +291,16 @@
           "points": 1
         },
         {
-         "id": "miq_q14",
-  "text": "Xəritə-sxemdə verilmiş iqtisadi rayona (Qarabağ) aid olan inzibati rayonların ümumi xüsusiyyətlərini müəyyən edin:\n1. Kürün sağ sahilində yerləşirlər, hamısında pambıqçılıq inkişaf etmişdir\n2. Arazın sol sahilində yerləşirlər, payızlıq buğda əkin sahələri var\n3. Eyni iqtisadi rayona aiddirlər\n4. Həm suvarma, həm də dəmyə əkinçiliyi inkişaf etmişdir\n5. Tamamilə 2020-ci il Vətən müharibəsi zamanı işğaldan azad ediliblər",
-  "options": [
-    "2, 3, 5",
-    "1, 3, 5",
-    "1, 2, 3",
-    "1, 4, 5",
-    "2, 3, 4"
-  ],
-  "answer": 4,
+          "id": "miq_q14",
+          "text": "Xəritə-sxemdə verilmiş iqtisadi rayona (Qarabağ) aid olan inzibati rayonların ümumi xüsusiyyətlərini müəyyən edin:\n1. Kürün sağ sahilində yerləşirlər, hamısında pambıqçılıq inkişaf etmişdir\n2. Arazın sol sahilində yerləşirlər, payızlıq buğda əkin sahələri var\n3. Eyni iqtisadi rayona aiddirlər\n4. Həm suvarma, həm də dəmyə əkinçiliyi inkişaf etmişdir\n5. Tamamilə 2020-ci il Vətən müharibəsi zamanı işğaldan azad ediliblər",
+          "options": [
+            "2, 3, 5",
+            "1, 3, 5",
+            "1, 2, 3",
+            "1, 4, 5",
+            "2, 3, 4"
+          ],
+          "answer": 4,
           "topic": "xerite",
           "figure": {
             "type": "image",
@@ -402,7 +362,7 @@
             "2 rəqəmi ilə göstərilən ölkə ALADİ təşkilatının üzvüdür və bu ölkənin ərazisində Ukayali və Maranyon çayları yerləşir",
             "3 rəqəmi ilə göstərilən ölkə Fransanın asılı ərazisidir",
             "4 rəqəmi ilə göstərilən ölkədə formalaşan təbii zonalardan hər hansı biri Korsika adasında rast gəlir",
-            "Yerin xəyali oxunun orbit müstəvisinə meylliyi 55° meyilli olsaydı 5 rəqəmi ilə göstərilən ölkədə Günəş zenitdə olardı"
+            "Yerin xəyali oxu orbit müstəvisinə 55° meylli olsaydı 5 rəqəmi ilə göstərilən ölkədə Günəş zenitdə olardı"
           ],
           "answer": 2,
           "topic": "umumi",
@@ -469,7 +429,7 @@
             "3, 4, 6"
           ],
           "answer": 0,
-          "topic": "kosmos",
+          "topic": "azerbaycan",
           "points": 1
         },
         {
@@ -551,20 +511,6 @@
           "points": 1
         },
         {
-          "id": "miq_q28",
-          "text": "Doğru fikirləri müəyyən edin:\n1. Qayalı dağlar və Sixote-Alin dağları Meksika yaylası ilə eyni dağəmələgəlmə mərhələsində yaranmışdır\n2. Xəzər dənizinin sahillərinin mütləq hündürlüyü Eyr gölünün sahillərinin mütləq hündürlüyündən daha çoxdur\n3. Kamçatkada və Yeni Zelandiyanın cənubunda mülayim-dəniz iqlim tipi yayılmışdır\n4. Ölkəmizdə yalnız Kiçik Qafqaz tektonik zonasında landşaft inversiyası müşahidə edilir\n5. Yeraltı sular və bataqlıqlardan qidalanan çayların su sərfi il ərzində kəskin şəkildə dəyişir\n6. Gədəbəy və Yardımlı rayonlarında yura dövrünün çöküntülərinə rast gəlinir",
-          "options": [
-            "1, 2, 6",
-            "2, 4, 5",
-            "1, 3, 4",
-            "1, 5, 6",
-            "2, 3, 4"
-          ],
-          "answer": 0,
-          "topic": "litosfer",
-          "points": 1
-        },
-        {
           "id": "miq_q29",
           "text": "Cədvələ əsasən uyğunluğu müəyyən edin:",
           "options": [
@@ -621,7 +567,7 @@
             "1, 4, 6"
           ],
           "answer": 0,
-          "topic": "kosmos",
+          "topic": "azerbaycan",
           "points": 1
         },
         {
@@ -685,7 +631,7 @@
             "I – 6, II – 4, III – 1"
           ],
           "answer": 0,
-          "topic": "kosmos",
+          "topic": "umumi",
           "points": 1
         },
         {
@@ -713,7 +659,7 @@
             "1-e, 2-b, 3-a, 4-c, 5-d"
           ],
           "answer": 2,
-          "topic": "kosmos",
+          "topic": "umumi",
           "figure": {
             "type": "image",
             "src": "https://img.cografiya.org/miq1/sual38.png"
@@ -756,8 +702,8 @@
       "code": "MİQ 2",
       "title": "Coğrafiya müəllimliyi üzrə sınaq 2",
       "level": "Peşəkar",
-      "desc": "Xəritə-sxem, diaqram və hesablama tipli 22 tapşırıq.",
-      "passScore": 15,
+      "desc": "Xəritə-sxem, diaqram və hesablama tipli 19 tapşırıq.",
+      "passScore": 13,
       "timeSec": 1980,
       "questions": [
         {
@@ -804,24 +750,6 @@
           ],
           "answer": 0,
           "topic": "ehali",
-          "points": 1
-        },
-        {
-          "id": "miq2_q34",
-          "text": "Xəritə-sxemdə 1 və 2 rəqəmləri ilə göstərilmiş inzibati rayonların oxşar xüsusiyyətlərini müəyyən edin.\n1. Kiçik Qafqaz tektonik qalxma zonasında yerləşir.\n2. Dağ-kserofit bitkiləri geniş yayılmışdır.\n3. Metallurgiya sənayesinin inkişafı üçün lazım olan xammallar var.\n4. Ərazisindən keçən çaylar, əsasən, yeraltı sularla qidalanır.\n5. Ərazisində dağlıq relyef üstünlük təşkil edir.\n6. Çayları Xəzər dənizi hövzəsinə aiddir.",
-          "options": [
-            "2, 4, 6",
-            "1, 2, 5",
-            "1, 5, 6",
-            "1, 2, 4",
-            "3, 4, 5"
-          ],
-          "answer": 2,
-          "topic": "azerbaycan",
-          "figure": {
-            "type": "image",
-            "src": "https://raw.githubusercontent.com/hasanzardab/cografiya-ai/main/app/src/main/assets/figures/miq2/s34.png"
-          },
           "points": 1
         },
         {
@@ -890,7 +818,7 @@
         },
         {
           "id": "miq2_q39",
-          "text": "A və B nöqtələri arasındakı ən qısa məsafə miqyası 1:32 500 000 olan xəritədə 16 sm-dir. Bu xəritədə məsafənin neçə kilometr təhrif olunduğunu hesablayın.",
+          "text": "A və B nöqtələri arasında 40° paralel üzrə məsafə miqyası 1:32 500 000 olan xəritədə 16 sm-dir. Bu xəritədə məsafənin neçə kilometr təhrif olunduğunu hesablayın.",
           "options": [
             "124",
             "86",
@@ -939,24 +867,6 @@
           "points": 1
         },
         {
-          "id": "miq2_q42",
-          "text": "Sxemə əsasən doğru olanları müəyyən edin.",
-          "options": [
-            "2, 4, 6",
-            "3, 4, 5",
-            "2, 3, 5",
-            "1, 3, 5",
-            "1, 2, 6"
-          ],
-          "answer": 4,
-          "topic": "azerbaycan",
-          "figure": {
-            "type": "image",
-            "src": "https://raw.githubusercontent.com/hasanzardab/cografiya-ai/main/app/src/main/assets/figures/miq2/s42.png"
-          },
-          "points": 1
-        },
-        {
           "id": "miq2_q43",
           "text": "Uyğunluğu müəyyən edin.\n1. Tundra\n2. Codyarpaqlı həmişəyaşıl meşələr və kolluqlar\n3. Rütubətli ekvatorial meşələr\na. Yalnız şimal yarımkürəsi üçün xarakterikdir.\nb. Buxarlanma qabiliyyəti ilboyu yüksək olur.\nc. Avstraliyanın cənub-qərbində yayılmışdır.\nd. Əsas iqlim qurşağı daxilində yaranır.\ne. Qışda mülayim hava kütlələri hakimdir.",
           "options": [
@@ -968,24 +878,6 @@
           ],
           "answer": 3,
           "topic": "atmosfer",
-          "points": 1
-        },
-        {
-          "id": "miq2_q44",
-          "text": "İqlim diaqramının aid olduğu iqlim yarımtipinin yayıldığı fiziki-coğrafi rayonlar:\n1. Lənkəran\n2. Qanıx-Əyriçay\n3. Qarabağ\n4. Şamaxı\n5. Qazax-Qarabağ\n6. Samur-Dəvəçi",
-          "options": [
-            "1, 2, 3",
-            "1, 5, 6",
-            "1, 3, 4",
-            "2, 4, 6",
-            "4, 5, 6"
-          ],
-          "answer": 2,
-          "topic": "azerbaycan",
-          "figure": {
-            "type": "image",
-            "src": "https://raw.githubusercontent.com/hasanzardab/cografiya-ai/main/app/src/main/assets/figures/miq2/s44.png"
-          },
           "points": 1
         },
         {
@@ -1185,7 +1077,7 @@
             "Mezozoy",
             "Kaynozoy"
           ],
-          "answer": 2,
+          "answer": 3,
           "topic": "litosfer",
           "explanation": "Pangeyanın parçalanması Mezozoy erasında başlamış, materiklərin müasir görünüşü sonradan formalaşmışdır.",
           "points": 1
@@ -1444,12 +1336,12 @@
           "text": "Zəlzələnin Yer səthində ən güclü hiss edildiyi nöqtə necə adlanır?",
           "options": [
             "Hiposentr",
-            "Episentr",
             "Krater",
+            "Episentr",
             "Nüvə",
             "Vulkan konusu"
           ],
-          "answer": 1,
+          "answer": 2,
           "topic": "litosfer",
           "explanation": "Episentr — hiposentrin (zəlzələ ocağının) üstündə, Yer səthində yerləşən nöqtədir.",
           "points": 1
@@ -1473,13 +1365,13 @@
           "id": "lit3_q3",
           "text": "Vulkan kraterindən Yer səthinə çıxan maqma necə adlanır?",
           "options": [
-            "Lava",
             "Maqmatik süxur",
             "Episentr",
             "Kül",
+            "Lava",
             "Hiposentr"
           ],
-          "answer": 0,
+          "answer": 3,
           "topic": "litosfer",
           "explanation": "Maqma Yer səthinə çıxdıqda lava adlanır.",
           "points": 1
@@ -1488,13 +1380,13 @@
           "id": "lit3_q4",
           "text": "Vulkan konusunun zirvəsindəki qıfşəkilli çökəklik necə adlanır?",
           "options": [
-            "Krater",
             "Episentr",
+            "Krater",
             "Hiposentr",
             "Lava",
             "Delta"
           ],
-          "answer": 0,
+          "answer": 1,
           "topic": "litosfer",
           "explanation": "Krater vulkan kanalının yer səthindəki ağzıdır.",
           "points": 1
@@ -1503,13 +1395,13 @@
           "id": "lit3_q5",
           "text": "Şimal yarımkürəsində yerləşən vulkanlar hansı sırada verilmişdir?",
           "options": [
-            "Fudziyama, Hekla, Etna",
             "Kilimancaro, Krakatau, Erebus",
             "Kotopaxi, Kilimancaro, Krakatau",
             "Kotopaxi, Erebus, Krakatau",
-            "Vezuvi, Kilimancaro, Kotopaxi"
+            "Vezuvi, Kilimancaro, Kotopaxi",
+            "Fudziyama, Hekla, Etna"
           ],
-          "answer": 0,
+          "answer": 4,
           "topic": "litosfer",
           "explanation": "Fudziyama (Yaponiya), Hekla (İslandiya) və Etna (İtaliya) Şimal yarımkürəsindədir.",
           "points": 1
@@ -1533,13 +1425,13 @@
           "id": "lit3_q7",
           "text": "Qədim platformaların əsas əlaməti hansıdır?",
           "options": [
-            "Kristallik bünövrənin üzərində çökmə süxur örtüyünün olması",
             "Güclü vulkanizm",
             "Yüksək seysmiklik",
+            "Kristallik bünövrənin üzərində çökmə süxur örtüyünün olması",
             "Intensiv dağəmələgəlmə",
             "Dərin okean çökəklikləri"
           ],
-          "answer": 0,
+          "answer": 2,
           "topic": "litosfer",
           "explanation": "Platformalar kristallik bünövrə və onu örtən çökmə süxurlardan ibarətdir, tektonik cəhətdən sakitdir.",
           "points": 1
@@ -1548,13 +1440,13 @@
           "id": "lit3_q8",
           "text": "Qədim platformaların qalxan sahələrində hansı faydalı qazıntılar daha çoxdur?",
           "options": [
-            "Maqmatik və metamorfik mənşəli filiz yataqları",
             "Neft və təbii qaz",
             "Daş duz",
             "Torf",
-            "Daş kömür"
+            "Daş kömür",
+            "Maqmatik və metamorfik mənşəli filiz yataqları"
           ],
-          "answer": 0,
+          "answer": 4,
           "topic": "litosfer",
           "explanation": "Qalxanlarda kristallik bünövrə səthə yaxın olduğundan filiz yataqları çoxdur.",
           "points": 1
@@ -1563,13 +1455,13 @@
           "id": "lit3_q9",
           "text": "Geosinklinal nədir?",
           "options": [
-            "Yer qabığının hərəkətli, güclü çökən və sonra qırışıqlığa uğrayan sahəsi",
             "Qədim sabit platforma sahəsi",
+            "Yer qabığının hərəkətli, güclü çökən və sonra qırışıqlığa uğrayan sahəsi",
             "Okean dibinin düzənlik hissəsi",
             "Vulkan konusunun zirvəsi",
             "Çayın delta sahəsi"
           ],
-          "answer": 0,
+          "answer": 1,
           "topic": "litosfer",
           "explanation": "Geosinklinallar hərəkətli sahələrdir, sonradan qırışıqlığa uğrayıb dağlıq ərazilərə çevrilir.",
           "points": 1
@@ -1578,13 +1470,13 @@
           "id": "lit3_q10",
           "text": "Materik və okean tipli litosfer tavaları toqquşduqda adətən nə baş verir?",
           "options": [
-            "Okean tavası materik tavasının altına dalır",
             "İki tava bir-birindən uzaqlaşır",
             "Tavalar tamamilə yox olur",
             "Okean tavası materik üzərinə qalxır",
+            "Okean tavası materik tavasının altına dalır",
             "Heç bir dəyişiklik olmur"
           ],
-          "answer": 0,
+          "answer": 3,
           "topic": "litosfer",
           "explanation": "Daha ağır okean tavası materik tavasının altına dalır; nəticədə dərin okean çökəkliyi və vulkanlı dağ silsiləsi yaranır.",
           "points": 1
@@ -1738,7 +1630,7 @@
       "questions": [
         {
           "id": "ksq7-1_q1",
-          "text": "Uyğunluğu müəyyən edin:\nI. Yeni Dünyadan gətirilənlər\nII. Köhnə Dünyadan aparılanlar\n1. Kinə, 2. Malyariya, 3. Paxla, 4. Banan, 5. Bibər, 6. Arı",
+          "text": "Uyğunluğu müəyyən edin:\nI. Yeni Dünyadan gətirilənlər\nII. Köhnə Dünyadan aparılanlar\n1. Kinə, 2. Malyariya, 3. Lobya, 4. Banan, 5. Bibər, 6. Arı",
           "options": [
             "I – 1, 4, 6; II – 2, 3, 5",
             "I – 1, 3, 5; II – 2, 4, 6",
@@ -2207,7 +2099,7 @@
       "questions": [
         {
           "id": "ksq7-2-v2_q1",
-          "text": "Avrasiyanın şimal ucqar nöqtəsi 72° şm.e.-dədir. Şimal qütbünə qədər məsafə:",
+          "text": "Avrasiyada 72° şm.e.-də yerləşən məntəqədən Şimal qütbünə qədər məsafə:",
           "options": [
             "7992 km",
             "1998 km",
@@ -2282,23 +2174,6 @@
           "answer": 0,
           "topic": "umumi",
           "points": 10
-        },
-        {
-          "id": "ksq7-2-v2_q7",
-          "text": "Sxemdə A və B nöqtələri arasında dərəcə və məsafə fərqi:",
-          "options": [
-            "50°; 5550 km",
-            "20°; 2220 km",
-            "10°; 1110 km",
-            "30°; 3330 km"
-          ],
-          "answer": 3,
-          "topic": "umumi",
-          "points": 10,
-          "figure": {
-            "type": "image",
-            "src": "file:///android_asset/figures/ksq/g7k2_ab.png"
-          }
         },
         {
           "id": "ksq7-2-v2_q8",
@@ -2725,7 +2600,7 @@
         },
         {
           "id": "ksq7-6_q7",
-          "text": "Ən dərin (1620 m) şirinsulu göl:",
+          "text": "Ən dərin (1642 m) şirinsulu göl:",
           "options": [
             "Tanqanika",
             "Ladoqa",
@@ -3331,7 +3206,7 @@
         },
         {
           "id": "ksq9-6_q5",
-          "text": "Ölkədə əmək ehtiyatları 5,6 mln nəfər, işləməkdən yayınanlar 0,4 mln nəfərdir. İşsizlər işləməkdən yayınan əhalidən 1,5 dəfə çox, ümumi əhali 10 mln nəfər olarsa, hər 100 nəfər iqtisadi cəhətdən fəal işçi neçə nəfər uşaq və təqaüd yaşlı əhalini təmin edir?",
+          "text": "Ölkədə əmək ehtiyatları 5,6 mln nəfər, işləməkdən yayınanlar 0,4 mln nəfərdir. İşsizlər işləməkdən yayınan əhalidən 1,5 dəfə çox, ümumi əhali 10 mln nəfər olarsa, hər 100 nəfər işləyən neçə nəfər uşaq və təqaüd yaşlı əhalini təmin edir?",
           "options": [
             "44",
             "79",
@@ -3360,11 +3235,11 @@
           "id": "ksq9-6_q7",
           "text": "2011-ci ildə ölkə əhalisi 20 mln, orta illik artım isə 1000 nəfərə 8 nəfər olmuşdur. Artım sürəti saxlanarsa, 2016-cı ildə ölkə əhalisinin sayını min nəfərlə müəyyən edin:",
           "options": [
-            "15500000",
+            "20400",
             "20800",
-            "21500000",
+            "21000",
             "21500",
-            "20800000"
+            "22000"
           ],
           "answer": 1,
           "topic": "umumi",
@@ -3572,7 +3447,7 @@
         },
         {
           "id": "ksq9-4a_q3",
-          "text": "Hansı təbii zona bütün materiklərdə mövcuddur?",
+          "text": "Hansı təbii zona Antarktidadan başqa bütün materiklərdə mövcuddur?",
           "options": [
             "Səhra və yarımsəhralar",
             "Ekvatorial meşələr",
@@ -3593,19 +3468,6 @@
             "Avstraliya"
           ],
           "answer": 1,
-          "topic": "umumi",
-          "points": 10
-        },
-        {
-          "id": "ksq9-4a_q5",
-          "text": "Aysberqin sudan üstdəki hissəsi 34 m-dir, 2/3 hissəsi isə suyun altındadır. Ümumi qalınlığını tapın.",
-          "options": [
-            "102 m",
-            "34 m",
-            "85 m",
-            "17 m"
-          ],
-          "answer": 0,
           "topic": "umumi",
           "points": 10
         },
