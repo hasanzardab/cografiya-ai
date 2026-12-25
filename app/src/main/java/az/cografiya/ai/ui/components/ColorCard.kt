@@ -24,6 +24,11 @@ private val PALETTE = listOf(
     0xFF6D28D9 to 0xFF4C1D95, 0xFF0369A1 to 0xFF0C4A6E, 0xFF15803D to 0xFF14532D, 0xFFBE185D to 0xFF831843,
 )
 
+internal fun cardGradient(seed: String): List<Color> {
+    val (from, to) = PALETTE[Math.floorMod(seed.hashCode(), PALETTE.size)]
+    return listOf(Color(from), Color(to))
+}
+
 /** Saytdakı kimi rəngli gradient kart. Rəng [seed] açarından seçilir, ona görə hər dəfə eyni qalır. */
 @Composable
 fun ColorCard(
