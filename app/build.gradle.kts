@@ -33,6 +33,9 @@ android {
             ?: System.getenv("AI_ENDPOINT")?.takeIf { it.isNotBlank() }
             ?: "https://rhdfijmephdocxksfsix.supabase.co/functions/v1/cografiya-ai"
         buildConfigField("String", "AI_ENDPOINT", "\"$endpoint\"")
+
+        // AI çat: yaş məhdudiyyəti məsələsi həll olunana qədər söndürülüb. Yandırmaq üçün "true" yazın.
+        buildConfigField("boolean", "AI_CHAT_ENABLED", "false")
     }
 
     signingConfigs {

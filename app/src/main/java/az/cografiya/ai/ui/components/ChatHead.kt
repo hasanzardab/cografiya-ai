@@ -32,6 +32,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import az.cografiya.ai.BuildConfig
 import az.cografiya.ai.data.Chat
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
@@ -60,6 +61,7 @@ private fun ChatIcon(modifier: Modifier) {
 /** Messenger kimi üzən qabarcıq: barmaqla daşınır, kənara yapışır, aşağıdakı ✕ üzərinə atılanda gizlənir. */
 @Composable
 fun ChatHead() {
+    if (!BuildConfig.AI_CHAT_ENABLED) return
     val ctx = LocalContext.current
     LaunchedEffect(Unit) { Chat.load(ctx) }
     if (!Chat.enabled) return

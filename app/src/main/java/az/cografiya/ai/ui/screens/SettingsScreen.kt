@@ -137,12 +137,14 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 Slider(value = st.fontScale, onValueChange = { vm.setFontScale(it) }, valueRange = 0.8f..1.6f)
             }
         }
-        item {
-            Panel("Çat köməkçisi", "💬", "Coğrafiya AI qabarcığı") {
-                LaunchedEffect(Unit) { az.cografiya.ai.data.Chat.load(ctx) }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Çat düyməsini göstər", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-                    Switch(checked = az.cografiya.ai.data.Chat.enabled, onCheckedChange = { az.cografiya.ai.data.Chat.enable(ctx, it) })
+        if (BuildConfig.AI_CHAT_ENABLED) {
+            item {
+                Panel("Çat köməkçisi", "💬", "Coğrafiya AI qabarcığı") {
+                    LaunchedEffect(Unit) { az.cografiya.ai.data.Chat.load(ctx) }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("Çat düyməsini göstər", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+                        Switch(checked = az.cografiya.ai.data.Chat.enabled, onCheckedChange = { az.cografiya.ai.data.Chat.enable(ctx, it) })
+                    }
                 }
             }
         }
