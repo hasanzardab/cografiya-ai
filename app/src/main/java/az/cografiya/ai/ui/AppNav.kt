@@ -285,5 +285,9 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
     }
     }
     }
+    // Test, yarış, oyun və xəritə zamanı çat gizlənir
+    if (route != "run" && route?.startsWith("yaris") != true && route?.startsWith("game/") != true && route?.startsWith("map/") != true) {
+        az.cografiya.ai.ui.components.ChatHead()
+    }
     }
 }

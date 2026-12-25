@@ -138,6 +138,15 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             }
         }
         item {
+            Panel("Çat köməkçisi", "💬", "Coğrafiya AI qabarcığı") {
+                LaunchedEffect(Unit) { az.cografiya.ai.data.Chat.load(ctx) }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Çat düyməsini göstər", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+                    Switch(checked = az.cografiya.ai.data.Chat.enabled, onCheckedChange = { az.cografiya.ai.data.Chat.enable(ctx, it) })
+                }
+            }
+        }
+        item {
             Panel("Bildirişlər", "🔔", "Gündəlik məlumat və yeniləmə xəbəri") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
