@@ -17,6 +17,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.ui.components.SlimCard
 import az.cografiya.ai.AppViewModel
+import az.cografiya.ai.ui.components.GeoArt
+import az.cografiya.ai.ui.components.TileData
+import az.cografiya.ai.ui.components.TileRow
 import az.cografiya.ai.data.Topic
 import az.cografiya.ai.ui.components.ColorCard
 import az.cografiya.ai.logic.KnowledgeGroups
@@ -61,12 +64,28 @@ fun KnowledgeScreen(vm: AppViewModel, onOpen: (String) -> Unit, onOpenGroup: (St
             items(found, key = { it.id }) { t -> TopicCard(t, st.readProgress[t.id] ?: 0f, onClick = { onOpen(t.id) }) }
             if (found.isEmpty()) item { Text("Heç nə tapılmadı.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
         } else {
-            items(groups, key = { it.key }) { g ->
-                val n = KnowledgeGroups.topicsIn(c.topics, g.key).size
-                SlimCard(g.key, g.emoji, g.title) { onOpenGroup(g.key) }
+            items(groups.chunked(2), key = { it.first().key }) { pair ->
+                TileRow(
+                    pair.map { g ->
+                        val n = KnowledgeGroups.topicsIn(c.topics, g.key).size
+                        TileData(g.title, if (n == 0) "Tezliklə" else "$n mövzu", groupArt(g.key), g.emoji) { onOpenGroup(g.key) }
+                    },
+                )
             }
         }
     }
+}
+
+private fun groupArt(key: String) = when (key) {
+    "cografi-bilikler" -> GeoArt.BOOK
+    "cografi-unvanlar" -> GeoArt.COMPASS
+    "kainat" -> GeoArt.STARS
+    "litosfer" -> GeoArt.VOLCANO
+    "atmosfer" -> GeoArt.WEATHER
+    "hidrosfer" -> GeoArt.WAVE
+    "biosfer" -> GeoArt.LEAF
+    "sivilizasiya" -> GeoArt.GLOBE
+    else -> null
 }
 
 /** Bir mövzunun kartı (qrup ekranında və axtarış nəticələrində). */

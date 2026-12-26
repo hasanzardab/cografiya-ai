@@ -76,11 +76,13 @@ import az.cografiya.ai.R
 
 private data class Tab(val route: String, val label: String, val icon: ImageVector, val from: Color, val to: Color)
 
+private val TabBlue = Color(0xFF1D4ED8)
+
 private val TABS = listOf(
-    Tab("home", "Ana səhifə", Icons.Filled.Home, Color(0xFFF59E0B), Color(0xFFEA580C)),
-    Tab("tests", "Testlər", Icons.Filled.Quiz, Color(0xFF8B5CF6), Color(0xFFDB2777)),
-    Tab("knowledge", "Məlumat", Icons.Filled.MenuBook, Color(0xFF10B981), Color(0xFF0F766E)),
-    Tab("maps", "Xəritələr", Icons.Filled.Explore, Color(0xFF38BDF8), Color(0xFF2563EB)),
+    Tab("home", "Ana səhifə", Icons.Filled.Home, TabBlue, TabBlue),
+    Tab("tests", "Testlər", Icons.Filled.Quiz, TabBlue, TabBlue),
+    Tab("knowledge", "Məlumat", Icons.Filled.MenuBook, TabBlue, TabBlue),
+    Tab("maps", "Xəritələr", Icons.Filled.Explore, TabBlue, TabBlue),
 )
 
 /**
@@ -101,8 +103,8 @@ private fun AnimatedTabIcon(tab: Tab, index: Int, selected: Boolean) {
     val k = phase * fill
     val density = LocalDensity.current.density
     val shape = RoundedCornerShape(16.dp)
-    val bgFrom = tab.from.copy(alpha = 0.18f + 0.82f * fill)
-    val bgTo = tab.to.copy(alpha = 0.18f + 0.82f * fill)
+    val bgFrom = tab.from.copy(alpha = fill)
+    val bgTo = tab.to.copy(alpha = fill)
     Box(
         Modifier
             .graphicsLayer { scaleX = pop; scaleY = pop }
@@ -114,7 +116,7 @@ private fun AnimatedTabIcon(tab: Tab, index: Int, selected: Boolean) {
     ) {
         Icon(
             tab.icon, contentDescription = tab.label,
-            tint = lerp(tab.from, Color.White, fill),
+            tint = lerp(MaterialTheme.colorScheme.onSurfaceVariant, Color.White, fill),
             modifier = Modifier.size(24.dp).graphicsLayer {
                 when (index) {
                     0 -> translationY = -3f * density * k
@@ -150,9 +152,18 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
     fun go(started: Boolean) { if (started) nav.navigate("run") { launchSingleTop = true } }
     fun openTopic(id: String) { nav.navigate("topic/${Uri.encode(id)}") }
 
+    fun openTab(target: String) {
+        nav.navigate(target) {
+            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
     // Oxunaqlılıq üçün bütün tətbiqdə vahid, tək rəngli fon.
     val scheme = MaterialTheme.colorScheme
-    Box(Modifier.fillMaxSize().background(scheme.background)) {
+    val backdrop = if (scheme.background.luminance() < 0.5f) Color(0xFF2A333B) else scheme.background
+    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to backdrop, 0.45f to scheme.background))) {
     MaterialTheme(colorScheme = scheme.copy(background = Color.Transparent)) {
     CompositionLocalProvider(LocalContentColor provides scheme.onBackground) {
     Scaffold(
@@ -169,13 +180,7 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                     TABS.forEachIndexed { i, t ->
                         NavigationBarItem(
                             selected = route == t.route,
-                            onClick = {
-                                nav.navigate(t.route) {
-                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
+                            onClick = { openTab(t.route) },
                             icon = { AnimatedTabIcon(t, i, route == t.route) },
                             label = {
                                 // Ad bir sətirdə qalsın («Ana səhifə» iki yerə bölünürdü)
@@ -194,8 +199,11 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                     vm,
                     onMistakes = { nav.navigate("mistakes") },
                     onOpenTopic = ::openTopic,
-                    onOpenGame = { id -> nav.navigate("game/${Uri.encode(id)}") },
                     onAllGames = { nav.navigate("games") },
+                    onTests = { openTab("tests") },
+                    onKnowledge = { openTab("knowledge") },
+                    onMaps = { openTab("maps") },
+                    onExam = { nav.navigate("yaris") },
                     onSettings = { nav.navigate("settings") },
                     onNotifications = { nav.navigate("notifications") },
                 )

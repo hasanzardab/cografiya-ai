@@ -1,115 +1,156 @@
 package az.cografiya.ai.ui.screens
 
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.unit.Dp
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Path
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
 import az.cografiya.ai.data.News
-import az.cografiya.ai.notify.NotifPrefs
-import android.content.Context
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.material.icons.filled.Notifications
 import az.cografiya.ai.logic.DailyFact
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import az.cografiya.ai.logic.DailyQuestion
-import java.time.LocalTime
 import az.cografiya.ai.logic.Games
-import az.cografiya.ai.ui.components.GameCarousel
-import az.cografiya.ai.ui.components.SectionTitle
+import az.cografiya.ai.logic.HomeLayout
+import az.cografiya.ai.notify.NotifPrefs
+import az.cografiya.ai.ui.components.GeoArt
+import az.cografiya.ai.ui.components.TileData
+import az.cografiya.ai.ui.components.TileRow
+import java.time.LocalTime
 
 private val CardShape = RoundedCornerShape(24.dp)
+private val Side = Modifier.padding(horizontal = 16.dp).fillMaxWidth()
+
+private val BLOCK_NAMES = mapOf(
+    "search" to "Axtarış", "continue" to "Oxumağa davam et", "tests" to "Testlər", "knowledge" to "Mövzular",
+    "maps" to "Xəritələr", "games" to "Oyunlar", "mistakes" to "Səhv dəftəri", "exam" to "İmtahan mərkəzi",
+    "progress" to "Nəticələrim",
+)
 
 @Composable
 fun HomeScreen(
     vm: AppViewModel,
     onMistakes: () -> Unit,
     onOpenTopic: (String) -> Unit,
-    onOpenGame: (String) -> Unit,
     onAllGames: () -> Unit,
+    onTests: () -> Unit,
+    onKnowledge: () -> Unit,
+    onMaps: () -> Unit,
+    onExam: () -> Unit,
     onSettings: () -> Unit,
     onNotifications: () -> Unit,
 ) {
     val ctx = LocalContext.current
-    val showFact = remember { NotifPrefs.homeFact(ctx) }
     LaunchedEffect(Unit) { News.refresh() }
     val st by vm.state.collectAsStateWithLifecycle()
     val content by vm.content.collectAsStateWithLifecycle()
     val c = content ?: return
     val openMistakes = st.mistakes.count { !it.mastered }
-    val fact = remember(c) { DailyFact.pick(c.facts) }
-    val question = remember(c) { DailyQuestion.pick(c.allQuestions, DailyFact.today()) }
     val unfinished = st.readProgress.entries.lastOrNull { it.value in 0.05f..0.95f && it.key in c.topicById }
     val first = st.username.trim().split(Regex("\\s+")).firstOrNull().orEmpty()
 
-    // Başlıq siyahının üstündə durur: bloklar düz xətlə kəsilmədən dalğanın altına keçir.
-    var headerPx by remember { mutableIntStateOf(0) }
-    val headerHeight = with(LocalDensity.current) { headerPx.toDp() }
+    val prefs = remember { ctx.getSharedPreferences("cg_home", Context.MODE_PRIVATE) }
+    var order by remember { mutableStateOf(HomeLayout.parse(prefs.getString("order", null))) }
+    var editing by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    fun save(v: List<String>) { order = v; prefs.edit().putString("order", v.joinToString(",")).apply() }
 
-    Box(Modifier.fillMaxSize()) {
+    val q = query.trim().lowercase()
+    val found = remember(c, q) {
+        if (q.isEmpty()) emptyList()
+        else c.topics.filter { it.title.lowercase().contains(q) || it.summary.lowercase().contains(q) }.take(20)
+    }
+
+    fun tile(id: String): TileData = when (id) {
+        "tests" -> TileData("Testlər", "${c.tests.size} test", GeoArt.TEST, onClick = onTests)
+        "knowledge" -> TileData("Mövzular", "${c.topics.size} mövzu", GeoArt.BOOK, onClick = onKnowledge)
+        "maps" -> TileData("Xəritələr", "${c.maps.count { it.src != null }} xəritə", GeoArt.MAP, onClick = onMaps)
+        "games" -> TileData("Oyunlar", "${Games.all.size} oyun", GeoArt.GLOBE, onClick = onAllGames)
+        "mistakes" -> TileData("Səhv dəftəri", "$openMistakes sual", GeoArt.NOTE, onClick = onMistakes)
+        else -> TileData("İmtahan mərkəzi", "Kodla yarış", GeoArt.CUP, onClick = onExam)
+    }
+
+    val visible = order.filter {
+        when (it) {
+            "continue" -> unfinished != null
+            "progress" -> st.results.isNotEmpty()
+            else -> true
+        }
+    }
+
     LazyColumn(
-        Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = (headerHeight - 16.dp).coerceAtLeast(0.dp), bottom = 24.dp),
+        Modifier.fillMaxSize().statusBarsPadding(),
+        contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        if (st.results.isNotEmpty()) item { ProgressStrip(st) }
-        if (unfinished != null) item {
-            ContinueReading(c.topicById.getValue(unfinished.key), unfinished.value) { onOpenTopic(unfinished.key) }
-        }
-        if (question != null) item(key = "daily-question") { DailyQuestionCard(question) }
-        if (fact != null && showFact) item { FactCard(fact.text) }
-        // Oyunlar
-        item {
-            Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-                SectionTitle("Oyunlar", Modifier.weight(1f))
-                Text("Hamısı", color = BlueA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable(onClick = onAllGames))
+        item(key = "header") { HomeHeader(first, hasNews(ctx), onNotifications, onSettings) }
+        if (editing) {
+            item(key = "edit-title") {
+                Row(Side, verticalAlignment = Alignment.CenterVertically) {
+                    Text("Blokların sırası", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    TextButton(onClick = { save(HomeLayout.DEFAULT) }) { Text("Sıfırla") }
+                    Button(onClick = { editing = false }) { Text("Hazır") }
+                }
             }
-        }
-        item { GameCarousel(Games.featured, onOpenGame) }
-        if (openMistakes > 0) {
-            item {
-                Card(
-                    Modifier.padding(horizontal = 20.dp).fillMaxWidth().clickable(onClick = onMistakes), shape = CardShape,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
-                ) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text("Səhv dəftəri: $openMistakes sual", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                        Text("Təkrarla və ya mini-test yarat", style = MaterialTheme.typography.bodySmall)
+            itemsIndexed(order, key = { _, id -> "edit-$id" }) { i, id ->
+                Card(Side, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)) {
+                    Row(Modifier.padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(BLOCK_NAMES[id].orEmpty(), Modifier.weight(1f))
+                        IconButton(onClick = { save(HomeLayout.move(order, id, -1)) }, enabled = i > 0) {
+                            Icon(Icons.Filled.KeyboardArrowUp, "Yuxarı")
+                        }
+                        IconButton(onClick = { save(HomeLayout.move(order, id, 1)) }, enabled = i < order.lastIndex) {
+                            Icon(Icons.Filled.KeyboardArrowDown, "Aşağı")
+                        }
                     }
                 }
             }
+        } else {
+            items(HomeLayout.rows(visible), key = { it.joinToString("+") }) { row ->
+                when (row.first()) {
+                    "search" -> Column(Side, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedTextField(
+                            value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true,
+                            leadingIcon = { Icon(Icons.Filled.Search, null) }, placeholder = { Text("Mövzu axtar") },
+                            shape = CircleShape,
+                        )
+                        found.forEach { t -> TopicCard(t, st.readProgress[t.id] ?: 0f, onClick = { onOpenTopic(t.id) }) }
+                        if (q.isNotEmpty() && found.isEmpty()) Text("Heç nə tapılmadı.")
+                    }
+                    "continue" -> if (unfinished != null) {
+                        ContinueReading(c.topicById.getValue(unfinished.key), unfinished.value) { onOpenTopic(unfinished.key) }
+                    }
+                    "progress" -> ProgressStrip(st)
+                    else -> TileRow(row.map { tile(it) }, Modifier.padding(horizontal = 16.dp))
+                }
+            }
+            item(key = "edit-button") {
+                TextButton(onClick = { editing = true }, modifier = Side) { Text("Blokların yerini dəyiş") }
+            }
         }
-    }
-    Box(Modifier.onSizeChanged { headerPx = it.height }) { WaveHeader(first, hasNews(ctx), onNotifications, onSettings) }
     }
 }
 
@@ -136,49 +177,30 @@ internal fun FactCard(text: String) {
 }
 
 @Composable
-private fun WaveHeader(first: String, hasNews: Boolean, onNotifications: () -> Unit, onSettings: () -> Unit) {
-    val accent = MaterialTheme.colorScheme.tertiary
-    Row(
-        Modifier.fillMaxWidth()
-            .drawBehind {
-                val w = size.width
-                val h = size.height
-                val back = Path().apply {
-                    moveTo(0f, 0f); lineTo(w, 0f); lineTo(w, h * 0.80f)
-                    cubicTo(w * 0.70f, h * 1.00f, w * 0.35f, h * 0.62f, 0f, h * 0.92f); close()
-                }
-                val front = Path().apply {
-                    moveTo(0f, 0f); lineTo(w, 0f); lineTo(w, h * 0.68f)
-                    cubicTo(w * 0.65f, h * 0.92f, w * 0.30f, h * 0.50f, 0f, h * 0.80f); close()
-                }
-                drawPath(back, accent)
-                drawPath(front, Brush.horizontalGradient(listOf(BlueA, BlueB)))
-            }
-            .statusBarsPadding()
-            .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 48.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+private fun HomeHeader(first: String, hasNews: Boolean, onNotifications: () -> Unit, onSettings: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Row(Side, verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(
                 "Coğrafiya.org",
                 style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold,
-                color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             val hello = when (LocalTime.now().hour) { in 5..11 -> "Sabahın xeyir"; in 12..17 -> "Günortan xeyir"; in 18..22 -> "Axşamın xeyir"; else -> "Gecən xeyrə" }
-            Text(if (first.isEmpty()) "Coğrafiyanı kəşf etməyə başla" else "$hello, $first!", style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.85f))
+            Text(if (first.isEmpty()) "Coğrafiyanı kəşf etməyə başla" else "$hello, $first!", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
         }
         Box(
-            Modifier.padding(end = 10.dp).size(48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.25f)).clickable(onClick = onNotifications),
+            Modifier.padding(end = 10.dp).size(48.dp).clip(CircleShape).background(colors.surfaceContainerLowest).clickable(onClick = onNotifications),
             contentAlignment = Alignment.Center,
         ) {
-            BadgedBox(badge = { if (hasNews) Badge() }) { Icon(Icons.Filled.Notifications, "Bildirişlər", tint = Color.White) }
+            BadgedBox(badge = { if (hasNews) Badge() }) { Icon(Icons.Filled.Notifications, "Bildirişlər") }
         }
         Box(
-            Modifier.size(48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.25f)).clickable(onClick = onSettings),
+            Modifier.size(48.dp).clip(CircleShape).background(colors.surfaceContainerLowest).clickable(onClick = onSettings),
             contentAlignment = Alignment.Center,
         ) {
-            if (first.isNotEmpty()) Text(first.first().uppercase(), color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
-            else Icon(Icons.Filled.Person, "Profil və sazlamalar", tint = Color.White)
+            if (first.isNotEmpty()) Text(first.first().uppercase(), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            else Icon(Icons.Filled.Person, "Profil və sazlamalar")
         }
     }
 }

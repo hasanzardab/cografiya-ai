@@ -16,8 +16,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import az.cografiya.ai.ui.components.SlimCard
 import az.cografiya.ai.AppViewModel
+import az.cografiya.ai.ui.components.GeoArt
+import az.cografiya.ai.ui.components.TileData
+import az.cografiya.ai.ui.components.TileRow
 import az.cografiya.ai.data.MapItem
 import az.cografiya.ai.ui.components.ColorCard
 
@@ -52,14 +54,14 @@ fun MapsScreen(vm: AppViewModel, onOpen: (String) -> Unit) {
             }
         }
         if (maps.isEmpty()) item { Text("Xəritə siyahısı boşdur.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        items(maps, key = { it.id }) { m ->
-            val isLink = m.src == null && m.local == null && !m.url.isNullOrBlank()
-            SlimCard(
-                seed = m.id, emoji = mapEmoji(m), title = m.title,
-                action = if (isLink) "Aç ↗" else "Aç ›",
-                onClick = {
-                    if (isLink) runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://cografiya.org/" + m.url.orEmpty().trimStart('/')))) }
-                    else onOpen(m.id)
+        items(maps.chunked(2), key = { it.first().id }) { pair ->
+            TileRow(
+                pair.map { m ->
+                    val isLink = m.src == null && m.local == null && !m.url.isNullOrBlank()
+                    TileData(m.title, if (isLink) "Aç ↗" else "Aç ›", if (m.src != null) GeoArt.MAP else null, mapEmoji(m)) {
+                        if (isLink) runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://cografiya.org/" + m.url.orEmpty().trimStart('/')))) }
+                        else onOpen(m.id)
+                    }
                 },
             )
         }

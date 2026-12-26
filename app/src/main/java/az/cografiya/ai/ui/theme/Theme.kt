@@ -37,10 +37,10 @@ private val Dark = darkColorScheme(
     secondary = Color(0xFF67E8F9), secondaryContainer = Color(0xFF155E75), onSecondaryContainer = Color(0xFFCFFAFE),
     tertiary = Color(0xFFFBBF24), tertiaryContainer = Color(0xFF78350F), onTertiaryContainer = Color(0xFFFEF3C7),
     // Gecə rejimi: qara fon, boz səthlər
-    background = Color(0xFF000000), onBackground = Color(0xFFE5E7EB),
-    surface = Color(0xFF121212), onSurface = Color(0xFFE5E7EB),
+    background = Color(0xFF0C1014), onBackground = Color(0xFFE5E7EB),
+    surface = Color(0xFF12171C), onSurface = Color(0xFFE5E7EB),
     surfaceVariant = Color(0xFF2A2A2C), onSurfaceVariant = Color(0xFFA1A1A6),
-    surfaceContainerLowest = Color(0xFF232326), surfaceContainerLow = Color(0xFF1C1C1E),
+    surfaceContainerLowest = Color(0xFF161C22), surfaceContainerLow = Color(0xFF1C1C1E),
     surfaceContainer = Color(0xFF1C1C1E), surfaceContainerHigh = Color(0xFF2A2A2C),
     surfaceContainerHighest = Color(0xFF343437),
     outline = Color(0xFF8E8E93), outlineVariant = Color(0xFF3A3A3C),

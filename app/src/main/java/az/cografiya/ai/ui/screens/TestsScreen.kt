@@ -9,6 +9,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import az.cografiya.ai.ui.components.GeoArt
+import az.cografiya.ai.ui.components.TileData
+import az.cografiya.ai.ui.components.TileRow
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -29,60 +34,46 @@ fun TestsScreen(vm: AppViewModel, onOpenSection: (String) -> Unit, onMistakes: (
     val c = content ?: return
     val tests = c.tests
 
+    val openMistakes = st.mistakes.count { !it.mastered }
+    val sections = TestSections.ALL.map { sec ->
+        val inSection = TestSections.testsIn(tests, sec.key)
+        val passed = inSection.count { t -> st.results.any { it.testId == t.id && TestEngine.isPassed(t, it) } }
+        val count = if (inSection.isEmpty()) "Tezliklə" else "${inSection.size} test"
+        TileData(
+            sec.title, if (passed > 0) "$count · ✓ $passed keçilib" else count,
+            when (sec.key) { TestSections.GENERAL -> GeoArt.TEST; TestSections.MIQ -> GeoArt.CUP; else -> GeoArt.BAG },
+        ) { onOpenSection(sec.key) }
+    }
+
     LazyColumn(
         Modifier.fillMaxSize().statusBarsPadding(),
-        contentPadding = PaddingValues(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        item { Heading("İMTAHAN YARAT", MaterialTheme.typography.headlineMedium) }
         item {
-            Column {
-                Text("SİNİF · ÜMUMİLƏŞDİRİCİ · MİQ", fontSize = 11.sp, letterSpacing = 1.5.sp, fontWeight = FontWeight.Black, color = BlueA)
-                Text("Testlər (${tests.size})", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
-                Text("Bölməni seçin, sonra testi vaxtla həll edin.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            TileRow(
+                listOf(
+                    TileData("Müəllim üçün", "Yarış yarat", GeoArt.TEACHER, onClick = onTeacher),
+                    TileData("Şagird üçün", "Kodla qoşul", GeoArt.BAG, onClick = onStudent),
+                ),
+            )
         }
-        item {
-            ExamCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("İmtahan mərkəzi", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, color = BlueA)
-                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        ActionTile("👩‍🏫", "Müəllim üçün", "Yarış yarat, kodu paylaş, nəticəni izlə", listOf(Color(0xFF047857), Color(0xFF0F766E)), Modifier.weight(1f).fillMaxHeight(), onTeacher)
-                        ActionTile("🎒", "Şagird üçün", "Müəllimin verdiyi 6 rəqəmli kodla qoşul", listOf(Color(0xFF0E7490), Color(0xFF1D4ED8)), Modifier.weight(1f).fillMaxHeight(), onStudent)
-                    }
-                }
-            }
+        item { Heading("Testlər", MaterialTheme.typography.titleLarge) }
+        if (openMistakes > 0) item {
+            Button(
+                onClick = onMistakes, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = BlueB, contentColor = Color.White),
+            ) { Text("Səhv dəftəri · $openMistakes sual") }
         }
-        item {
-            val open = st.mistakes.count { !it.mastered }
-            if (open > 0) OutlinedButton(onClick = onMistakes, modifier = Modifier.fillMaxWidth()) { Text("Səhv dəftəri ($open)") }
-        }
-        items(TestSections.ALL, key = { it.key }) { s ->
-            val inSection = TestSections.testsIn(tests, s.key)
-            val passed = inSection.count { t -> st.results.any { it.testId == t.id && TestEngine.isPassed(t, it) } }
-            ExamCard(Modifier.fillMaxWidth(), onClick = { onOpenSection(s.key) }) {
-                Row(
-                    Modifier.padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    IconTile(s.emoji)
-                    Column(Modifier.weight(1f)) {
-                        Text(s.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold)
-                        Text(s.hint, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Column(horizontalAlignment = Alignment.End) {
-                        Text(
-                            if (inSection.isEmpty()) "Tezliklə" else "${inSection.size} test",
-                            fontWeight = FontWeight.Bold, fontSize = 13.sp,
-                            color = if (inSection.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else BlueA,
-                        )
-                        if (passed > 0) Text("✓ $passed keçilib", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF059669))
-                    }
-                    Text("›", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-        }
+        item { Text("Siniflər", style = MaterialTheme.typography.titleMedium) }
+        items(sections.chunked(2)) { TileRow(it) }
     }
+}
+
+@Composable
+private fun Heading(text: String, style: TextStyle) {
+    Text(text, Modifier.fillMaxWidth(), style = style, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center)
 }
 
 /** Bir testin kartı (bölmə ekranında istifadə olunur). */
