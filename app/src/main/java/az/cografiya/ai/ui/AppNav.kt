@@ -107,7 +107,12 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
             }
         },
     ) { pad: PaddingValues ->
-        NavHost(nav, startDestination = "home", modifier = Modifier.padding(pad).consumeWindowInsets(pad)) {
+        // Qabar (Bump) məzmunun üzərinə çıxdığı üçün əlavə alt boşluq — son kartlar kəsilmir
+        val contentMod = Modifier
+            .padding(pad)
+            .padding(bottom = 28.dp)
+            .consumeWindowInsets(pad)
+        NavHost(nav, startDestination = "home", modifier = contentMod) {
             composable("home") {
                 HomeScreen(
                     vm,
