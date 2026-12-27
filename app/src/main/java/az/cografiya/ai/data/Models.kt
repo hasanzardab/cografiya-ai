@@ -113,6 +113,9 @@ data class MistakeEntry(
     val mastered: Boolean = false,
 )
 
+/** Köhnə versiyada saxlanmış "KSQ" və "BSQ" hədəfləri indi "Qəbul" sayılır. */
+fun goalOf(saved: String) = if (saved == "KSQ" || saved == "BSQ") "Qəbul" else saved
+
 @Serializable
 data class UserState(
     val goal: String = "MİQ",

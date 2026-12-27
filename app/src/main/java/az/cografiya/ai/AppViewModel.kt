@@ -154,11 +154,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun startTest(test: TestDef, instant: Boolean, timed: Boolean): Boolean =
         begin(test.title, test.id, test.questions, instant, TestEngine.timeLimit(test, test.questions.size, timed), test.code)
 
-    /** "Sürətli 10 sual": hədəf (MİQ/KSQ/BSQ) üzrə təsadüfi 10 sual. */
+    /** "Sürətli 10 sual": hədəf (Qəbul/Sertifikasiya/MİQ) üzrə təsadüfi 10 sual. */
     fun startQuick(count: Int = 10): Boolean {
         val c = _content.value ?: return false
-        val goal = state.value.goal
-        val pool = c.tests.filter { it.kind == goal }.flatMap { it.questions }.ifEmpty { c.allQuestions }
+        // Qəbula KSQ və BSQ testləri daxildir
+        val goal = az.cografiya.ai.data.goalOf(state.value.goal)
+        val kinds = if (goal == "Qəbul") listOf("KSQ", "BSQ") else listOf(goal)
+        val pool = c.tests.filter { it.kind in kinds }.flatMap { it.questions }.ifEmpty { c.allQuestions }
         return begin("Sürətli $count sual", null, TestEngine.pickQuick(pool, count), true, 0)
     }
 

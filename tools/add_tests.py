@@ -17,6 +17,8 @@ OVERRIDES = {
     "bsq2": {"grade": "7", "title": "BSQ 2: 7-ci sinif"},
     "bsq8_1": {"grade": "8", "title": "BSQ 1: 8-ci sinif"},
 }
+# Tətbiqdən silinmiş testlər: saytdan yenidən əlavə olunmasın
+SKIP = {"bsq", "bsq2", "bsq8_1"}
 # Bir mövzuya aid testlər (id prefiksi -> kateqoriya); qalanlarında mövzu açar sözlərlə təxmin edilir
 TEST_TOPIC = {
     "ksq11-1-": "xerite", "ksq11-2-": "umumi", "ksq11-3-": "ehali",
@@ -91,7 +93,7 @@ def main():
     with open(TESTS, encoding='utf-8') as f:
         data = json.load(f)
     have = {t['id'] for t in data['tests']}
-    added = [convert(k, e) for k, e in exams.items() if k not in have]
+    added = [convert(k, e) for k, e in exams.items() if k not in have and k not in SKIP]
     data['tests'] += added
     with open(TESTS, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=2)

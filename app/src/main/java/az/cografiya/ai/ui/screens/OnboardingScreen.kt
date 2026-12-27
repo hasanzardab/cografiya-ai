@@ -54,7 +54,7 @@ private val PAGES = listOf(
     ),
     OnboardPage(
         "🎯", Icons.Outlined.School, "Hədəfini seç",
-        "Sazlamalardan MİQ, KSQ və ya BSQ seç. Hər gün bir az məşq et — streak və statistikalar motivə edəcək.",
+        "Sazlamalardan Qəbul, Sertifikasiya və ya MİQ seç. Hər gün bir az məşq et — streak və statistikalar motivə edəcək.",
         Color(0xFFF24685),
     ),
 )

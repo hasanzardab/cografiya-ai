@@ -1,5 +1,6 @@
 package az.cografiya.ai.ui.screens
 
+import az.cografiya.ai.data.goalOf
 import android.Manifest
 import android.content.Intent
 import android.os.Build
@@ -209,10 +210,10 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             }
         }
         item {
-            Panel("Hədəf imtahan", "🎯", "MİQ, KSQ, BSQ") {
+            Panel("Hədəf imtahan", "🎯", "Qəbul, Sertifikasiya, MİQ") {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("MİQ", "KSQ", "BSQ").forEach { g ->
-                        FilterChip(selected = st.goal == g, onClick = { vm.setGoal(g) }, label = { Text(g) })
+                    listOf("Qəbul", "Sertifikasiya", "MİQ").forEach { g ->
+                        FilterChip(selected = goalOf(st.goal) == g, onClick = { vm.setGoal(g) }, label = { Text(g) })
                     }
                 }
             }
