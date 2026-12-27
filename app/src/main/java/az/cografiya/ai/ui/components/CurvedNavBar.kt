@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,6 +41,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -101,13 +103,14 @@ private class BumpShape(private val centerX: Dp, private val half: Dp) : Shape {
 
 /**
  * Üzən naviqasiya paneli: hər tabda ikon və ad. Seçilmiş tab dairəvi qabarın içinə qalxır,
- * zolaq tünd bənövşəyi, qabar mavidir. Qabar tablar arasında sürüşür.
+ * zolaq gündüz tünd bənövşəyi, gecə qara, qabar mavidir. Qabar tablar arasında sürüşür.
  */
 @Composable
 fun CurvedNavBar(items: List<NavItem>, selected: Int, onSelect: (NavItem) -> Unit) {
     val inset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    // Zolaq həm gündüz, həm gecə rejimində tünd bənövşəyidir
-    val barColor = Color(0xFF3B2296)
+    // AppNav background rəngini şəffaf edir, ona görə rejim surface rənginə görə müəyyən olunur
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val barColor = if (isDark) Color(0xFF111216) else Color(0xFF3B2296)
     val idle = Color(0xFFD6CCF5)
     val active = Color.White
 
