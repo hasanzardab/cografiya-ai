@@ -22,6 +22,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Quiz
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.MenuBook
@@ -50,10 +54,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 
 private val TABS = listOf(
-    NavItem("home", "Ana səhifə", Icons.Outlined.Home, Color(0xFFF24685)),
-    NavItem("tests", "Testlər", Icons.Outlined.Quiz, Color(0xFFE0AF15)),
-    NavItem("knowledge", "Məlumat", Icons.Outlined.MenuBook, Color(0xFF3D7BF2)),
-    NavItem("maps", "Xəritələr", Icons.Outlined.Explore, Color(0xFF14A57F)),
+    NavItem("home", "Ana səhifə", Icons.Outlined.Home, Icons.Filled.Home),
+    NavItem("tests", "Testlər", Icons.Outlined.Quiz, Icons.Filled.Quiz),
+    NavItem("knowledge", "Məlumat", Icons.Outlined.MenuBook, Icons.Filled.MenuBook),
+    NavItem("maps", "Xəritələr", Icons.Outlined.Explore, Icons.Filled.Explore),
 )
 
 @Composable
