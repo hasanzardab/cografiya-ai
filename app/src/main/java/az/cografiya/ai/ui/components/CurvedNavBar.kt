@@ -38,71 +38,93 @@ import androidx.compose.ui.unit.dp
 
 data class NavItem(val route: String, val label: String, val icon: ImageVector, val accent: Color)
 
-// Daha yığcam ölçü + şəffaf fon (seçilmiş düymə ətrafındakı «blok» da görünmür)
+// Yığcam ölçü. Bump yalnız yuxarıya «daşır» — Scaffold hündürlüyünə daxil deyil, ona görə zolaq yaranmır.
 private val Bump = 22.dp
 private val Bar = 52.dp
 private val Dot = 46.dp
 
-/** Əyri qabarlı naviqasiya: qabar seçilən bölməyə sürüşür, ikon rəngli dairədə yuxarı qalxır.
- *  Fon yarı-şəffafdır — seçilmiş düymə səviyyəsində digər ikonların üstündə qeyri-şəffaf blok yaranmır. */
+/**
+ * Əyri qabarlı naviqasiya.
+ * Scaffold-a verilən hündürlük yalnız [Bar] + system inset-dir;
+ * qabar (Bump) məzmunun üzərinə negative offset ilə çıxır — ana ekran rəngində boş zolaq qalmır.
+ */
 @Composable
 fun CurvedNavBar(items: List<NavItem>, selected: Int, onSelect: (NavItem) -> Unit) {
     val inset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    // Yarı-şəffaf panel: arxa plan (məzmun) görünür, qabar «blok» kimi görünmür
-    val barColor = if (isDark) Color(0xCC12151A) else Color(0xCC1E1D27)
+    val barColor = if (isDark) Color(0xF212151A) else Color(0xF21E1D27)
     val idleIcon = if (isDark) Color(0xFFB0B4BA) else Color(0xFFE8E8EC)
 
-    BoxWithConstraints(Modifier.fillMaxWidth().height(Bump + Bar + inset)) {
+    // Scaffold yalnız Bar + inset qədər yer tutur → yuxarıda boş zolaq yoxdur
+    BoxWithConstraints(Modifier.fillMaxWidth().height(Bar + inset)) {
         val slot = maxWidth / items.size
         val center by animateFloatAsState(selected + 0.5f, tween(500, easing = FastOutSlowInEasing), label = "bump")
 
-        Canvas(Modifier.fillMaxSize()) {
-            val top = Bump.toPx()
-            val cx = slot.toPx() * center
-            val w = 64.dp.toPx() // əvvəl 80dp idi — daha dar qabar
-            val path = Path().apply {
-                moveTo(0f, top)
-                lineTo(cx - w, top)
-                cubicTo(cx - w * 0.55f, top, cx - w * 0.55f, 0f, cx, 0f)
-                cubicTo(cx + w * 0.55f, 0f, cx + w * 0.55f, top, cx + w, top)
-                lineTo(size.width, top)
-                lineTo(size.width, size.height)
-                lineTo(0f, size.height)
-                close()
+        // Qabar + bar birlikdə yuxarıya Bump qədər daşır (məzmunun üzərinə)
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(Bump + Bar + inset)
+                .offset(y = -Bump)
+                .align(Alignment.BottomStart),
+        ) {
+            Canvas(Modifier.fillMaxSize()) {
+                val top = Bump.toPx()
+                val cx = slot.toPx() * center
+                val w = 64.dp.toPx()
+                val path = Path().apply {
+                    moveTo(0f, top)
+                    lineTo(cx - w, top)
+                    cubicTo(cx - w * 0.55f, top, cx - w * 0.55f, 0f, cx, 0f)
+                    cubicTo(cx + w * 0.55f, 0f, cx + w * 0.55f, top, cx + w, top)
+                    lineTo(size.width, top)
+                    lineTo(size.width, size.height)
+                    lineTo(0f, size.height)
+                    close()
+                }
+                drawPath(path, barColor)
             }
-            drawPath(path, barColor)
-        }
 
-        items.forEachIndexed { i, item ->
-            val on = i == selected
-            val p by animateFloatAsState(
-                if (on) 1f else 0f,
-                if (on) spring(0.6f, Spring.StiffnessLow) else tween(180),
-                label = "dot",
-            )
-            Box(
-                Modifier.offset(x = slot * i).width(slot).height(Bump + Bar)
-                    .selectable(on, remember { MutableInteractionSource() }, null, role = Role.Tab) { onSelect(item) },
-            ) {
-                // Seçilməyəndə zolağın ortasında, seçiləndə yuxarı qalxır
+            items.forEachIndexed { i, item ->
+                val on = i == selected
+                val p by animateFloatAsState(
+                    if (on) 1f else 0f,
+                    if (on) spring(0.6f, Spring.StiffnessLow) else tween(180),
+                    label = "dot",
+                )
                 Box(
-                    Modifier.align(Alignment.TopCenter)
-                        .offset(y = Bump + (Bar - Dot) / 2 - 14.dp * p)
-                        .size(Dot),
-                    contentAlignment = Alignment.Center,
+                    Modifier
+                        .offset(x = slot * i)
+                        .width(slot)
+                        .height(Bump + Bar)
+                        .selectable(on, remember { MutableInteractionSource() }, null, role = Role.Tab) {
+                            onSelect(item)
+                        },
                 ) {
                     Box(
-                        Modifier.fillMaxSize()
-                            .graphicsLayer { scaleX = p; scaleY = p; alpha = p.coerceIn(0f, 1f) }
-                            .background(item.accent, CircleShape),
-                    )
-                    Icon(
-                        item.icon,
-                        contentDescription = item.label,
-                        tint = if (on) Color.White else idleIcon,
-                        modifier = Modifier.size(24.dp),
-                    )
+                        Modifier
+                            .align(Alignment.TopCenter)
+                            .offset(y = Bump + (Bar - Dot) / 2 - 14.dp * p)
+                            .size(Dot),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Box(
+                            Modifier
+                                .fillMaxSize()
+                                .graphicsLayer {
+                                    scaleX = p
+                                    scaleY = p
+                                    alpha = p.coerceIn(0f, 1f)
+                                }
+                                .background(item.accent, CircleShape),
+                        )
+                        Icon(
+                            item.icon,
+                            contentDescription = item.label,
+                            tint = if (on) Color.White else idleIcon,
+                            modifier = Modifier.size(24.dp),
+                        )
+                    }
                 }
             }
         }
