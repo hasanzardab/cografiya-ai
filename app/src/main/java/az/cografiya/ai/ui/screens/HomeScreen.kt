@@ -12,7 +12,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Search
@@ -61,7 +60,6 @@ fun HomeScreen(
     onMaps: () -> Unit,
     onExam: () -> Unit,
     onSettings: () -> Unit,
-    onNotifications: () -> Unit,
 ) {
     val ctx = LocalContext.current
     LaunchedEffect(Unit) { News.refresh() }
@@ -106,7 +104,7 @@ fun HomeScreen(
         contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        item(key = "header") { HomeHeader(first, hasNews(ctx), onNotifications, onSettings) }
+        item(key = "header") { HomeHeader(first, onSettings) }
         if (editing) {
             item(key = "edit-title") {
                 Row(Side, verticalAlignment = Alignment.CenterVertically) {
@@ -154,10 +152,6 @@ fun HomeScreen(
     }
 }
 
-private fun hasNews(c: Context): Boolean {
-    val seen = NotifPrefs.seenNews(c)
-    return "fact:${DailyFact.today()}" !in seen || News.items.any { it.id !in seen }
-}
 
 @Composable
 internal fun FactCard(text: String) {
@@ -177,7 +171,7 @@ internal fun FactCard(text: String) {
 }
 
 @Composable
-private fun HomeHeader(first: String, hasNews: Boolean, onNotifications: () -> Unit, onSettings: () -> Unit) {
+private fun HomeHeader(first: String, onSettings: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Row(Side, verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
@@ -188,12 +182,6 @@ private fun HomeHeader(first: String, hasNews: Boolean, onNotifications: () -> U
             )
             val hello = when (LocalTime.now().hour) { in 5..11 -> "Sabahın xeyir"; in 12..17 -> "Günortan xeyir"; in 18..22 -> "Axşamın xeyir"; else -> "Gecən xeyrə" }
             Text(if (first.isEmpty()) "Coğrafiyanı kəşf etməyə başla" else "$hello, $first!", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-        }
-        Box(
-            Modifier.padding(end = 10.dp).size(48.dp).clip(CircleShape).background(colors.surfaceContainerLowest).clickable(onClick = onNotifications),
-            contentAlignment = Alignment.Center,
-        ) {
-            BadgedBox(badge = { if (hasNews) Badge() }) { Icon(Icons.Filled.Notifications, "Bildirişlər") }
         }
         Box(
             Modifier.size(48.dp).clip(CircleShape).background(colors.surfaceContainerLowest).clickable(onClick = onSettings),

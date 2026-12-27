@@ -124,7 +124,6 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                     onMaps = { openTab("maps") },
                     onExam = { nav.navigate("yaris") },
                     onSettings = { nav.navigate("settings") },
-                    onNotifications = { nav.navigate("notifications") },
                 )
             }
             composable("notifications") {
