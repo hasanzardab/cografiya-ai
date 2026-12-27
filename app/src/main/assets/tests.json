@@ -24237,6 +24237,5973 @@
           "points": 4
         }
       ]
+    },
+    {
+      "id": "ksq10-1-asan",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 1",
+      "title": "10-cu sinif · KSQ 1 (Asan)",
+      "level": "Asan",
+      "desc": "Yer səma cismidir (Giriş daxil) – asan səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-1-asan_q1",
+          "text": "Kainatın “Böyük partlayış” nəticəsində yarandığını iddia edən nəzəriyyəyə görə, o nə vaxt meydana gəlib?",
+          "options": [
+            "20,5 milyard il əvvəl",
+            "1,5 milyard il əvvəl",
+            "13,8 milyard il əvvəl",
+            "4,6 milyard il əvvəl"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-asan_q2",
+          "text": "Ərazidə müşahidə və cihaz ölçmələri ilə məlumat toplayan coğrafi tədqiqat metodu hansıdır?",
+          "options": [
+            "Çöl tədqiqatı metodu",
+            "Ədəbiyyat təhlili",
+            "Kartoqrafik metod",
+            "Tarixi metod"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-asan_q3",
+          "text": "Coğrafi obyektdə müəyyən dövr ərzində baş verən dəyişikliklər hansı metodla öyrənilir?",
+          "options": [
+            "Sorğu metodu",
+            "Riyazi metod",
+            "Tarixi metod",
+            "Aerokosmik metod"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-asan_q4",
+          "text": "Yer səthində hər 100 m dərinlikdə temperaturun təqribən 3 °C artması necə adlanır?",
+          "options": [
+            "Geotermik pillə",
+            "İstilik balansı",
+            "Geotermik qradiyent",
+            "Maqnit anomaliyası"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-asan_q5",
+          "text": "Temperaturun 1 °C artması üçün lazım olan dərinlik necə adlanır?",
+          "options": [
+            "Geotermik qradiyent",
+            "İzotermik səth",
+            "Eroziya bazisi",
+            "Geotermik pillə"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-asan_q6",
+          "text": "Yer kürəsi yaranarkən ağır maddələr mərkəzə yığılaraq hansı təbəqəni əmələ gətirib?",
+          "options": [
+            "Atmosferi",
+            "Mantiyanı",
+            "Yer qabığını",
+            "Nüvəni"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-asan_q7",
+          "text": "Şimal və cənub maqnit qütblərini birləşdirən xətlər necə adlanır?",
+          "options": [
+            "Coğrafi paralellər",
+            "Maqnit meridianları",
+            "İzoterm xətləri",
+            "Saat qurşaqları"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-asan_q8",
+          "text": "Günəşdən kosmik fəzaya fasiləsiz gələn ionlaşmış hissəciklərin axını necə adlanır?",
+          "options": [
+            "Günəş küləyi",
+            "Meteor yağışı",
+            "Günəş ləkəsi",
+            "Qütb parıltısı"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-asan_q9",
+          "text": "Dövrümüzə qədər gəlib çatan ilk qlobusu kim hazırlayıb?",
+          "options": [
+            "Martin Behaym",
+            "Eratosfen",
+            "Xristofor Kolumb",
+            "İsaak Nyuton"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-asan_q10",
+          "text": "Yerin dəniz səviyyəsinə uyğun gələn xəyali səthlə müəyyən edilən forması necə adlanır?",
+          "options": [
+            "Konus",
+            "Geoid",
+            "Düzgün kürə",
+            "Kub"
+          ],
+          "answer": 1,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-asan_q11",
+          "text": "Ekvator çevrəsinin uzunluğu təqribən nə qədərdir?",
+          "options": [
+            "20 004 km",
+            "12 756 km",
+            "63 710 km",
+            "40 076 km"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-1-asan_q12",
+          "text": "Yerin qütblərdən basıq, ellipsoid formada olduğunu kim söyləyib?",
+          "options": [
+            "İ.Nyuton",
+            "N.Kopernik",
+            "F.Magellan",
+            "K.Ptolemey"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-1-asan_q13",
+          "text": "İlkin atmosfer əsasən hansı tərkibdə olub?",
+          "options": [
+            "Ozon və helium",
+            "Karbon qazı və su buxarı",
+            "Oksigen və arqon",
+            "Azot və oksigen"
+          ],
+          "answer": 1,
+          "topic": "atmosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-1-asan_q14",
+          "text": "İlkin Yer qabığı əsasən hansı süxurdan ibarət olub?",
+          "options": [
+            "Qumdaşı",
+            "Mərmər",
+            "Əhəngdaşı",
+            "Bazalt"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-1-asan_q15",
+          "text": "Bir meridiandan digərinə 1° uzunluq fərqi neçə dəqiqəlik vaxt fərqi yaradır?",
+          "options": [
+            "1 dəqiqə",
+            "15 dəqiqə",
+            "4 dəqiqə",
+            "60 dəqiqə"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 9
+        },
+        {
+          "id": "ksq10-1-asan_q16",
+          "text": "Qütb parıltısının yaranmasında Günəş küləyi ilə yanaşı əsas rol oynayan amil hansıdır?",
+          "options": [
+            "Vulkan püskürmələri",
+            "Yerin maqnit sahəsi",
+            "Okean cərəyanları",
+            "Ayın cazibəsi"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-1-orta",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 1",
+      "title": "10-cu sinif · KSQ 1 (Orta)",
+      "level": "Orta",
+      "desc": "Yer səma cismidir (Giriş daxil) – orta səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-1-orta_q1",
+          "text": "Planetlərin qızmar günəşəbənzər cismin parçalanması haqqında fərziyyə kimlərin adı ilə bağlıdır?",
+          "options": [
+            "İ.Kant və P.Laplas",
+            "N.Kopernik və Q.Qaliley",
+            "Eratosfen və Ptolemey",
+            "A.Vegener və E.Züss"
+          ],
+          "answer": 0,
+          "topic": "kosmos",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-orta_q2",
+          "text": "“Böyük sıxılma” adlanan yanaşmaya görə kainatın gələcəyi necə olacaq?",
+          "options": [
+            "Ölçüsü dəyişməz qalacaq",
+            "Sıxılıb minimal ölçüyə çatacaq",
+            "Daim sürətlə genişlənəcək",
+            "Yalnız planetlər böyüyəcək"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-orta_q3",
+          "text": "Qara dəliyi ən düzgün xarakterizə edən fikir hansıdır?",
+          "options": [
+            "Cazibəsindən işıq belə çıxa bilmir",
+            "Planetlərdən qopmuş buz kütləsidir",
+            "Güclü işıq saçan gənc ulduzdur",
+            "Günəş sisteminin ən böyük peykidir"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-orta_q4",
+          "text": "Geotermik pillənin 33 m-dən az olması hansı ərazi üçün daha səciyyəvidir?",
+          "options": [
+            "Qərbi Avstraliya platforması",
+            "Daimi donuşluq rayonları",
+            "Qədim Şərqi Avropa platforması",
+            "Seysmik fəal Yapon adaları"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-orta_q5",
+          "text": "Geotermik pillənin orta qiyməti 33 m olarsa, temperaturun 30 °C artması üçün təqribən neçə metr dərinliyə enmək lazımdır?",
+          "options": [
+            "330 m",
+            "1650 m",
+            "3300 m",
+            "990 m"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-orta_q6",
+          "text": "Yer qabığında dərinliyə doğru temperaturun artmasının səbəbi deyil:",
+          "options": [
+            "Günəş şüalarının dərinə keçməsi",
+            "Süxurların sıxlığının artması",
+            "Radioaktiv maddələrin parçalanması",
+            "Təzyiqin yüksəlməsi"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-orta_q7",
+          "text": "Yerin maqnit sahəsinin yaranmasını dərslik necə izah edir?",
+          "options": [
+            "Atmosferdə ildırımların çaxması ilə",
+            "Okean sularının duzlu olması ilə",
+            "Ayın Yer ətrafında hərəkəti ilə",
+            "Ağır metalların sürtünmədən maqnitlənməsi ilə"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-orta_q8",
+          "text": "Qütb parıltısını hansı ərazidə müşahidə etmək ehtimalı daha yüksəkdir?",
+          "options": [
+            "Turan ovalığında",
+            "İndoneziyada",
+            "Taymır yarımadasında",
+            "Azərbaycanda"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-orta_q9",
+          "text": "Eratosfen Yer çevrəsinin uzunluğunu hesablamaq üçün nədən istifadə edib?",
+          "options": [
+            "Şaquli dirəyin kölgəsindən",
+            "Gəminin hərəkət sürətindən",
+            "Ayın tutulma müddətindən",
+            "Kompasın əqrəbindən"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-orta_q10",
+          "text": "Yerin qütblərdən basıq olmasının nəticəsi hansıdır?",
+          "options": [
+            "Bütün paralellər bərabərdir",
+            "Radiuslar müxtəlif uzunluqdadır",
+            "Meridian ekvatordan uzundur",
+            "Gecə və gündüz həmişə bərabərdir"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-orta_q11",
+          "text": "Saat 12:00-da 45° ş.u.-dakı məntəqədən 75° ş.u.-dakı məntəqədə yerli vaxt neçədir?",
+          "options": [
+            "15:00",
+            "14:00",
+            "10:00",
+            "13:00"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-1-orta_q12",
+          "text": "21 martda 40° şm.e.-də günorta günəş şüalarının düşmə bucağı neçə dərəcədir?",
+          "options": [
+            "40°",
+            "66,5°",
+            "50°",
+            "73,5°"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-1-orta_q13",
+          "text": "Planetimizin təbəqələrindən hansı digərlərindən sonra formalaşıb?",
+          "options": [
+            "Mantiya",
+            "Biosfer",
+            "Litosfer",
+            "Nüvə"
+          ],
+          "answer": 1,
+          "topic": "kosmos",
+          "points": 8
+        },
+        {
+          "id": "ksq10-1-orta_q14",
+          "text": "49° ş.u. və 94° ş.u.-da yerləşən iki məntəqə arasında yerli vaxt fərqi nə qədərdir?",
+          "options": [
+            "45 dəqiqə",
+            "4 saat",
+            "2 saat",
+            "3 saat"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-1-orta_q15",
+          "text": "Şərq yarımkürəsində martın 15-i olan anda tarix dəyişmə xəttinin o tayında, Qərb yarımkürəsində hansı tarixdir?",
+          "options": [
+            "Martın 16-sı",
+            "Martın 17-si",
+            "Martın 14-ü",
+            "Martın 15-i"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-1-orta_q16",
+          "text": "Yerin şimal yarımkürəsindəki maqnit qütbünün fiziki baxımdan “cənub qütbü” sayılması nə ilə izah olunur?",
+          "options": [
+            "Qütblər coğrafi qütblərlə üst-üstə düşür",
+            "Qüvvə xətləri yalnız ekvatorda yaranır",
+            "Qüvvə xətləri Arktikada Yerə daxil olur",
+            "Kompas əqrəbi qərbə yönəlir"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-1-cetin",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 1",
+      "title": "10-cu sinif · KSQ 1 (Çətin)",
+      "level": "Çətin",
+      "desc": "Yer səma cismidir (Giriş daxil) – çətin səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-1-cetin_q1",
+          "text": "Coğrafiyanı astronomiya ilə birgə tədqiq etdiyi məsələdən fərqləndirən cəhət nədir?",
+          "options": [
+            "Canlıların daxili quruluşunu öyrənməsi",
+            "Yerin hərəkətinin təbii şəraitə təsirini öyrənməsi",
+            "Ulduzların kimyəvi tərkibini təyin etməsi",
+            "Qalaktikaların uzaqlaşma sürətini ölçməsi"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-cetin_q2",
+          "text": "Boksit yatağı yaxınlığında ucuz enerjili SES tikilməsi qərarında hansı elmlərin birgə nəticəsi daha vacibdir?",
+          "options": [
+            "Astronomiya və paleontologiya",
+            "Okeanologiya və etnoqrafiya",
+            "Kartoqrafiya və botanika",
+            "Geologiya və iqtisadi coğrafiya"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-cetin_q3",
+          "text": "Su anbarının tikintisinin nəticələrini əvvəlcədən müəyyən etmək üçün hansı yanaşma əsasdır?",
+          "options": [
+            "Coğrafi proqnozlaşdırma",
+            "Paleontoloji təhlil",
+            "Kosmoqonik fərziyyə",
+            "Toponimik araşdırma"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-cetin_q4",
+          "text": "Geotermik pillə 33 m, səthdəki daimi temperatur 12 °C olarsa, 1320 m dərinlikdə temperatur təqribən nə qədər olar?",
+          "options": [
+            "40 °C",
+            "28 °C",
+            "52 °C",
+            "64 °C"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-cetin_q5",
+          "text": "İ.Kant–P.Laplas fərziyyəsinin şübhə altına alınmasına səbəb olan fikir hansıdır?",
+          "options": [
+            "Yer öz oxu ətrafında fırlanmır",
+            "Yerin daxilində ərinti üstünlük təşkil etmir",
+            "Günəş sistemində asteroid yoxdur",
+            "Kainatın yaşı hesablana bilməz"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-cetin_q6",
+          "text": "Yerdə atmosfer yarandıqdan sonra kütləvi yağışlara səbəb olan əsas proses hansıdır?",
+          "options": [
+            "Radioaktiv parçalanmanın güclənməsi",
+            "Meteoritlərin düşməsinin artması",
+            "Səthin soyuması ilə buxarın kondensasiyası",
+            "Günəş küləyinin zəifləməsi"
+          ],
+          "answer": 2,
+          "topic": "atmosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-cetin_q7",
+          "text": "Yerin təbəqələrinin yaranma ardıcıllığı (qədimdən cavana) hansında düzgündür?",
+          "options": [
+            "Atmosfer – litosfer – mantiya – nüvə",
+            "Litosfer – nüvə – atmosfer – mantiya",
+            "Nüvə – mantiya – litosfer – atmosfer",
+            "Mantiya – atmosfer – nüvə – litosfer"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-cetin_q8",
+          "text": "Maqnit qütblərinin yerdəyişməsinə biosferin uyğunlaşa biləcəyini hansı arqument əsaslandırır?",
+          "options": [
+            "Dəyişiklik uzun müddət ərzində baş verir",
+            "Maqnit sahəsi canlılara aid deyil",
+            "Yerdəyişmə ildə minlərlə kilometrdir",
+            "Qütblər yalnız bir dəfə yer dəyişib"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-cetin_q9",
+          "text": "Eratosfen İsgəndəriyyə–Siyena məsafəsini 800 km, bunun çevrənin 1/50 hissəsi olduğunu götürüb. Bu iki məntəqə arasındakı bucaq fərqi nə qədərdir?",
+          "options": [
+            "7,2°",
+            "16°",
+            "5°",
+            "12,5°"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-cetin_q10",
+          "text": "22 iyunda 40° şm.e.-də günorta günəş şüalarının düşmə bucağı neçədir?",
+          "options": [
+            "50°",
+            "66,5°",
+            "26,5°",
+            "73,5°"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-1-cetin_q11",
+          "text": "22 dekabrda şimala 14° meyilli yamac 40° şm.e.-dədir. Yamac səthinə günorta şüalarının düşmə bucağı neçədir?",
+          "options": [
+            "26,5°",
+            "40,5°",
+            "12,5°",
+            "64°"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-1-cetin_q12",
+          "text": "Pekində (117° ş.u.) yerli vaxt 17:40-dır. Yerli vaxtın 13:40 olduğu məntəqənin uzunluq dairəsi hansıdır?",
+          "options": [
+            "63° ş.u.",
+            "57° ş.u.",
+            "177° ş.u.",
+            "87° ş.u."
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-1-cetin_q13",
+          "text": "Günorta günəş şüaları 21 martda 58° bucaq altında düşən məntəqə Cənub yarımkürəsindədirsə, onun enliyi nədir?",
+          "options": [
+            "58° c.e.",
+            "34,5° c.e.",
+            "8,5° c.e.",
+            "32° c.e."
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-1-cetin_q14",
+          "text": "1 : 100 000 000 miqyaslı qlobusda 4500 km-lik məsafə neçə santimetr olar?",
+          "options": [
+            "4,5 sm",
+            "9 sm",
+            "0,45 sm",
+            "45 sm"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 8
+        },
+        {
+          "id": "ksq10-1-cetin_q15",
+          "text": "Ekvator çevrəsi 40 076 km, meridian çevrəsi 40 009 km olması nəyi sübut edir?",
+          "options": [
+            "Yerin ekvatordan basıq olmasını",
+            "Yerin fırlanmadığını",
+            "Yerin düzgün kürə olmasını",
+            "Yerin qütblərdən basıq olmasını"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 9
+        },
+        {
+          "id": "ksq10-1-cetin_q16",
+          "text": "Seysmik rayonda 2 km dərinlikdə temperatur qədim platformadakından yüksəkdir. Bu, geotermik göstəricilər haqqında nəyi bildirir?",
+          "options": [
+            "Hər iki ərazidə pillə eynidir",
+            "Seysmik rayonda pillə kiçikdir",
+            "Seysmik rayonda pillə böyükdür",
+            "Platformada qradiyent daha böyükdür"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-2-asan",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 2",
+      "title": "10-cu sinif · KSQ 2 (Asan)",
+      "level": "Asan",
+      "desc": "Yer səthinin təsviri – asan səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-2-asan_q1",
+          "text": "Qlobus səthi müstəvi üzərinə köçürülərkən yaranan xətalar necə adlanır?",
+          "options": [
+            "Təhriflər",
+            "Proyeksiyalar",
+            "Legendalar",
+            "Koordinatlar"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-asan_q2",
+          "text": "Xəritədə meridian və paralellərin yaratdığı şəbəkə necə adlanır?",
+          "options": [
+            "Kartoqrafik şəbəkə",
+            "Topoqrafik legenda",
+            "İzoxətlər sistemi",
+            "Miqyas xətti"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-asan_q3",
+          "text": "Xəritənin şərti işarələr göstərilən hissəsi necə adlanır?",
+          "options": [
+            "Proyeksiya",
+            "Miqyas",
+            "Azimut",
+            "Legenda"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-asan_q4",
+          "text": "Miqyas, məzmun və təyinata görə zəruri obyektlərin seçilib ümumiləşdirilməsi necə adlanır?",
+          "options": [
+            "Topoqrafik planalma",
+            "Kartoqrafik proyeksiya",
+            "Kartoqrafik generalizasiya",
+            "Aerokosmik təsvir"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-asan_q5",
+          "text": "Bərabərbucaqlı proyeksiyalarda nə, demək olar ki, təhrif edilmir?",
+          "options": [
+            "İstiqamət və bucaqlar",
+            "Obyektlərin ölçüləri",
+            "Sahələr",
+            "Məsafələr"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-asan_q6",
+          "text": "Sahələrin düzgün verildiyi proyeksiya necə adlanır?",
+          "options": [
+            "İxtiyari",
+            "Bərabərbucaqlı",
+            "Bərabərsahəli",
+            "Azimutal"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-asan_q7",
+          "text": "Paralel və meridianların düz bucaq altında kəsişən düz xətlər olduğu proyeksiya hansıdır?",
+          "options": [
+            "Konus",
+            "Azimutal",
+            "Polikonik",
+            "Silindrik"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-asan_q8",
+          "text": "Paralellərin qövs, meridianların bir mərkəzdən çıxan düz xətlər olduğu proyeksiya hansıdır?",
+          "options": [
+            "Konus",
+            "Azimutal",
+            "Ortodromik",
+            "Silindrik"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-asan_q9",
+          "text": "Xəritədə təhriflərin olmadığı xətt necə adlanır?",
+          "options": [
+            "Başlanğıc meridian",
+            "İzobat xətti",
+            "Sıfır təhriflər xətti",
+            "Tarix dəyişmə xətti"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-asan_q10",
+          "text": "Dünya xəritələri əsasən hansı proyeksiyada çəkilir?",
+          "options": [
+            "Perspektiv",
+            "Konus",
+            "Azimutal",
+            "Silindrik"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-asan_q11",
+          "text": "Antarktidanın xəritəsi üçün ən əlverişli proyeksiya hansıdır?",
+          "options": [
+            "Konus",
+            "Azimutal",
+            "Bərabərbucaqlı silindrik",
+            "Silindrik"
+          ],
+          "answer": 1,
+          "topic": "xerite",
+          "points": 8
+        },
+        {
+          "id": "ksq10-2-asan_q12",
+          "text": "Konus proyeksiyasında tərtib edilən xəritədə hansı ərazilər daha az təhrif olunur?",
+          "options": [
+            "Cənub tropiki",
+            "Mülayim enliklər",
+            "Ekvatorboyu ərazilər",
+            "Qütb nöqtəsi"
+          ],
+          "answer": 1,
+          "topic": "xerite",
+          "points": 8
+        },
+        {
+          "id": "ksq10-2-asan_q13",
+          "text": "Məsafələrin baş miqyasla dəqiq hesablandığı yer hansıdır?",
+          "options": [
+            "Xəritənin künclərində",
+            "Xəritənin kənarlarında",
+            "Sıfır təhriflər xətti boyu",
+            "Bütün meridianlar boyu"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 8
+        },
+        {
+          "id": "ksq10-2-asan_q14",
+          "text": "Obyektlərin demək olar ki, hamısının göstərildiyi xəritə hansıdır?",
+          "options": [
+            "Siyasi dünya xəritəsi",
+            "Yarımkürələr xəritəsi",
+            "İqlim qurşaqları xəritəsi",
+            "Topoqrafik xəritə"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 8
+        },
+        {
+          "id": "ksq10-2-asan_q15",
+          "text": "“Generalizasiya” sözünün mənşəyi olan latın sözü “generalis” nə deməkdir?",
+          "options": [
+            "Xətt, ölçü",
+            "Ümumi, əsas",
+            "Yer, təsvir",
+            "Kiçik, dəqiq"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-2-asan_q16",
+          "text": "Bərabəraralıqlı proyeksiyalarda hansı göstərici düzgün verilir?",
+          "options": [
+            "Sahə",
+            "Məsafə",
+            "Forma",
+            "Bucaq"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-2-orta",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 2",
+      "title": "10-cu sinif · KSQ 2 (Orta)",
+      "level": "Orta",
+      "desc": "Yer səthinin təsviri – orta səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-2-orta_q1",
+          "text": "Materik və okeanların sahələrini hesablamaq üçün hansı proyeksiyalı xəritə əlverişlidir?",
+          "options": [
+            "Bərabərbucaqlı",
+            "Silindrik bərabərbucaqlı",
+            "Bərabəraralıqlı",
+            "Bərabərsahəli"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-orta_q2",
+          "text": "Gəmiçilikdə istiqaməti düzgün müəyyən etmək üçün hansı proyeksiya daha əlverişlidir?",
+          "options": [
+            "Bərabərbucaqlı",
+            "İxtiyari",
+            "Bərabəraralıqlı",
+            "Bərabərsahəli"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-orta_q3",
+          "text": "Meridian və paralellər arasındakı bucağın 90°-dən fərqli olması nəyi göstərir?",
+          "options": [
+            "Təhrifin olmadığını",
+            "Miqyasın böyük olduğunu",
+            "Sahələrin düz verildiyini",
+            "Bucaqların təhrif edildiyini"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-orta_q4",
+          "text": "Bucaqların təhrif olunması coğrafi obyektlərdə birbaşa nəyin dəyişməsinə səbəb olur?",
+          "options": [
+            "Formanın",
+            "Adın",
+            "Mütləq hündürlüyün",
+            "Coğrafi enliyin"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-orta_q5",
+          "text": "Eyni ölçülü vərəqdə hansı ərazinin xəritəsində generalizasiya ən güclü olar?",
+          "options": [
+            "Dünyanın",
+            "Abşeron yarımadasının",
+            "Avrasiyanın",
+            "Azərbaycanın"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-orta_q6",
+          "text": "Siyasi xəritə ilə fiziki xəritə müqayisə olunanda hansı fikir doğrudur?",
+          "options": [
+            "Fiziki xəritədə daha az məlumat olur",
+            "Siyasi xəritə daha çox ümumiləşdirilir",
+            "Siyasi xəritədə miqyas olmur",
+            "Fiziki xəritədə su obyekti olmur"
+          ],
+          "answer": 1,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-orta_q7",
+          "text": "Kiçik ərazilərin topoqrafik xəritələri haqqında doğru fikir hansıdır?",
+          "options": [
+            "Şərti işarələri az olur",
+            "Güclü ümumiləşdirilir",
+            "Təhriflər çox kiçik olur",
+            "Miqyası çox kiçik olur"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-orta_q8",
+          "text": "Konus proyeksiyasında qlobus konusla hansı enlik yaxınlığında kəsişəndə həmin paralel boyu təhrif olmur?",
+          "options": [
+            "60°",
+            "0°",
+            "23,5°",
+            "90°"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-orta_q9",
+          "text": "Paralel üzrə 1° qövs 40-cı enlikdə 85,4 km-dir. Bakı (50° ş.u.) ilə Ankara (33° ş.u.) arasında məsafə təqribən nədir?",
+          "options": [
+            "1700 km",
+            "854 km",
+            "1452 km",
+            "1887 km"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-orta_q10",
+          "text": "Meridian üzrə 1° qövs təqribən 111 km-dir. Eyni meridianda 15° şm.e. ilə 15° c.e. arasında məsafə nə qədərdir?",
+          "options": [
+            "4440 km",
+            "1665 km",
+            "2220 km",
+            "3330 km"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-orta_q11",
+          "text": "Xəritənin miqyası 1 : 30 000 000-dur. 10 sm-lik məsafə yerdə neçə km-dir?",
+          "options": [
+            "300 km",
+            "30 000 km",
+            "1300 km",
+            "3000 km"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 8
+        },
+        {
+          "id": "ksq10-2-orta_q12",
+          "text": "Dünya xəritəsində Qrenlandiyanın Avstraliyadan böyük görünməsi nə ilə izah olunur?",
+          "options": [
+            "Qrenlandiyanın buzla örtülməsi ilə",
+            "Yüksək enliklərdə sahə təhrifi ilə",
+            "Xəritənin miqyassız olması ilə",
+            "Avstraliyanın okeanda yerləşməsi ilə"
+          ],
+          "answer": 1,
+          "topic": "xerite",
+          "points": 8
+        },
+        {
+          "id": "ksq10-2-orta_q13",
+          "text": "Kartoqrafik proyeksiyalar təhrif xüsusiyyətinə görə hansı qruplara ayrılır?",
+          "options": [
+            "Silindrik, konus, azimutal",
+            "Bərabərbucaqlı, bərabərsahəli, ixtiyari",
+            "Fiziki, siyasi, iqtisadi",
+            "Kiçik, orta, böyük miqyaslı"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-2-orta_q14",
+          "text": "Həndəsi fiqurlara görə proyeksiyaların qrupu hansıdır?",
+          "options": [
+            "Bərabərbucaqlı, bərabərsahəli, ixtiyari",
+            "Topoqrafik, icmal, tematik",
+            "Silindrik, konus, azimutal",
+            "Fiziki, siyasi, ümumcoğrafi"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-2-orta_q15",
+          "text": "Geoloji xəritədə su obyektlərinin də göstərilməsinin səbəbi nədir?",
+          "options": [
+            "Xəritəni daha rəngli etmələri",
+            "Xəritənin məzmunu ilə bağlı olmaları",
+            "Proyeksiyanı müəyyən etmələri",
+            "Miqyası əvəz etmələri"
+          ],
+          "answer": 1,
+          "topic": "xerite",
+          "points": 9
+        },
+        {
+          "id": "ksq10-2-orta_q16",
+          "text": "Ekvatorboyu ərazilərin xəritəsi üçün hansı proyeksiya daha uyğundur?",
+          "options": [
+            "Konus",
+            "Qütb azimutal",
+            "Silindrik",
+            "Psevdokonus"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-2-cetin",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 2",
+      "title": "10-cu sinif · KSQ 2 (Çətin)",
+      "level": "Çətin",
+      "desc": "Yer səthinin təsviri – çətin səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-2-cetin_q1",
+          "text": "40° paralel üzrə 20° q.u. ilə 40° ş.u. arasındakı məsafə xəritədə 20 sm-dir (1° = 85,4 km). Xüsusi miqyas təqribən nədir?",
+          "options": [
+            "1 sm-də 171 km",
+            "1 sm-də 85 km",
+            "1 sm-də 256 km",
+            "1 sm-də 512 km"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-cetin_q2",
+          "text": "Dünya xəritəsinin miqyası 1 : 30 000 000-dur. 0° meridianda 15° şm.e. və 15° c.e. nöqtələri arasında 10 sm ölçülüb (1° = 111 km). Təhrif təqribən nə qədərdir?",
+          "options": [
+            "330 km",
+            "33 km",
+            "660 km",
+            "1110 km"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-cetin_q3",
+          "text": "1 : 600 000 miqyaslı xəritədə 38° və 42° şm.e. arasında meridian üzrə 70 sm ölçülüb (1° = 111 km). Təhrif neçə km-dir?",
+          "options": [
+            "24 km",
+            "70 km",
+            "48 km",
+            "12 km"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-cetin_q4",
+          "text": "1 : 500 000 miqyaslı xəritədə 40° paraleldə 45° və 50° ş.u. arası 80 sm-dir (1° = 85,4 km). Təhrif neçə km-dir?",
+          "options": [
+            "13 km",
+            "54 km",
+            "80 km",
+            "27 km"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-cetin_q5",
+          "text": "50° c.e.-də 1° paralel qövsü 71,7 km-dir. 30° ş.u. ilə 70° ş.u. arasında məsafə nə qədərdir?",
+          "options": [
+            "2151 km",
+            "3416 km",
+            "2868 km",
+            "4440 km"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-cetin_q6",
+          "text": "Qrenlandiya 2,2 mln km², Afrika 30 mln km²-dir. Sahə nisbətinin düzgün saxlanması üçün hansı proyeksiya seçilməlidir?",
+          "options": [
+            "Bərabərbucaqlı",
+            "Bərabərsahəli",
+            "Bərabəraralıqlı",
+            "Perspektiv"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-cetin_q7",
+          "text": "Xəritədə paralellər çevrə, meridianlar isə mərkəzdən çıxan radiuslar şəklindədir. Bu xəritədə ən çox hansı ərazi təsvir edilib?",
+          "options": [
+            "Hindistan",
+            "Antarktida",
+            "Amazoniya",
+            "Saxara"
+          ],
+          "answer": 1,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-cetin_q8",
+          "text": "Eyni vərəqdə verilən ərazilərin xəritələrində generalizasiyanın artma sırası hansıdır?",
+          "options": [
+            "Azərbaycan – Abşeron – Dünya – Asiya",
+            "Abşeron – Azərbaycan – Asiya – Dünya",
+            "Asiya – Dünya – Abşeron – Azərbaycan",
+            "Dünya – Asiya – Azərbaycan – Abşeron"
+          ],
+          "answer": 1,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-cetin_q9",
+          "text": "Kanadanın ərazisi mülayim və yüksək enliklərdədir. Onun xəritəsi ilə İndoneziyanın xəritəsi üçün uyğun proyeksiya cütü hansıdır?",
+          "options": [
+            "Konus – azimutal",
+            "Silindrik – konus",
+            "Konus – silindrik",
+            "Silindrik – azimutal"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-cetin_q10",
+          "text": "İki nöqtə arasında xəritədə miqyasla tapılan məsafə 3500 km, dərəcə şəbəkəsi ilə 3330 km-dir. Nəticə nədir?",
+          "options": [
+            "Təhrif 6830 km-dir",
+            "Təhrif 170 km-dir",
+            "Təhrif yoxdur",
+            "Baş miqyas yanlış yazılıb"
+          ],
+          "answer": 1,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-2-cetin_q11",
+          "text": "Bərabərbucaqlı xəritədə sahə hesablamaq niyə məqsədəuyğun deyil?",
+          "options": [
+            "Meridianlar göstərilmir",
+            "Miqyas ümumiyyətlə olmur",
+            "Sahə və forma güclü təhrif olunur",
+            "Bucaqlar tamamilə itirilir"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 8
+        },
+        {
+          "id": "ksq10-2-cetin_q12",
+          "text": "Xəritədə 2 sm yerdə 50 km-ə uyğundur. Ədədi miqyas hansıdır?",
+          "options": [
+            "1 : 2 500 000",
+            "1 : 1 000 000",
+            "1 : 250 000",
+            "1 : 5 000 000"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 8
+        },
+        {
+          "id": "ksq10-2-cetin_q13",
+          "text": "Hansı halda xəritədəki obyektlərin sayı daha çox olar (eyni vərəq ölçüsündə)?",
+          "options": [
+            "Ərazi genişləndikdə",
+            "Miqyasın məxrəci artdıqda",
+            "Generalizasiya gücləndikdə",
+            "Miqyas böyüdükdə"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 8
+        },
+        {
+          "id": "ksq10-2-cetin_q14",
+          "text": "Qlobusdan müstəvi xəritəyə keçiddə “dilimlər” arasındakı boşluqların doldurulması nə ilə nəticələnir?",
+          "options": [
+            "Obyektlərin dartılıb təhrif olunması ilə",
+            "Meridianların tam yox olması ilə",
+            "Yerin ölçülərinin dəqiqləşməsi ilə",
+            "Miqyasın hər yerdə eyniləşməsi ilə"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 8
+        },
+        {
+          "id": "ksq10-2-cetin_q15",
+          "text": "80 sm² sahəli göl 1 : 100 000 miqyaslı xəritədədir. Gölün həqiqi sahəsi nə qədərdir?",
+          "options": [
+            "0,8 km²",
+            "8 km²",
+            "800 km²",
+            "80 km²"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 9
+        },
+        {
+          "id": "ksq10-2-cetin_q16",
+          "text": "Ekvatorda yerləşən A və B arasında 22,5° uzunluq fərqi var (1° = 111,3 km). Məsafə təqribən nədir?",
+          "options": [
+            "2225 km",
+            "1252 km",
+            "5008 km",
+            "2504 km"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-3-asan",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 3",
+      "title": "10-cu sinif · KSQ 3 (Asan)",
+      "level": "Asan",
+      "desc": "Yer qabığının inkişaf tarixi – asan səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-3-asan_q1",
+          "text": "Yerin geoloji inkişaf tarixində ən böyük zaman vahidi hansıdır?",
+          "options": [
+            "Era",
+            "Dövr",
+            "Epoxa",
+            "Eon"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-asan_q2",
+          "text": "Süxurların tərkibində canlı qalıqları tapılmadığı üçün “gizli həyat” adlanan eon hansıdır?",
+          "options": [
+            "Kriptozoy",
+            "Kaynozoy",
+            "Mezozoy",
+            "Fanerozoy"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-asan_q3",
+          "text": "Süxurların bir-birinə nəzərən təyin olunan yaşı necə adlanır?",
+          "options": [
+            "Nisbi yaş",
+            "Mütləq yaş",
+            "Radioaktiv yaş",
+            "Bioloji yaş"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-asan_q4",
+          "text": "Süxurların mütləq yaşı hansı metodla təyin edilir?",
+          "options": [
+            "Vizual müşahidə",
+            "Radioaktiv metod",
+            "Sorğu metodu",
+            "Kartoqrafik metod"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-asan_q5",
+          "text": "Qədim orqanizm qalıqlarını öyrənən elm hansıdır?",
+          "options": [
+            "Petroqrafiya",
+            "Geomorfologiya",
+            "Paleontologiya",
+            "Seysmologiya"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-asan_q6",
+          "text": "Yer qabığının cavan və hərəkətli sahələri necə adlanır?",
+          "options": [
+            "Qalxanlar",
+            "Sineklizlər",
+            "Platformalar",
+            "Geosinklinallar"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-asan_q7",
+          "text": "Yer qabığının qədim və sabit hissələri necə adlanır?",
+          "options": [
+            "Geosinklinallar",
+            "Antiklinallar",
+            "Platformalar",
+            "Riftlər"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-asan_q8",
+          "text": "Azərbaycanın ən yüksək zirvəsi hansıdır?",
+          "options": [
+            "Babadağ",
+            "Bazardüzü",
+            "Şahdağ",
+            "Gamışdağ"
+          ],
+          "answer": 1,
+          "topic": "azerbaycan",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-asan_q9",
+          "text": "Azərbaycan ərazisinin 4/5 hissəsini hansı eranın çökmə süxurları əhatə edir?",
+          "options": [
+            "Kaynozoy",
+            "Mezozoy",
+            "Paleozoy",
+            "Proterozoy"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-asan_q10",
+          "text": "Palçıq vulkanları başqa necə adlandırılır?",
+          "options": [
+            "Sönmüş vulkanlar",
+            "Qalxanvari vulkanlar",
+            "Psevdovulkanlar",
+            "Sualtı vulkanlar"
+          ],
+          "answer": 2,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-asan_q11",
+          "text": "Süxurların dağılması və daşınması prosesi necə adlanır?",
+          "options": [
+            "Akkumulyasiya",
+            "Denudasiya",
+            "Vulkanizm",
+            "Metamorfizm"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-3-asan_q12",
+          "text": "Süxurların toplanması prosesi necə adlanır?",
+          "options": [
+            "Denudasiya",
+            "Abraziya",
+            "Aşınma",
+            "Akkumulyasiya"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-3-asan_q13",
+          "text": "Yağış və qar sularının süxurları yuması ilə yaranan quru dərələr hansılardır?",
+          "options": [
+            "Estuarilər",
+            "Kanyonlar",
+            "Troqlar",
+            "Yarğanlar"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-3-asan_q14",
+          "text": "Dəniz dalğalarının fəaliyyəti ilə yaranan düzənliklər necə adlanır?",
+          "options": [
+            "Abraziya düzənlikləri",
+            "Lava yaylaları",
+            "Morena düzənlikləri",
+            "Allüvial düzənliklər"
+          ],
+          "answer": 0,
+          "topic": "hidrosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-3-asan_q15",
+          "text": "Gilli süxurları kəsən çayların yaratdığı geniş dərələr necə adlandırılır?",
+          "options": [
+            "Dar dərbəndlər",
+            "U-şəkilli dərələr",
+            "V-şəkilli dərələr",
+            "Kanyonlar"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 9
+        },
+        {
+          "id": "ksq10-3-asan_q16",
+          "text": "İnsanların yaratdığı kanal, bənd və yollar hansı relyef formasına aiddir?",
+          "options": [
+            "Tektonik relyef",
+            "Arid relyef",
+            "Antropogen relyef",
+            "Buzlaq relyefi"
+          ],
+          "answer": 2,
+          "topic": "litosfer",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-3-orta",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 3",
+      "title": "10-cu sinif · KSQ 3 (Orta)",
+      "level": "Orta",
+      "desc": "Yer qabığının inkişaf tarixi – orta səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-3-orta_q1",
+          "text": "Platformanın kristallik bünövrəsi əsasən hansı süxurlardan təşkil olunub?",
+          "options": [
+            "Maqmatik və metamorfik",
+            "Duz və əhəngdaşı",
+            "Gil və qum",
+            "Yalnız çökmə"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-orta_q2",
+          "text": "Aşağıdakılardan hansı cavan platformadır?",
+          "options": [
+            "Antarktida platforması",
+            "Şərqi Avropa platforması",
+            "Sibir platforması",
+            "Turan platforması"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-orta_q3",
+          "text": "Aşağıdakılardan hansı qədim platformadır?",
+          "options": [
+            "Skif",
+            "Qərbi Sibir",
+            "Turan",
+            "Sibir"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-orta_q4",
+          "text": "Geosinklinalın inkişafının birinci mərhələsində nə baş verir?",
+          "options": [
+            "Dağlar tam aşınıb hamarlanır",
+            "Platforma qalxanı yaranır",
+            "Qırışıqlar buzlaqla örtülür",
+            "Yer qabığı enir, çökmələr toplanır"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-orta_q5",
+          "text": "Sinklinal və antiklinal nəyi ifadə edir?",
+          "options": [
+            "Lava və kül örtüyünü",
+            "Aşınma və çökmə prosesini",
+            "Enmə və qalxma qırışıqlarını",
+            "Cavan və qədim platformanı"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-orta_q6",
+          "text": "Süxurlar normal yatıbsa, onların nisbi yaşı barədə hansı fikir doğrudur?",
+          "options": [
+            "Yaş yalnız rənglə müəyyən edilir",
+            "Bütün qatlar eyni yaşdadır",
+            "Alt qat üst qatdan qədimdir",
+            "Üst qat alt qatdan qədimdir"
+          ],
+          "answer": 2,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-orta_q7",
+          "text": "Uranın parçalanmasına əsasən süxurun yaşını müəyyən etmək üçün nəyin miqdarı ölçülür?",
+          "options": [
+            "Silisiumun",
+            "Qurğuşunun",
+            "Kalsiumun",
+            "Alüminiumun"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-orta_q8",
+          "text": "Fanerozoy süxurlarında canlı qalıqlarının bol olmasının səbəbi nədir?",
+          "options": [
+            "Vulkanların tam sönməsi",
+            "Süxurların yaşının naməlum olması",
+            "Orqanizmlərdə skeletin formalaşması",
+            "Okeanların quruması"
+          ],
+          "answer": 2,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-orta_q9",
+          "text": "Palçıq vulkanları püskürən zaman səthə çıxan gil-palçıq kütləsi necə adlanır?",
+          "options": [
+            "Salza",
+            "Morena",
+            "Lava",
+            "Maqma"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-orta_q10",
+          "text": "Azərbaycanda palçıq vulkanlarının yaranmasına səbəb olan şərait hansıdır?",
+          "options": [
+            "Qalın buzlaq örtüyü",
+            "Seysmiklik və çökmə süxurlar",
+            "Qranit bünövrənin səthə çıxması",
+            "Qədim platforma və qalxanlar"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-orta_q11",
+          "text": "Böyük Qafqaz hansı istiqamətdə uzanır?",
+          "options": [
+            "Şimal-qərbdən cənub-şərqə",
+            "Cənub-qərbdən şimal-şərqə",
+            "Şimaldan cənuba",
+            "Qərbdən şimala"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-3-orta_q12",
+          "text": "Hansı silsilə Kiçik Qafqaza aiddir?",
+          "options": [
+            "Talış dağları",
+            "Murovdağ",
+            "Baş Suayrıcı",
+            "Yan silsilə"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-3-orta_q13",
+          "text": "Kvars qumları əsasən hansı sahədə istifadə olunur?",
+          "options": [
+            "Şüşə istehsalında",
+            "Alüminium əridilməsində",
+            "Gübrə istehsalında",
+            "Yanacaq istehsalında"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-3-orta_q14",
+          "text": "Bentonit gilinin Azərbaycanda məşhur yatağı hansıdır?",
+          "options": [
+            "Daşkəsən",
+            "Neftçala",
+            "Hacıvəli",
+            "Daşsalahlı"
+          ],
+          "answer": 3,
+          "topic": "azerbaycan",
+          "points": 8
+        },
+        {
+          "id": "ksq10-3-orta_q15",
+          "text": "Yarğanın inkişafının son mərhələsində yaranan, dibi bitki ilə örtülən dərə necə adlanır?",
+          "options": [
+            "Karst",
+            "Qobu",
+            "Kanyon",
+            "Troq"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-3-orta_q16",
+          "text": "Azərbaycanda Dövlət Təbiət Qoruğu statusu verilən obyektlər hansılardır?",
+          "options": [
+            "Neft buruqları",
+            "Duz mədənləri",
+            "Palçıq vulkanları qrupu",
+            "Daş karxanaları"
+          ],
+          "answer": 2,
+          "topic": "azerbaycan",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-3-cetin",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 3",
+      "title": "10-cu sinif · KSQ 3 (Çətin)",
+      "level": "Çətin",
+      "desc": "Yer qabığının inkişaf tarixi – çətin səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-3-cetin_q1",
+          "text": "Geoloji xəritədə bir ərazidə Mezozoy çökmə və vulkanik süxurları geniş yayılıb. Bu, hansı ərazi ola bilər?",
+          "options": [
+            "Abşeron sahilləri",
+            "Kür-Araz ovalığı",
+            "Böyük və Kiçik Qafqaz dağları",
+            "Samur-Dəvəçi ovalığı"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-cetin_q2",
+          "text": "Geosinklinaldan platformaya keçidin düzgün ardıcıllığı hansıdır?",
+          "options": [
+            "Qırışma – hamarlanma – ilk enmə",
+            "Enmə – qırışma və qalxma – hamarlanma",
+            "Qalxma – hamarlanma – çökmə toplanması",
+            "Hamarlanma – enmə – qalxma"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-cetin_q3",
+          "text": "Platformada faydalı qazıntıların yerləşməsi barədə hansı mühakimə daha əsaslıdır?",
+          "options": [
+            "Yanacaq yalnız kristallik bünövrədədir",
+            "Bütün filizlər yalnız çökmə örtükdədir",
+            "Neft qalxanda, filizlər üst qatdadır",
+            "Filizlər qalxanda, yanacaq çökmə örtükdədir"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-cetin_q4",
+          "text": "Filiz yataqlarının Kiçik Qafqazda çox olmasını ən yaxşı nə izah edir?",
+          "options": [
+            "Keçmiş maqmatik proseslərin güclü olması",
+            "Dəniz abraziyasının güclü olması",
+            "Allüvial çöküntülərin qalınlığı",
+            "Arid iqlimin hökm sürməsi"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-cetin_q5",
+          "text": "Qafqaz dağları ildə orta hesabla 1 sm qalxarsa, 5 m hündürləşmək üçün nə qədər vaxt lazımdır?",
+          "options": [
+            "500 il",
+            "50 il",
+            "200 il",
+            "5000 il"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-cetin_q6",
+          "text": "Tavalar ildə 2 sm aralanarsa, 500 min ildə onların arasındakı məsafə nə qədər artar?",
+          "options": [
+            "100 km",
+            "25 km",
+            "10 km",
+            "1 km"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-cetin_q7",
+          "text": "Arid iqlimli, bitki örtüyü seyrək gilli ərazidə hansı relyef formalarının yaranması daha çox gözlənilir?",
+          "options": [
+            "Yarğan, qobu və bedlendlər",
+            "Abraziya terrasları",
+            "Troq dərələri və morenalar",
+            "Karst quyuları və mağaralar"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-cetin_q8",
+          "text": "Kür-Araz ovalığının daxili və Xəzərsahili hissələrində üstün düzənlik tipləri müvafiq olaraq hansılardır?",
+          "options": [
+            "Lava və morena",
+            "Morena və allüvial",
+            "Abraziya və buzlaq",
+            "Allüvial və abraziya"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-cetin_q9",
+          "text": "Dördüncü dövrün vulkan külləri və lavaları harada üstünlük təşkil edir?",
+          "options": [
+            "Samur-Dəvəçi ovalığında",
+            "Abşeron sahilində",
+            "Kür-Araz ovalığında",
+            "Qarabağ vulkanik yaylasında"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-cetin_q10",
+          "text": "Atlantik okeanının dibində orta okean silsiləsindən uzaqlaşdıqca süxurların yaşı necə dəyişir?",
+          "options": [
+            "Azalır",
+            "Dəyişmir",
+            "Əvvəl artıb sonra sıfır olur",
+            "Artır"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-3-cetin_q11",
+          "text": "Bir kəsilişdə alt qatda balıq, orta qatda dinozavr, üst qatda mamont qalığı var. Hansı nəticə doğrudur?",
+          "options": [
+            "Dinozavrlı qat ən cavandır",
+            "Mamontlu qat ən qədimdir",
+            "Balıqlı qat nisbi yaşca ən qədimdir",
+            "Qatların yaşı müqayisə edilə bilməz"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-3-cetin_q12",
+          "text": "Hansı faydalı qazıntı – yataq uyğunluğu düzgündür?",
+          "options": [
+            "Kvars qumu – Daşsalahlı",
+            "Dəmir filizi – Daşkəsən",
+            "Bentonit gili – Neftçala",
+            "Çökmə duz – Daşkəsən"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-3-cetin_q13",
+          "text": "İslandiyada tavaların aralandığı ərazidə hansı hadisələr daha çox gözlənilir?",
+          "options": [
+            "Qalın platforma örtüyünün yaranması",
+            "Vulkanizm və zəlzələlər",
+            "Geotermik pillənin çox böyüməsi",
+            "Dağların tam hamarlanması"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-3-cetin_q14",
+          "text": "Azərbaycanda mineral bulaqların iqtisadi əhəmiyyəti ən çox hansı sahədə özünü göstərir?",
+          "options": [
+            "Qara metallurgiyada",
+            "Şüşə istehsalında",
+            "Kurort-turizm sahəsində",
+            "Meşə təsərrüfatında"
+          ],
+          "answer": 2,
+          "topic": "litosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-3-cetin_q15",
+          "text": "Zəngəzur və Dərələyəz silsilələri əsasən hansı ərazidə yerləşir?",
+          "options": [
+            "Naxçıvanda",
+            "Abşeronda",
+            "Şirvanda",
+            "Lənkəranda"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-3-cetin_q16",
+          "text": "Bazardüzü (4466 m) Babadağdan (3629 m) neçə metr hündürdür?",
+          "options": [
+            "937 m",
+            "837 m",
+            "1137 m",
+            "737 m"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-4-asan",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 4",
+      "title": "10-cu sinif · KSQ 4 (Asan)",
+      "level": "Asan",
+      "desc": "İqlim ehtiyatları – asan səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-4-asan_q1",
+          "text": "Günəş istiliyinin təsiri ilə suyun maye halından qaz halına keçməsi necə adlanır?",
+          "options": [
+            "Sublimasiya",
+            "İnfiltrasiya",
+            "Kondensasiya",
+            "Buxarlanma"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-asan_q2",
+          "text": "Müəyyən temperaturda səthdən maksimum buxarlana bilən suyun miqdarı necə adlanır?",
+          "options": [
+            "Mütləq rütubət",
+            "Faktik buxarlanma",
+            "Mümkün buxarlanma",
+            "Nisbi rütubət"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-asan_q3",
+          "text": "Yer kürəsində neçə istilik qurşağı ayrılır?",
+          "options": [
+            "13",
+            "7",
+            "3",
+            "5"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-asan_q4",
+          "text": "1 m³ havada olan su buxarının qramlarla miqdarı necə adlanır?",
+          "options": [
+            "Rütubətlilik əmsalı",
+            "Mütləq rütubətlilik",
+            "Buxarlanma qabiliyyəti",
+            "Nisbi rütubətlilik"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-asan_q5",
+          "text": "Yağıntının mümkün buxarlanmaya nisbəti nəyi göstərir?",
+          "options": [
+            "Rütubətlilik əmsalını",
+            "Nisbi rütubəti",
+            "Mütləq rütubəti",
+            "İstilik balansını"
+          ],
+          "answer": 0,
+          "topic": "atmosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-asan_q6",
+          "text": "Rütubətlilik əmsalı 1-dən kiçik olan quraq iqlim necə adlanır?",
+          "options": [
+            "Arid iqlim",
+            "Nival iqlim",
+            "Humid iqlim",
+            "Musson iqlimi"
+          ],
+          "answer": 0,
+          "topic": "atmosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-asan_q7",
+          "text": "Kür-Araz ovalığında orta illik temperatur təqribən nə qədərdir?",
+          "options": [
+            "+4,5 °C",
+            "0 °C",
+            "+24,5 °C",
+            "+14,5 °C"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-asan_q8",
+          "text": "Azərbaycanda ərazinin 50%-dən çoxunu əhatə edən iqlim tipi hansıdır?",
+          "options": [
+            "Mülayim-isti",
+            "Soyuq iqlim",
+            "Yarımsəhra və quru çöl",
+            "Dağ-tundra"
+          ],
+          "answer": 2,
+          "topic": "atmosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-asan_q9",
+          "text": "Azərbaycanda dağ-tundra iqlimi hansı hündürlükdən yuxarıda yayılıb?",
+          "options": [
+            "2700 m",
+            "4400 m",
+            "600 m",
+            "1000 m"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-asan_q10",
+          "text": "İstixana qazlarının 65%-ni hansı qaz təşkil edir?",
+          "options": [
+            "Metan",
+            "Ozon",
+            "Arqon",
+            "Karbon qazı"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-asan_q11",
+          "text": "Aqroiqlim ehtiyatlarında fəal temperaturların cəmi hansı həddən yuxarı temperaturlara görə hesablanır?",
+          "options": [
+            "0 °C",
+            "+20 °C",
+            "+10 °C",
+            "+5 °C"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-4-asan_q12",
+          "text": "2012-ci ildə günəş panelləri istehsal edən “Azgüntex” zavodu hansı şəhərdə tikilib?",
+          "options": [
+            "Sumqayıtda",
+            "Mingəçevirdə",
+            "Şirvanda",
+            "Gəncədə"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-4-asan_q13",
+          "text": "Tropik səhra iqliminin formalaşmasında materiklərin qərb sahillərindən keçən hansı amil rol oynayır?",
+          "options": [
+            "İsti cərəyanlar",
+            "Qərb küləkləri",
+            "Soyuq cərəyanlar",
+            "Musson küləkləri"
+          ],
+          "answer": 2,
+          "topic": "atmosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-4-asan_q14",
+          "text": "Düzənliklərdən dağlara doğru havanın temperaturu necə dəyişir?",
+          "options": [
+            "Artır",
+            "Əvvəl artıb sonra sabit qalır",
+            "Dəyişmir",
+            "Azalır"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-4-asan_q15",
+          "text": "Materiklərin şərq sahillərində rütubətli tropik iqlimi hansı küləklər formalaşdırır?",
+          "options": [
+            "Qütb küləkləri",
+            "Passatlar",
+            "Qərb küləkləri",
+            "Fyonlar"
+          ],
+          "answer": 1,
+          "topic": "atmosfer",
+          "points": 9
+        },
+        {
+          "id": "ksq10-4-asan_q16",
+          "text": "İqlim dəyişmələri ilə bağlı 1979-cu ildə beynəlxalq konfrans hansı şəhərdə keçirilib?",
+          "options": [
+            "Bakıda",
+            "Cenevrədə",
+            "Kiotoda",
+            "Parisdə"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-4-orta",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 4",
+      "title": "10-cu sinif · KSQ 4 (Orta)",
+      "level": "Orta",
+      "desc": "İqlim ehtiyatları – orta səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-4-orta_q1",
+          "text": "Tropik səhralarda temperatur yüksək olsa da faktik buxarlanmanın az olmasının səbəbi nədir?",
+          "options": [
+            "Küləklərin olmaması",
+            "Havanın nisbi rütubətinin yüksək olması",
+            "Günəş şüasının az düşməsi",
+            "Yağıntıların az olması"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-orta_q2",
+          "text": "Rütubətlilik əmsalı 0,2, mümkün buxarlanma 1000 mm-dirsə, illik yağıntı nə qədərdir?",
+          "options": [
+            "500 mm",
+            "800 mm",
+            "200 mm",
+            "2000 mm"
+          ],
+          "answer": 2,
+          "topic": "atmosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-orta_q3",
+          "text": "İllik yağıntı 300 mm, mümkün buxarlanma 1200 mm-dirsə, rütubətlilik əmsalı neçədir?",
+          "options": [
+            "4",
+            "0,4",
+            "0,25",
+            "0,9"
+          ],
+          "answer": 2,
+          "topic": "atmosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-orta_q4",
+          "text": "Arid ərazilərdə hansı təsərrüfat üstünlük təşkil edir?",
+          "options": [
+            "Yay otlaqları və maralçılıq",
+            "Suvarma əkinçiliyi və qış otlaqları",
+            "Dəmyə çayçılıq və meşəçilik",
+            "Torf çıxarılması və ovçuluq"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-orta_q5",
+          "text": "Azərbaycanda rütubətlilik əmsalı vahiddən böyük olan ərazilər hansılardır?",
+          "options": [
+            "Yüksək və orta dağlıqlar",
+            "Abşeron yarımadası",
+            "Kür-Araz ovalığı",
+            "Araz boyu düzənliklər"
+          ],
+          "answer": 0,
+          "topic": "azerbaycan",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-orta_q6",
+          "text": "Yayı isti və rütubətli, qışı isti və quraq keçən iqlimin yaranmasında əsas amillər hansılardır?",
+          "options": [
+            "Zəlzələlər və vulkanizm",
+            "Süxurların tərkibi və torpaq növü",
+            "Əhalinin sıxlığı və sənaye",
+            "Coğrafi enlik və hava kütlələrinin dəyişməsi"
+          ],
+          "answer": 3,
+          "topic": "atmosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-orta_q7",
+          "text": "Əkinçilik üçün ən əlverişli aqroiqlim şəraiti harada olar?",
+          "options": [
+            "İstilik çox, əmsal sıfıra yaxın",
+            "İstilik az, əmsal vahiddən çox böyük",
+            "İstilik az, əmsal sıfıra yaxın",
+            "İstilik kifayət, əmsal vahidə yaxın"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-orta_q8",
+          "text": "Tropik səhralarda əkinçilik əsasən hansı mənbələrin hesabına mümkündür?",
+          "options": [
+            "Buzlaqların birbaşa əriməsi",
+            "Tranzit çaylar və yeraltı sular",
+            "Bol atmosfer yağıntıları",
+            "Bataqlıq suları"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-orta_q9",
+          "text": "Kür-Araz ovalığında və Abşeronda fəal temperaturların cəmi neçədir?",
+          "options": [
+            "1500 °C civarında",
+            "3500 °C-dən yüksək",
+            "7000 °C-dən yüksək",
+            "1000 °C-dən aşağı"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-orta_q10",
+          "text": "XX əsrdə Yer kürəsində orta illik temperatur təqribən nə qədər artıb?",
+          "options": [
+            "0,6 °C",
+            "4 °C",
+            "6 °C",
+            "2,5 °C"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-orta_q11",
+          "text": "BMT proqnozlarına görə XXI əsrin sonuna orta illik temperatur nə qədər arta bilər?",
+          "options": [
+            "10 °C-yə qədər",
+            "15 °C-yə qədər",
+            "4 °C-yə qədər",
+            "0,4 °C-yə qədər"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-4-orta_q12",
+          "text": "İqlimə antropogen təsirə aid olmayan hansıdır?",
+          "options": [
+            "Yer oxunun meyilliliyinin dəyişməsi",
+            "Zərərli qazların atmosferə atılması",
+            "Atmosferdə aerozolların artması",
+            "İstixana effektinin güclənməsi"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-4-orta_q13",
+          "text": "Azərbaycanda günəşli saatların ən az olduğu ərazilərdən biri hansıdır?",
+          "options": [
+            "Naxçıvan düzənlikləri",
+            "Kür-Araz ovalığı",
+            "Abşeron yarımadası",
+            "Lənkəran ovalığı"
+          ],
+          "answer": 3,
+          "topic": "azerbaycan",
+          "points": 8
+        },
+        {
+          "id": "ksq10-4-orta_q14",
+          "text": "İqlim tipləri hansı qurşaqlarda daha çox ayrılır?",
+          "options": [
+            "Yalnız ekvatorial",
+            "Tropik, subtropik və mülayim",
+            "Subarktik və subantarktik",
+            "Arktik və antarktik"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-4-orta_q15",
+          "text": "Azərbaycanda düzənlikdən yüksək dağlığa iqlim tiplərinin bir-birini əvəz etməsinə əsas səbəb nədir?",
+          "options": [
+            "Saat qurşağının dəyişməsi",
+            "Əhalinin azalması",
+            "Mütləq hündürlüyün artması",
+            "Coğrafi uzunluğun dəyişməsi"
+          ],
+          "answer": 2,
+          "topic": "litosfer",
+          "points": 9
+        },
+        {
+          "id": "ksq10-4-orta_q16",
+          "text": "Qədim buzlaşmanın nəticəsi hansıdır?",
+          "options": [
+            "Təbii zonaların yerdəyişməsi",
+            "Yerin fırlanmasının dayanması",
+            "Ekvatorun yerinin dəyişməsi",
+            "Günəşin ölçüsünün dəyişməsi"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-4-cetin",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 4",
+      "title": "10-cu sinif · KSQ 4 (Çətin)",
+      "level": "Çətin",
+      "desc": "İqlim ehtiyatları – çətin səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-4-cetin_q1",
+          "text": "Ekvatorial meşə (yağıntı 2000 mm, buxarlanma qabiliyyəti 1500 mm) üçün rütubətlilik əmsalı təqribən neçədir?",
+          "options": [
+            "0,75",
+            "1,3",
+            "0,5",
+            "3,5"
+          ],
+          "answer": 1,
+          "topic": "atmosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-cetin_q2",
+          "text": "Rütubətlilik əmsalı 1,5, illik yağıntı 900 mm-dirsə, mümkün buxarlanma nə qədərdir?",
+          "options": [
+            "750 mm",
+            "600 mm",
+            "2400 mm",
+            "1350 mm"
+          ],
+          "answer": 1,
+          "topic": "atmosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-cetin_q3",
+          "text": "Üç ərazidə yağıntı/mümkün buxarlanma belədir: A – 400/1000, B – 600/600, C – 250/1250 mm. Quraqlığın artma sırası hansıdır?",
+          "options": [
+            "C – A – B",
+            "A – B – C",
+            "B – A – C",
+            "B – C – A"
+          ],
+          "answer": 2,
+          "topic": "atmosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-cetin_q4",
+          "text": "Dağ ətəyində (200 m) temperatur +18 °C-dirsə, hər 100 m-də 0,6 °C azalma ilə 2200 m hündürlükdə nə qədər olar?",
+          "options": [
+            "+12 °C",
+            "+6 °C",
+            "+4,8 °C",
+            "+9 °C"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-cetin_q5",
+          "text": "Düzənlikdə temperaturu +15 °C olan yerlə zirvədə 0 °C olan yer arasında hündürlük fərqi təqribən nə qədərdir?",
+          "options": [
+            "4000 m",
+            "900 m",
+            "1500 m",
+            "2500 m"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-cetin_q6",
+          "text": "Havada faktik su buxarı 9 q/m³, həmin temperaturda doyma həddi 15 q/m³-dirsə, nisbi rütubət neçə faizdir?",
+          "options": [
+            "40%",
+            "67%",
+            "24%",
+            "60%"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-cetin_q7",
+          "text": "Eyni mütləq rütubətdə havanın temperaturu yüksəlsə, nisbi rütubət necə dəyişər?",
+          "options": [
+            "Azalar",
+            "Dəyişməz",
+            "Həmişə 100% olar",
+            "Artar"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-cetin_q8",
+          "text": "Buxarlanma qabiliyyəti yüksək, faktik buxarlanma isə ən az olan ərazi hansıdır?",
+          "options": [
+            "Saxara səhrası",
+            "Konqo hövzəsi",
+            "Amazon ovalığı",
+            "Sakit okeanın tropik hissəsi"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-cetin_q9",
+          "text": "Eyni enlikdə Atakama sahili quraq, Braziliyanın cənub-şərq sahili rütubətlidir. Əsas səbəb nədir?",
+          "options": [
+            "Günəş şüalarının düşmə bucağı fərqi",
+            "Gündüzün uzunluğunun fərqi",
+            "Soyuq və isti cərəyanların fərqi",
+            "Vaxt qurşaqlarının fərqi"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-cetin_q10",
+          "text": "İqlim qurşaqlarının sərhədlərinin paralellərdən kənara çıxmasını hansı amillər qrupu izah edir?",
+          "options": [
+            "Relyef, okeana yaxınlıq, cərəyanlar",
+            "Saat qurşaqları, tarix xətti, meridian",
+            "Miqyas, proyeksiya, legenda",
+            "Süxur yaşı, qırışıqlıq, faydalı qazıntı"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-4-cetin_q11",
+          "text": "Naxçıvanda Araz çayından Zəngəzur dağlarına doğru hansı iqlim ardıcıllığı gözlənilir?",
+          "options": [
+            "Soyuq – dağ-tundra – quru çöl – mülayim",
+            "Quru çöl – mülayim – soyuq – dağ-tundra",
+            "Dağ-tundra – soyuq – mülayim – quru çöl",
+            "Mülayim – quru çöl – dağ-tundra – soyuq"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-4-cetin_q12",
+          "text": "Atmosferdə aerozolların kəskin artması ilk növbədə nəyə səbəb ola bilər?",
+          "options": [
+            "Geotermik pillənin kiçilməsinə",
+            "Yer oxunun meyilliliyinin artmasına",
+            "Səthə çatan Günəş şüasının azalmasına",
+            "Maqnit qütblərinin yer dəyişməsinə"
+          ],
+          "answer": 2,
+          "topic": "atmosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-4-cetin_q13",
+          "text": "İnkişaf etmiş ölkələr aqroiqlim ehtiyatı az olsa da kənd təsərrüfatında nə üçün öndədir?",
+          "options": [
+            "İl boyu vegetasiya dövrü var",
+            "Suvarmaya ehtiyac duymurlar",
+            "Fəal temperatur cəmi daha yüksəkdir",
+            "Elm və texnikadan geniş istifadə edirlər"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-4-cetin_q14",
+          "text": "İqlimin qlobal istiləşməsinin nəticəsi sayıla bilməz:",
+          "options": [
+            "Dağ buzlaqlarının geri çəkilməsi",
+            "Quraqlıq ərazilərinin artması",
+            "Materik buzlaqlarının genişlənməsi",
+            "Dünya okeanının səviyyəsinin qalxması"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-4-cetin_q15",
+          "text": "Günəşli saatların az olduğu ərazidə günəş elektrik stansiyası tikmək üçün hansı yanaşma düzgündür?",
+          "options": [
+            "Yüksək buludluluq olan yeri seçmək",
+            "Yağıntısı ən çox olan yamacı seçmək",
+            "Rütubətlilik əmsalı ən böyük yeri seçmək",
+            "Daha çox günəşli saatı olan ərazini seçmək"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-4-cetin_q16",
+          "text": "Çay şəbəkəsi seyrək, torpaq şoranlaşmağa meyilli, bitki örtüyü yarımsəhra olan ərazidə rütubətlilik əmsalı necədir?",
+          "options": [
+            "Vahiddən xeyli kiçikdir",
+            "Vahiddən xeyli böyükdür",
+            "Vahidə bərabərdir",
+            "Təxminən ikiyə bərabərdir"
+          ],
+          "answer": 0,
+          "topic": "hidrosfer",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-5-asan",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 5",
+      "title": "10-cu sinif · KSQ 5 (Asan)",
+      "level": "Asan",
+      "desc": "Quru suları – asan səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-5-asan_q1",
+          "text": "Çayın qolları ilə birlikdə tutduğu sahə necə adlanır?",
+          "options": [
+            "Çay dərəsi",
+            "Çay hövzəsi",
+            "Suayırıcı",
+            "Subasar"
+          ],
+          "answer": 1,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-asan_q2",
+          "text": "Çay hövzələrini bir-birindən ayıran şərti xətt necə adlanır?",
+          "options": [
+            "Suayırıcı",
+            "Yataq",
+            "Mənsəb",
+            "Mənbə"
+          ],
+          "answer": 0,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-asan_q3",
+          "text": "Çayların dağıdıcı fəaliyyəti necə adlanır?",
+          "options": [
+            "Akkumulyasiya",
+            "Transqressiya",
+            "Kondensasiya",
+            "Eroziya"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-asan_q4",
+          "text": "Çayın mənsəbində qollara ayrılaraq gətirdiyi çöküntülərdən yaratdığı düzənlik necə adlanır?",
+          "options": [
+            "Estuari",
+            "Delta",
+            "Liman",
+            "Terras"
+          ],
+          "answer": 1,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-asan_q5",
+          "text": "Çay mənsəbinin dənizə doğru genişlənən qıfvarı forması necə adlanır?",
+          "options": [
+            "Meandr",
+            "Kanyon",
+            "Delta",
+            "Estuari"
+          ],
+          "answer": 3,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-asan_q6",
+          "text": "Azərbaycan ərazisində təqribən neçə çay var?",
+          "options": [
+            "8400",
+            "350",
+            "1200",
+            "25 000"
+          ],
+          "answer": 0,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-asan_q7",
+          "text": "Quru üzərində hərəkət edən buz toplantıları necə adlanır?",
+          "options": [
+            "Morenlər",
+            "Aysberqlər",
+            "Buzlaqlar",
+            "Sellər"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-asan_q8",
+          "text": "Buzlaqlar qurunun təqribən neçə faizini tutur?",
+          "options": [
+            "11%",
+            "45%",
+            "29%",
+            "3%"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-asan_q9",
+          "text": "Bataqlıqların yaranmasında əsas rol oynayan sfaqnum nədir?",
+          "options": [
+            "Ağac",
+            "Balıq",
+            "Süxur",
+            "Mamır"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-asan_q10",
+          "text": "Birinci suyadavamlı layın üzərində yerləşən yeraltı sular necə adlanır?",
+          "options": [
+            "Qrunt suları",
+            "Layarası sular",
+            "Mineral sular",
+            "Artezian suları"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-asan_q11",
+          "text": "Xəzər dənizinin səviyyəsi Dünya okeanı səviyyəsindən təqribən neçə metr aşağıdır?",
+          "options": [
+            "270 m",
+            "7 m",
+            "27 m",
+            "127 m"
+          ],
+          "answer": 2,
+          "topic": "hidrosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-5-asan_q12",
+          "text": "Xəzərin suyuna ən güclü təsir göstərən çay hansıdır?",
+          "options": [
+            "Terek",
+            "Kür",
+            "Ural",
+            "Volqa"
+          ],
+          "answer": 3,
+          "topic": "hidrosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-5-asan_q13",
+          "text": "Azərbaycanda buzlaqlar əsasən hansı zirvələrdə yayılıb?",
+          "options": [
+            "Babadağ və Kəpəz",
+            "Bazardüzü və Şahdağ",
+            "Kömürgöy və Dəmirlidağ",
+            "Gəmiqaya və Ziyarət"
+          ],
+          "answer": 1,
+          "topic": "azerbaycan",
+          "points": 8
+        },
+        {
+          "id": "ksq10-5-asan_q14",
+          "text": "Selin tərkibində daş və palçıq kütləsi neçə faizə çata bilər?",
+          "options": [
+            "10–15%",
+            "1–2%",
+            "70–80%",
+            "100%"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-5-asan_q15",
+          "text": "Çaylarda suyun yataqdan çıxaraq ətrafı basması ilə nəticələnən ani yüksəlmə necə adlanır?",
+          "options": [
+            "Eroziya bazisi",
+            "Daşqın",
+            "Estuari",
+            "Azsulu dövr"
+          ],
+          "answer": 1,
+          "topic": "hidrosfer",
+          "points": 9
+        },
+        {
+          "id": "ksq10-5-asan_q16",
+          "text": "Xəzər dənizində yaşayan qiymətli balıq qrupu hansıdır?",
+          "options": [
+            "Tuna balıqları",
+            "Treska balıqları",
+            "Nərə balıqları",
+            "Köpək balıqları"
+          ],
+          "answer": 2,
+          "topic": "hidrosfer",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-5-orta",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 5",
+      "title": "10-cu sinif · KSQ 5 (Orta)",
+      "level": "Orta",
+      "desc": "Quru suları – orta səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-5-orta_q1",
+          "text": "Çayın yuxarı axınında hansı proses daha intensivdir?",
+          "options": [
+            "Yan eroziya",
+            "Akkumulyasiya",
+            "Delta yaranması",
+            "Dib eroziyası"
+          ],
+          "answer": 3,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-orta_q2",
+          "text": "Çayların eroziya bazisi nəyin səviyyəsinə uyğun gəlir?",
+          "options": [
+            "Qar xəttinin",
+            "Suayırıcının",
+            "Mənsəbin",
+            "Mənbənin"
+          ],
+          "answer": 2,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-orta_q3",
+          "text": "Başlanğıcını yüksək dağlıqdan götürən və buzlaqla qidalanan çaylar nə vaxt bolsulu olur?",
+          "options": [
+            "Yalnız yanvarda",
+            "Yayda",
+            "Qışda",
+            "Payızın sonunda"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-orta_q4",
+          "text": "Aşağıdakı çaylardan hansı delta yaradır?",
+          "options": [
+            "Parana",
+            "Nil",
+            "Yenisey",
+            "Ob"
+          ],
+          "answer": 1,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-orta_q5",
+          "text": "Aşağıdakı çaylardan hansı estuari yaradır?",
+          "options": [
+            "Ob",
+            "Qanq",
+            "Lena",
+            "Volqa"
+          ],
+          "answer": 0,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-orta_q6",
+          "text": "Kür çayının qidalanmasında hansı mənbə üstündür?",
+          "options": [
+            "Qar suları",
+            "Buzlaq suları",
+            "Yağış suları",
+            "Yeraltı sular"
+          ],
+          "answer": 0,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-orta_q7",
+          "text": "Araz çayının qidalanmasında hansı mənbə üstündür?",
+          "options": [
+            "Buzlaq suları",
+            "Yeraltı sular",
+            "Yağış suları",
+            "Qar suları"
+          ],
+          "answer": 1,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-orta_q8",
+          "text": "Azərbaycanda yayda quruyan çaylar əsasən nə ilə qidalanır?",
+          "options": [
+            "Buzlaq suları ilə",
+            "Artezian suları ilə",
+            "Göl suları ilə",
+            "Yağış suları ilə"
+          ],
+          "answer": 3,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-orta_q9",
+          "text": "Qidasında yeraltı suların payı ən yüksək olan çay hansıdır?",
+          "options": [
+            "Həkəri",
+            "Qanıxçay",
+            "Tərtərçay",
+            "Türyançay"
+          ],
+          "answer": 2,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-orta_q10",
+          "text": "Əsas çay və qollarının uzunluqları cəmi 1400 km, hövzə sahəsi 800 km²-dir. Çay şəbəkəsinin sıxlığı neçədir?",
+          "options": [
+            "600 km/km²",
+            "2,2 km/km²",
+            "1,75 km/km²",
+            "0,57 km/km²"
+          ],
+          "answer": 2,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-orta_q11",
+          "text": "Alt bataqlıqlar haqqında hansı fikir doğrudur?",
+          "options": [
+            "Torf qatı olmur",
+            "Yalnız yağıntı ilə qidalanır",
+            "Suayırıcılarda yerləşir",
+            "Qurudulub əkinə yararlı edilə bilər"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-5-orta_q12",
+          "text": "Xəzərdə duzluluq hansı istiqamətdə artır?",
+          "options": [
+            "Sahildən dibə doğru yox olur",
+            "Şimaldan cənuba",
+            "Cənubdan şimala",
+            "Qərbdən mərkəzə"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-5-orta_q13",
+          "text": "Beton örtüksüz kanallardan sızan sular hansı problemi yaradır?",
+          "options": [
+            "Yarğanların quruması",
+            "Zəlzələlərin artması",
+            "Şoranlaşma və bataqlaşma",
+            "Qar xəttinin enməsi"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-5-orta_q14",
+          "text": "Qar xəttinin hündürlüyünün coğrafi enliyə görə dəyişməsinin səbəbi nədir?",
+          "options": [
+            "Süxurların yaşının fərqlənməsi",
+            "Yerin maqnit sahəsinin olması",
+            "Meridianların uzunluğunun eyniliyi",
+            "İqlimin enlikdən asılı olması"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-5-orta_q15",
+          "text": "Dənizdə üzən nəhəng buz parçaları necə yaranır?",
+          "options": [
+            "Örtük buzlağının kənarı qırılır",
+            "Dəniz dibində torf toplanır",
+            "Dağ çayları tamamilə donur",
+            "Yağış damcıları buzlayır"
+          ],
+          "answer": 0,
+          "topic": "hidrosfer",
+          "points": 9
+        },
+        {
+          "id": "ksq10-5-orta_q16",
+          "text": "Böyük artezian hövzələrindən biri haradadır?",
+          "options": [
+            "Avstraliyada",
+            "Kubada",
+            "İslandiyada",
+            "Yaponiyada"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-5-cetin",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 5",
+      "title": "10-cu sinif · KSQ 5 (Çətin)",
+      "level": "Çətin",
+      "desc": "Quru suları – çətin səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-5-cetin_q1",
+          "text": "Çayın mənbəyi 3500 m, mənsəbi 740 m hündürlükdədir, uzunluğu 1200 km-dir. Orta meyillilik neçədir?",
+          "options": [
+            "2,3 m/km",
+            "3,5 m/km",
+            "0,6 m/km",
+            "23 m/km"
+          ],
+          "answer": 0,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-cetin_q2",
+          "text": "Uzunluğu 2000 km olan çayın mənbəyi 3200 m, mənsəbi 200 m hündürlükdədir. Meyilliliyi neçədir?",
+          "options": [
+            "15 m/km",
+            "1,5 m/km",
+            "1,6 m/km",
+            "0,67 m/km"
+          ],
+          "answer": 1,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-cetin_q3",
+          "text": "1 : 15 000 000 miqyaslı xəritədə çayın uzunluğu 4 sm-dir. Onun düşməsi 900 m olarsa, meyilliliyi neçədir?",
+          "options": [
+            "2,25 m/km",
+            "15 m/km",
+            "0,67 m/km",
+            "1,5 m/km"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-cetin_q4",
+          "text": "Çayın orta su sərfi 200 m³/san, ildə 31,5 · 10⁶ saniyə var. İllik axım nə qədərdir?",
+          "options": [
+            "6,3 km³",
+            "1,58 km³",
+            "63 km³",
+            "0,63 km³"
+          ],
+          "answer": 0,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-cetin_q5",
+          "text": "Mənsəbinə yaxın güclü qabarma və dəniz cərəyanları olan çayda hansı forma gözlənilir?",
+          "options": [
+            "Gətirmə konusu",
+            "Estuari",
+            "Qollu delta",
+            "Axmaz göl"
+          ],
+          "answer": 1,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-cetin_q6",
+          "text": "Su anbarı tikilməsi çayın hidroqrafını necə dəyişər?",
+          "options": [
+            "Azsulu dövrdə çay mütləq quruyar",
+            "Daşqınlar daha da kəskinləşər",
+            "Səviyyə tərəddüdü azalar",
+            "Qidalanma mənbəyi buzlağa çevrilər"
+          ],
+          "answer": 2,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-cetin_q7",
+          "text": "Arid ərazidə suvarılan ovalıqda qrunt suları qalxır. Ən məqsədəuyğun tədbir hansıdır?",
+          "options": [
+            "Suvarma normasının artırılması",
+            "Kollektor-drenaj şəbəkəsinin qurulması",
+            "Yeni su anbarlarının ovalıqda tikilməsi",
+            "Kanalların betonsuz genişləndirilməsi"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-cetin_q8",
+          "text": "Qrunt suları ilə layarası suları fərqləndirən əsas cəhət hansıdır?",
+          "options": [
+            "Layarası su iki suyadavamlı lay arasındadır",
+            "Qrunt suyu həmişə daha dərindədir",
+            "Layarası su yalnız buxardan yaranır",
+            "Qrunt suyu çirklənməyə məruz qalmır"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-cetin_q9",
+          "text": "Xəzər səviyyəsinin kəskin enməsinin iqtisadi nəticəsi hansı ola bilər?",
+          "options": [
+            "Sahilboyu bataqlıqların genişlənməsi",
+            "Volqanın suyunun duzlaşması",
+            "Limanlarda gəmiçiliyin çətinləşməsi",
+            "Sahil yaşayış məntəqələrini su basması"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-cetin_q10",
+          "text": "Xəzərin ekoloji problemlərinin həllinin yalnız birgə mümkün olmasının əsas səbəbi nədir?",
+          "options": [
+            "Göldə balıq ehtiyatı yoxdur",
+            "Volqa Azərbaycandan axır",
+            "Xəzər Dünya okeanının körfəzidir",
+            "Qapalı hövzə bir neçə dövlətə sahildir"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-5-cetin_q11",
+          "text": "Bataqlığın yaranma mərhələlərinin düzgün ardıcıllığı hansıdır?",
+          "options": [
+            "Torf – durğun su – mamır yayılması",
+            "Durğun su – mamır yayılması – torf",
+            "Torf – buzlaşma – durğun su",
+            "Mamır yayılması – torf – çayın yaranması"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-5-cetin_q12",
+          "text": "Su ehtiyatı məhdud, əhalisi artan ölkə üçün hansı tədbir suya tələbatı ödəməklə tükənməni azaldar?",
+          "options": [
+            "Təkrar istifadə və qənaətli suvarma",
+            "Açıq torpaq kanallarının çoxaldılması",
+            "Çirkab suların çaylara axıdılması",
+            "Qrunt sularının limitsiz çıxarılması"
+          ],
+          "answer": 0,
+          "topic": "ehali",
+          "points": 8
+        },
+        {
+          "id": "ksq10-5-cetin_q13",
+          "text": "Kür çayında qar suları 52%, yeraltı sular 30%-dir. Yağış sularının payı neçədir?",
+          "options": [
+            "16%",
+            "28%",
+            "22%",
+            "18%"
+          ],
+          "answer": 3,
+          "topic": "hidrosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-5-cetin_q14",
+          "text": "Sel təhlükəsi hansı ərazidə daha yüksəkdir?",
+          "options": [
+            "Qədim platforma düzənliyində qışda",
+            "Hamar ovalıqda uzunmüddətli quraqlıqda",
+            "Sıx meşəli yamacda zəif çiskində",
+            "Seyrək bitkili dik yamacda güclü leysanda"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-5-cetin_q15",
+          "text": "Volqanın axımı bir neçə il ardıcıl azalarsa, Xəzərdə ilk gözlənilən dəyişiklik hansıdır?",
+          "options": [
+            "Şimalda duzluluğun azalması",
+            "Gölün okeanla birləşməsi",
+            "Səviyyənin enməsi",
+            "Sahilin su altında qalması"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-5-cetin_q16",
+          "text": "Bazardüzü buzlaqları əriyib yox olsa, oradan qidalanan çaylarda nə gözlənilər?",
+          "options": [
+            "Eroziya bazisinin kəskin qalxması",
+            "Delta sahəsinin sürətlə böyüməsi",
+            "Yay sululuğunun azalması",
+            "Qışda daşqınların daimiləşməsi"
+          ],
+          "answer": 2,
+          "topic": "hidrosfer",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-6-asan",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 6",
+      "title": "10-cu sinif · KSQ 6 (Asan)",
+      "level": "Asan",
+      "desc": "Coğrafi təbəqə – asan səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-6-asan_q1",
+          "text": "Coğrafi təbəqənin orta qalınlığı təqribən nə qədərdir?",
+          "options": [
+            "5–10 km",
+            "500–550 km",
+            "50–55 km",
+            "2900 km"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-asan_q2",
+          "text": "Coğrafi təbəqə komponentlərinin qarşılıqlı təsiri və bir-birindən asılılığı hansı qanunauyğunluqdur?",
+          "options": [
+            "Ritmiklik",
+            "Zonallıq",
+            "Bütövlük",
+            "Azonallıq"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-asan_q3",
+          "text": "Hadisə və proseslərin müəyyən zamandan bir nizamlı təkrarlanması necə adlanır?",
+          "options": [
+            "Bütövlük",
+            "Azonallıq",
+            "Antropogenlik",
+            "Ritmiklik"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-asan_q4",
+          "text": "Sutkalıq ritmlər Yerin hansı hərəkəti ilə bağlıdır?",
+          "options": [
+            "Litosfer tavaları üzrə",
+            "Öz oxu ətrafında",
+            "Günəş ətrafında",
+            "Qalaktika mərkəzi ətrafında"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-asan_q5",
+          "text": "Coğrafi enlikdən asılı olaraq dəyişən amillər necə adlanır?",
+          "options": [
+            "Zonal amillər",
+            "Tektonik amillər",
+            "Daxili amillər",
+            "Azonal amillər"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-asan_q6",
+          "text": "Nadir və nəsli kəsilməkdə olan canlılar haqqında rəsmi dövlət sənədi hansıdır?",
+          "options": [
+            "Yaşıl sənəd",
+            "Qırmızı kitab",
+            "Ağ kitab",
+            "Kadastr xəritəsi"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-asan_q7",
+          "text": "Hirkan Milli Parkı harada yerləşir?",
+          "options": [
+            "Abşeron yarımadasında",
+            "Murovdağın yamacında",
+            "Ceyrançöldə",
+            "Talış dağlarının ətəklərində"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-asan_q8",
+          "text": "Kiçik Qafqaz vilayətinin ən yüksək zirvəsi hansıdır?",
+          "options": [
+            "Kəpəz",
+            "Gamışdağ",
+            "Kömürköy",
+            "Bazardüzü"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-asan_q9",
+          "text": "Azərbaycanda neçə fiziki-coğrafi vilayət ayrılır?",
+          "options": [
+            "8",
+            "12",
+            "3",
+            "5"
+          ],
+          "answer": 3,
+          "topic": "azerbaycan",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-asan_q10",
+          "text": "Azərbaycanda ən çox yağıntı hansı vilayətdə müşahidə edilir?",
+          "options": [
+            "Lənkəran",
+            "Kür dağarası çökəkliyi",
+            "Orta Araz",
+            "Kiçik Qafqaz"
+          ],
+          "answer": 0,
+          "topic": "atmosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-asan_q11",
+          "text": "“Mineral suların muzeyi” adlandırılan vilayət hansıdır?",
+          "options": [
+            "Lənkəran",
+            "Orta Araz (Naxçıvan)",
+            "Böyük Qafqaz",
+            "Kür dağarası çökəkliyi"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-6-asan_q12",
+          "text": "Coğrafi təbəqənin antropogen (müasir) mərhələsi nə vaxtdan başlayır?",
+          "options": [
+            "500 il əvvəldən",
+            "3 milyard il əvvəldən",
+            "40 min il əvvəldən",
+            "580 milyon il əvvəldən"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-6-asan_q13",
+          "text": "Akademik H.Əliyev adına Zəngəzur Milli Parkı hansı ərazidədir?",
+          "options": [
+            "Qubada",
+            "Lənkəranda",
+            "Naxçıvanda",
+            "Şirvanda"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-6-asan_q14",
+          "text": "Aşağıdakılardan hansı azonal amildir?",
+          "options": [
+            "Relyef",
+            "Torpaq",
+            "İqlim",
+            "Bitki örtüyü"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-6-asan_q15",
+          "text": "Aşağıdakılardan hansı zonal amildir?",
+          "options": [
+            "Torpaq",
+            "Relyef forması",
+            "Süxurların yaşı",
+            "Tektonik quruluş"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-6-asan_q16",
+          "text": "Göygöl hansı landşaft qurşağında yerləşir?",
+          "options": [
+            "Dağ-tundra",
+            "Subnival",
+            "Yarımsəhra",
+            "Meşə"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-6-orta",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 6",
+      "title": "10-cu sinif · KSQ 6 (Orta)",
+      "level": "Orta",
+      "desc": "Coğrafi təbəqə – orta səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-6-orta_q1",
+          "text": "Meşə qırıldıqdan sonra torpağın yuyulması və çayların rejiminin dəyişməsi hansı qanunauyğunluğu göstərir?",
+          "options": [
+            "Enlik zonallığını",
+            "Ritmikliyi",
+            "Bütövlüyü",
+            "Yüksəklik qurşaqlılığını"
+          ],
+          "answer": 2,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-orta_q2",
+          "text": "İlin fəsillərinin bir-birini əvəz etməsi ilə bağlı təbiət dəyişiklikləri hansıdır?",
+          "options": [
+            "Azonallıq",
+            "İllik ritm",
+            "Geoloji mərhələ",
+            "Sutkalıq ritm"
+          ],
+          "answer": 1,
+          "topic": "kosmos",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-orta_q3",
+          "text": "Komponentlər arasında qarşılıqlı asılılıq əsasən nəyin nəticəsində yaranır?",
+          "options": [
+            "Maddələr dövranının",
+            "Maqnit meyilliliyinin",
+            "Xəritə proyeksiyasının",
+            "Saat qurşaqlarının"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-orta_q4",
+          "text": "Coğrafi təbəqənin biogen mərhələsində atmosferin qaz tərkibinin dəyişməsinə əsas səbəb nə olub?",
+          "options": [
+            "Platformaların yaranması",
+            "İnsanın sənaye fəaliyyəti",
+            "Bitki örtüyünün inkişafı",
+            "Buzlaqların əriməsi"
+          ],
+          "answer": 2,
+          "topic": "atmosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-orta_q5",
+          "text": "İnsan fəaliyyəti nəticəsində ekoloji problemlərin yarandığı mərhələ hansıdır?",
+          "options": [
+            "Antropogen",
+            "Biogenəqədərki",
+            "Biogen",
+            "Kriptozoy"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-orta_q6",
+          "text": "Kür dağarası çökəkliyinin əsas iqlim tipi hansıdır?",
+          "options": [
+            "Yarımsəhra və quru çöl",
+            "Bol yağıntılı soyuq",
+            "Dağ-tundra",
+            "Rütubətli tropik"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-orta_q7",
+          "text": "Kür dağarası çökəkliyinin hansı hissəsində qışı quraq keçən mülayim-isti iqlim hakimdir?",
+          "options": [
+            "Qanıx–Əyriçay vadisində",
+            "Şirvan düzündə",
+            "Ceyrançöldə",
+            "Muğan düzündə"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-orta_q8",
+          "text": "Kiçik Qafqazın vulkanik yaylasından axan Tərtər və Həkəri çayları əsasən nə ilə qidalanır?",
+          "options": [
+            "Yalnız yağışla",
+            "Kanal suları ilə",
+            "Buzlaq suları ilə",
+            "Yeraltı sularla"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-orta_q9",
+          "text": "Böyük Qafqazın cənub və cənub-şərq yamacı neçə ballıq zəlzələ zonasına aiddir?",
+          "options": [
+            "3–4",
+            "8–9",
+            "1–2",
+            "11–12"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-orta_q10",
+          "text": "Talış dağlarında süxurlar əsasən hansı mənşəlidir?",
+          "options": [
+            "Müasir dəniz qumları",
+            "Paleogenin vulkanik süxurları",
+            "Antropogenin buzlaq çöküntüləri",
+            "Proterozoyun qranitləri"
+          ],
+          "answer": 1,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-orta_q11",
+          "text": "Azərbaycanda ən qədim süxurlar hansı vilayətdə aşkar edilib?",
+          "options": [
+            "Böyük Qafqaz",
+            "Kür çökəkliyi",
+            "Lənkəran",
+            "Orta Araz"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-6-orta_q12",
+          "text": "Ceyranların və su quşlarının qorunduğu Şirvan Milli Parkı hansı ərazidədir?",
+          "options": [
+            "Samur-Dəvəçi ovalığında",
+            "Talış dağlarında",
+            "Qarabağ yaylasında",
+            "Cənub-Şərqi Şirvan düzündə"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-6-orta_q13",
+          "text": "Lənkəran vilayətində ilin isti dövründə suvarma çətinliyinin səbəbi nədir?",
+          "options": [
+            "Çayların buzlaqlarla qidalanması",
+            "Ərazidə çayların olmaması",
+            "Yağıntının çoxunun soyuq dövrdə düşməsi",
+            "İl boyu yağıntının demək olar ki olmaması"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-6-orta_q14",
+          "text": "Fiziki-coğrafi rayonlaşdırmada hansı əlamət əsas götürülmür?",
+          "options": [
+            "Relyef",
+            "İnzibati sərhədlər",
+            "İqlim",
+            "Geoloji quruluş"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-6-orta_q15",
+          "text": "Naxçıvandakı Batabat və Qanlıgöl mənşəyinə görə hansı göllərdir?",
+          "options": [
+            "Tektonik",
+            "Buzlaq",
+            "Uçqun",
+            "Laqun"
+          ],
+          "answer": 2,
+          "topic": "hidrosfer",
+          "points": 9
+        },
+        {
+          "id": "ksq10-6-orta_q16",
+          "text": "Qida zənciri coğrafi təbəqənin hansı xüsusiyyətinə misaldır?",
+          "options": [
+            "Azonallıq",
+            "Ritmiklik",
+            "Yüksəklik qurşaqlılığı",
+            "Bütövlük"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-6-cetin",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 6",
+      "title": "10-cu sinif · KSQ 6 (Çətin)",
+      "level": "Çətin",
+      "desc": "Coğrafi təbəqə – çətin səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-6-cetin_q1",
+          "text": "Talış dağlarında ətəkdə meşə, yuxarıda quraq landşaftların olmasının səbəbi nədir?",
+          "options": [
+            "Yuxarıda süxurların daha cavan olması",
+            "Dənizdən uzaqda buzlaqların olması",
+            "Hündürlüyə doğru temperaturun artması",
+            "Hündürlüyə doğru yağıntının azalması"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-cetin_q2",
+          "text": "Coğrafi təbəqənin qanunauyğunluqları üzrə hansı uyğunluq düzgündür?",
+          "options": [
+            "Bataqlığın qurudulması ilə quşların azalması – bütövlük",
+            "Enlik üzrə torpaqların dəyişməsi – ritmiklik",
+            "Süxur tərkibinin fərqi – zonallıq",
+            "Gecə-gündüzün əvəzlənməsi – azonallıq"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-cetin_q3",
+          "text": "Ekvatordan qütblərə doğru təbii zonaların əvəzlənməsinin əsas səbəbi nədir?",
+          "options": [
+            "Maqnit anomaliyalarının yayılması",
+            "Günəş istiliyinin qeyri-bərabər paylanması",
+            "Daxili qüvvələrin təsiri",
+            "Süxurların yaşının dəyişməsi"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-cetin_q4",
+          "text": "Eyni enlikdə yerləşən iki ərazinin landşaftı kəskin fərqlidir. Ən ehtimallı izah hansıdır?",
+          "options": [
+            "Azonal amillərin təsiri",
+            "Coğrafi enliyin fərqi",
+            "Tarix dəyişmə xətti",
+            "Sutkalıq ritm"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-cetin_q5",
+          "text": "Böyük Qafqazda Xəzər sahilindən Bazardüzüyə qalxanda landşaftların dəyişməsi nə adlanır?",
+          "options": [
+            "Enlik zonallığı",
+            "Meridional zonallıq",
+            "Yüksəklik qurşaqlılığı",
+            "İllik ritmiklik"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-cetin_q6",
+          "text": "Hansı yataq – vilayət – istifadə məntiqi düzgündür?",
+          "options": [
+            "Torf – Gamışdağ – tikinti",
+            "Neft – Talış zirvələri – yanacaq",
+            "Mineral sular – Orta Araz – müalicə turizmi",
+            "Buzlaqlar – Kür çökəkliyi – enerji"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-cetin_q7",
+          "text": "Qanıx–Əyriçay – Acınohur–Ceyrançöl xətti üzrə landşaft necə dəyişər?",
+          "options": [
+            "Rütubətli meşələrdən quraq çöllərə",
+            "Yarımsəhradan ekvatorial meşəyə",
+            "Buzlaqlardan tundraya",
+            "Quraq çöldən daimi qarlığa"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-cetin_q8",
+          "text": "Yayı quraq, çayları palçıqlı sel yaradan, mineral suları bol vilayət hansıdır?",
+          "options": [
+            "Kür dağarası çökəkliyi",
+            "Lənkəran",
+            "Antarktida",
+            "Orta Araz"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-cetin_q9",
+          "text": "Ərazinin 60%-dən çoxunun 1000 m-dən yüksəkdə yerləşdiyi vilayət hansıdır?",
+          "options": [
+            "Orta Araz",
+            "Abşeron",
+            "Lənkəran",
+            "Kür çökəkliyi"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-cetin_q10",
+          "text": "Kür dağarası çökəkliyində su anbarları və kanalların tikilməsinin əsas səbəbi nədir?",
+          "options": [
+            "Buzlaqların geniş yayılması",
+            "Ərazidə artıq rütubətin toplanması",
+            "Quraq iqlimdə suvarmaya ehtiyac",
+            "Dağ-tundra landşaftının qorunması"
+          ],
+          "answer": 2,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-6-cetin_q11",
+          "text": "Gamışdağ (3724 m) Kömürköydən (2493 m) neçə metr hündürdür?",
+          "options": [
+            "1021 m",
+            "1131 m",
+            "1331 m",
+            "1231 m"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-6-cetin_q12",
+          "text": "Tuqay meşələrini qorumaq üçün yasaqlıqlar əsasən harada yaradılmalıdır?",
+          "options": [
+            "Abşeron şorsularında",
+            "Kür çayı boyunca",
+            "Murovdağ zirvəsində",
+            "Bazardüzü yamacında"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-6-cetin_q13",
+          "text": "Bütövlük qanununa əsaslanan təbiətdən istifadə prinsipi hansıdır?",
+          "options": [
+            "Təsiri yalnız inzibati sərhəddə ölçmək",
+            "Yalnız bir komponenti ayrıca nəzərə almaq",
+            "Nəticələri tikintidən sonra yoxlamamaq",
+            "Layihənin bütün komponentlərə təsirini qiymətləndirmək"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-6-cetin_q14",
+          "text": "Lənkəranda 400–1800 mm illik yağıntının 80%-i soyuq dövrdə düşür. 1500 mm yağıntılı yerdə bu nə qədərdir?",
+          "options": [
+            "800 mm",
+            "1200 mm",
+            "1420 mm",
+            "300 mm"
+          ],
+          "answer": 1,
+          "topic": "atmosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-6-cetin_q15",
+          "text": "Hansı zəncirdə zonal komponentin dəyişməsi düzgün göstərilib?",
+          "options": [
+            "Temperatur azalır – buxarlanma artır – səhra yaranır",
+            "Yağıntı azalır – bitki seyrəlir – torpaqda humus azalır",
+            "Bitki azalır – eroziya zəifləyir – humus çoxalır",
+            "Yağıntı azalır – meşə sıxlaşır – bataqlıq genişlənir"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-6-cetin_q16",
+          "text": "Azərbaycanda nisbətən kiçik ərazidə zəngin bioloji müxtəlifliyin olmasının əsas səbəbi nədir?",
+          "options": [
+            "İqlimin hər yerdə rütubətli olması",
+            "Bütün ölkədə eyni torpağın yayılması",
+            "Relyef və iqlimin müxtəlifliyi",
+            "Ərazinin tam düzənlik olması"
+          ],
+          "answer": 2,
+          "topic": "azerbaycan",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-7-asan",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 7",
+      "title": "10-cu sinif · KSQ 7 (Asan)",
+      "level": "Asan",
+      "desc": "Dünya əhalisi – asan səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-7-asan_q1",
+          "text": "2022-ci ildə Yer kürəsində əhalinin orta sıxlığı 1 km²-də neçə nəfər olub?",
+          "options": [
+            "15",
+            "117",
+            "59",
+            "250"
+          ],
+          "answer": 2,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-asan_q2",
+          "text": "Əhalinin yerləşməsinin əsas göstəricisi hansıdır?",
+          "options": [
+            "Saat qurşağı",
+            "Əhali sıxlığı",
+            "Orta ömür uzunluğu",
+            "İxracın həcmi"
+          ],
+          "answer": 1,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-asan_q3",
+          "text": "Dünya əhalisinin əksəriyyəti hansı yarımkürədə yaşayır?",
+          "options": [
+            "Cənub və Qərb",
+            "Şimal və Şərq",
+            "Şimal və Qərb",
+            "Cənub və Şərq"
+          ],
+          "answer": 1,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-asan_q4",
+          "text": "Mərkəzdə iri şəhər, ətrafında peyk şəhərlər olan kompakt məskunlaşma necə adlanır?",
+          "options": [
+            "Fazenda",
+            "Aqlomerasiya",
+            "Meqalopolis",
+            "Suburbanizasiya"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-asan_q5",
+          "text": "Şəhər aqlomerasiyalarının qovuşması ilə yaranan iri məskunlaşma forması necə adlanır?",
+          "options": [
+            "Meqalopolis",
+            "Peyk şəhər",
+            "Ranço",
+            "Favela"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-asan_q6",
+          "text": "Əhalinin şəhər mərkəzindən kənarlara və kəndlərə köçməsi necə adlanır?",
+          "options": [
+            "Yalançı urbanizasiya",
+            "Aqlomerasiya",
+            "Deportasiya",
+            "Suburbanizasiya"
+          ],
+          "answer": 3,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-asan_q7",
+          "text": "Latın Amerikasında əlverişsiz şəraitli kasıb şəhər rayonları necə adlanır?",
+          "options": [
+            "Gecəqondu",
+            "Bidonvil",
+            "Favela",
+            "Ranço"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-asan_q8",
+          "text": "Dünyanın ən iri şəhər aqlomerasiyası hansıdır?",
+          "options": [
+            "Nyu-York",
+            "Tokio",
+            "San-Paulu",
+            "Mexiko"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-asan_q9",
+          "text": "Aqlomerasiyalarda havanın çirklənməsindən yaranan tüstü dumanı necə adlanır?",
+          "options": [
+            "Smerç",
+            "Samum",
+            "Sirokko",
+            "Smoq"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-asan_q10",
+          "text": "Azərbaycanda əhalinin orta sıxlığı 1 km²-də neçə nəfərdir?",
+          "options": [
+            "59",
+            "1075",
+            "227",
+            "117"
+          ],
+          "answer": 3,
+          "topic": "azerbaycan",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-asan_q11",
+          "text": "Azərbaycanda əhali sıxlığı ən çox harada müşahidə edilir?",
+          "options": [
+            "Naxçıvan dağlarında",
+            "Ceyrançöldə",
+            "Yüksək dağlıqda",
+            "Abşeron yarımadasında"
+          ],
+          "answer": 3,
+          "topic": "azerbaycan",
+          "points": 8
+        },
+        {
+          "id": "ksq10-7-asan_q12",
+          "text": "Azərbaycanda “uzunömürlülər diyarı” adlandırılan vilayət hansıdır?",
+          "options": [
+            "Lənkəran",
+            "Şirvan",
+            "Quba-Xaçmaz",
+            "Abşeron"
+          ],
+          "answer": 0,
+          "topic": "azerbaycan",
+          "points": 8
+        },
+        {
+          "id": "ksq10-7-asan_q13",
+          "text": "1900-cü ildə Azərbaycanda əhalinin sayı təqribən nə qədər olub?",
+          "options": [
+            "5 milyon",
+            "500 min",
+            "2 milyon",
+            "8 milyon"
+          ],
+          "answer": 2,
+          "topic": "azerbaycan",
+          "points": 8
+        },
+        {
+          "id": "ksq10-7-asan_q14",
+          "text": "Azərbaycan əhalisinin neçə faizi düzən və 500 m-ə qədər hündürlükdə yaşayır?",
+          "options": [
+            "91%",
+            "43%",
+            "76%",
+            "23%"
+          ],
+          "answer": 2,
+          "topic": "azerbaycan",
+          "points": 8
+        },
+        {
+          "id": "ksq10-7-asan_q15",
+          "text": "Tokaydo meqalopolisi hansı ölkədədir?",
+          "options": [
+            "Yaponiyada",
+            "ABŞ-da",
+            "Braziliyada",
+            "İngiltərədə"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-7-asan_q16",
+          "text": "2020-ci ildə ÜST hansı xəstəliklə bağlı pandemiya elan edib?",
+          "options": [
+            "Koronavirus",
+            "Çiçək",
+            "Malyariya",
+            "Vəba"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-7-orta",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 7",
+      "title": "10-cu sinif · KSQ 7 (Orta)",
+      "level": "Orta",
+      "desc": "Dünya əhalisi – orta səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-7-orta_q1",
+          "text": "Aşağıdakılardan hansı əhali sıxlığı yüksək olan ölkədir?",
+          "options": [
+            "Avstraliya",
+            "Banqladeş",
+            "Monqolustan",
+            "Kanada"
+          ],
+          "answer": 1,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-orta_q2",
+          "text": "Avstraliya əhalisinin 91%-i ərazinin neçə faizində cəmlənib?",
+          "options": [
+            "1%",
+            "10%",
+            "75%",
+            "45%"
+          ],
+          "answer": 1,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-orta_q3",
+          "text": "Dünya əhalisinin təqribən 80%-i okean səviyyəsindən hansı hündürlüyə qədər yaşayır?",
+          "options": [
+            "50 m",
+            "2000 m",
+            "3000 m",
+            "500 m"
+          ],
+          "answer": 3,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-orta_q4",
+          "text": "Əhalinin ekvatorial meşələrdə seyrək məskunlaşmasının səbəbi nədir?",
+          "options": [
+            "Daimi donuşluq",
+            "İfrat rütubətlənmə",
+            "Orta illik temperaturun aşağı olması",
+            "Rütubət çatışmazlığı"
+          ],
+          "answer": 1,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-orta_q5",
+          "text": "Yaponiyada yaşayış məntəqəsinin şəhər sayılması üçün əhali sayı neçədən çox olmalıdır?",
+          "options": [
+            "1000",
+            "30 min",
+            "5000",
+            "200"
+          ],
+          "answer": 1,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-orta_q6",
+          "text": "Qərbi Avropadakı iki meqalopolis birlikdə necə adlandırılır?",
+          "options": [
+            "“Göy banan”",
+            "“Yaşıl qurşaq”",
+            "“Qızıl üçbucaq”",
+            "“Ağ zolaq”"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-orta_q7",
+          "text": "Kəndlilərin iş yerlərindən artıq sayda şəhər ətrafına axını necə adlanır?",
+          "options": [
+            "Reurbanizasiya",
+            "Suburbanizasiya",
+            "Yalançı urbanizasiya",
+            "Meqalopolisləşmə"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-orta_q8",
+          "text": "ABŞ-dakı meqalopolislərdən biri hansıdır?",
+          "options": [
+            "Bos-Vaş",
+            "Tokaydo",
+            "Reynboyu",
+            "Parana"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-orta_q9",
+          "text": "Yüksək əhali sıxlığının sosial-psixoloji fəsadı hansıdır?",
+          "options": [
+            "Cinayətkarlığın artması",
+            "Boş torpaqların çoxalması",
+            "İşçi qüvvəsinin yox olması",
+            "Şəhərlərin boşalması"
+          ],
+          "answer": 0,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-orta_q10",
+          "text": "Əhalinin sürətli təbii artımı ilə bağlı problemin həll yollarına aid olmayan hansıdır?",
+          "options": [
+            "Tibbi maarifləndirmə",
+            "Azuşaqlı ailələrin təbliği",
+            "Nikah yaşının aşağı salınması",
+            "Ailə planlaşdırılması"
+          ],
+          "answer": 2,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-orta_q11",
+          "text": "Sahəsi 86,6 min km², əhalisi 10 mln 153 min olan Azərbaycanda orta sıxlıq təqribən neçədir?",
+          "options": [
+            "85 nəf./km²",
+            "171 nəf./km²",
+            "11 nəf./km²",
+            "117 nəf./km²"
+          ],
+          "answer": 3,
+          "topic": "azerbaycan",
+          "points": 8
+        },
+        {
+          "id": "ksq10-7-orta_q12",
+          "text": "Qusarın sahəsi 1489 km², əhalisi 99 700 nəfərdir. Sıxlıq təqribən neçədir?",
+          "options": [
+            "67 nəf./km²",
+            "670 nəf./km²",
+            "15 nəf./km²",
+            "149 nəf./km²"
+          ],
+          "answer": 0,
+          "topic": "ehali",
+          "points": 8
+        },
+        {
+          "id": "ksq10-7-orta_q13",
+          "text": "Azərbaycanda əhalinin neçə faizi Bakı aqlomerasiyasının payına düşür (təqribən)?",
+          "options": [
+            "5%",
+            "76%",
+            "53%",
+            "23%-ə qədər"
+          ],
+          "answer": 3,
+          "topic": "azerbaycan",
+          "points": 8
+        },
+        {
+          "id": "ksq10-7-orta_q14",
+          "text": "Azərbaycanın əhalisinin sayına görə ən böyük şəhərlər sırasına aid olan hansıdır?",
+          "options": [
+            "Şəki",
+            "Quba",
+            "Lənkəran",
+            "Sumqayıt"
+          ],
+          "answer": 3,
+          "topic": "azerbaycan",
+          "points": 8
+        },
+        {
+          "id": "ksq10-7-orta_q15",
+          "text": "Milyonçu şəhərlərin çoxu harada yerləşir?",
+          "options": [
+            "Okeaniyanın ada dövlətlərində",
+            "Antarktida sahillərində",
+            "İnkişaf etməkdə olan Asiya ölkələrində",
+            "Şimali Avropada"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-7-orta_q16",
+          "text": "Şəhərlər qurunun cəmi 2–3%-ni tutsa da, onların payına nə düşür?",
+          "options": [
+            "Şirin suyun mənbələrinin çoxu",
+            "Meşə ehtiyatlarının yarısı",
+            "Əhali və istehsalın yarıdan çoxu",
+            "Əkin sahələrinin hamısı"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-7-cetin",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 7",
+      "title": "10-cu sinif · KSQ 7 (Çətin)",
+      "level": "Çətin",
+      "desc": "Dünya əhalisi – çətin səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-7-cetin_q1",
+          "text": "Çinin əhalisi 1447 mln, urbanizasiya 60,3%-dir. Şəhər əhalisi təqribən nə qədərdir?",
+          "options": [
+            "873 mln",
+            "603 mln",
+            "1087 mln",
+            "574 mln"
+          ],
+          "answer": 0,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-cetin_q2",
+          "text": "Hindistanda əhali 1399 mln, urbanizasiya 34,5%-dir. Kənd əhalisi təqribən nə qədərdir?",
+          "options": [
+            "483 mln",
+            "345 mln",
+            "1054 mln",
+            "916 mln"
+          ],
+          "answer": 3,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-cetin_q3",
+          "text": "ABŞ-da əhali 334 mln, urbanizasiya 82,5%-dir; İndoneziyada 277 mln və 56%. Şəhər əhalisinin fərqi təqribən nə qədərdir?",
+          "options": [
+            "27 mln",
+            "120 mln",
+            "220 mln",
+            "57 mln"
+          ],
+          "answer": 1,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-cetin_q4",
+          "text": "Urbanizasiya səviyyəsi aşağı, lakin şəhər əhalisi çox sürətlə artan ölkə hansı qrupa daha uyğundur?",
+          "options": [
+            "İnkişaf etməkdə olan",
+            "Əhalisi qocalan Avropa",
+            "Yüksək inkişaf etmiş",
+            "Əhalisi azalan postsənaye"
+          ],
+          "answer": 0,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-cetin_q5",
+          "text": "Azərbaycanda şəhərlilər əhalinin 53%-i, Bakıda isə şəhər əhalisinin 43%-i yaşayır. Bakının ümumi əhalidəki payı təqribən neçədir?",
+          "options": [
+            "81%",
+            "23%",
+            "43%",
+            "10%"
+          ],
+          "answer": 1,
+          "topic": "azerbaycan",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-cetin_q6",
+          "text": "10 mln 153 min əhalinin 53%-i şəhərlidirsə, kənd əhalisi təqribən nə qədərdir?",
+          "options": [
+            "4,8 mln",
+            "3,2 mln",
+            "5,4 mln",
+            "6,1 mln"
+          ],
+          "answer": 0,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-cetin_q7",
+          "text": "A ölkəsi: 30 mln nəfər, 600 min km²; B ölkəsi: 9 mln nəfər, 45 min km². Hansı fikir doğrudur?",
+          "options": [
+            "B-nin sıxlığı 50 nəf./km²-dir",
+            "A-nın sıxlığı B-dən 3 dəfə çoxdur",
+            "Sıxlıqlar bərabərdir",
+            "B-nin sıxlığı A-dan 4 dəfə çoxdur"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-cetin_q8",
+          "text": "Ölkənin orta sıxlığı 20 nəf./km², lakin əhalinin 90%-i sahilin 10%-lik zolağındadır. Zolaqda sıxlıq nə qədərdir?",
+          "options": [
+            "200 nəf./km²",
+            "90 nəf./km²",
+            "180 nəf./km²",
+            "18 nəf./km²"
+          ],
+          "answer": 2,
+          "topic": "ehali",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-cetin_q9",
+          "text": "Bakıya əhali axınını azaltmaq üçün ən məqsədəuyğun tədbir hansıdır?",
+          "options": [
+            "Yeni zavodları yalnız Bakıda tikmək",
+            "Kənd infrastrukturunu ixtisar etmək",
+            "Sənayeni Abşeronda cəmləmək",
+            "Regionlarda iş yerləri yaratmaq"
+          ],
+          "answer": 3,
+          "topic": "azerbaycan",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-cetin_q10",
+          "text": "İri şəhərlərdə torpaq çatışmazlığı problemini azaltmaq üçün dərslikdə göstərilən tədbir hansıdır?",
+          "options": [
+            "Gecəqonduların genişləndirilməsi",
+            "Sənayenin mərkəzdə artırılması",
+            "Göydələnlərin tikilməsi",
+            "Parkların ləğv edilməsi"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-7-cetin_q11",
+          "text": "İnkişaf etmiş və inkişaf etməkdə olan ölkələrdə əhalinin şəhər ətrafında artması niyə fərqli hadisədir?",
+          "options": [
+            "İkincidə əhali şəhərdən kəndə qaçır",
+            "Hər ikisində yalnız kənd təsərrüfatı əsasdır",
+            "Birincidə aclıq, ikincidə ekologiya əsasdır",
+            "Birincidə rahatlıq, ikincidə iş axtarışı əsasdır"
+          ],
+          "answer": 3,
+          "topic": "ehali",
+          "points": 8
+        },
+        {
+          "id": "ksq10-7-cetin_q12",
+          "text": "Milyardlarla ton tullantı və nəqliyyat sıxlığı olan aqlomerasiyada ekoloji yükü nə azaldar?",
+          "options": [
+            "Çirkab suların süzülmədən axıdılması",
+            "Fərdi avtomobillərin artırılması",
+            "İctimai nəqliyyat və tullantı emalı",
+            "Yaşıllıqların tikintiyə verilməsi"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-7-cetin_q13",
+          "text": "Gənc əhalinin payı sürətlə artan ölkədə hansı problem daha çox gözlənilir?",
+          "options": [
+            "Pensiyaçıların üstünlük təşkil etməsi",
+            "İşsizliyin artması",
+            "Məktəblərin boş qalması",
+            "İşçi qüvvəsinin kəskin çatışmazlığı"
+          ],
+          "answer": 1,
+          "topic": "ehali",
+          "points": 8
+        },
+        {
+          "id": "ksq10-7-cetin_q14",
+          "text": "Hansı ərazidə əhalinin zəif məskunlaşmasının səbəbi yanlış verilib?",
+          "options": [
+            "Yüksək dağlıq – sərt relyef və iqlim",
+            "Tropik səhra – ifrat rütubət",
+            "Qütbətrafı – aşağı temperatur",
+            "Ekvatorial meşə – ifrat rütubət"
+          ],
+          "answer": 1,
+          "topic": "ehali",
+          "points": 8
+        },
+        {
+          "id": "ksq10-7-cetin_q15",
+          "text": "Banqladeşin yüksək sıxlığı ilə Avstraliyanın aşağı sıxlığını müqayisədə hansı nəticə düzgündür?",
+          "options": [
+            "Əhalisi az ölkədə şəhər olmur",
+            "Sıxlıq yalnız ölkənin uzunluğundan asılıdır",
+            "Sıxlıq əhali və ərazinin nisbətindən asılıdır",
+            "Ərazisi böyük ölkə həmişə sıx olur"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-7-cetin_q16",
+          "text": "Kanadada 1000, ABŞ-da 2500, Hindistanda 5000 nəfərlik hədd şəhər üçündür. 3000 nəfərlik məntəqə harada şəhər sayılmaz?",
+          "options": [
+            "Hindistanda",
+            "ABŞ-da",
+            "Kanadada",
+            "Heç birində sayılmaz"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-8-asan",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 8",
+      "title": "10-cu sinif · KSQ 8 (Asan)",
+      "level": "Asan",
+      "desc": "Siyasi münasibətlər – asan səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-8-asan_q1",
+          "text": "Dünyanın siyasi xəritəsinin formalaşmasında neçə əsas mərhələ ayrılır?",
+          "options": [
+            "4",
+            "2",
+            "9",
+            "6"
+          ],
+          "answer": 0,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-asan_q2",
+          "text": "Ölkənin digər ölkə və coğrafi obyektlərə nəzərən vəziyyəti necə adlanır?",
+          "options": [
+            "Dövlət quruluşu",
+            "Coğrafi mövqe",
+            "İqtisadi zona",
+            "Neytral ərazi"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-asan_q3",
+          "text": "Qlobal miqyasda siyasi-coğrafi mövqe necə adlanır?",
+          "options": [
+            "Fiziki mövqe",
+            "Mezo mövqe",
+            "Geosiyasi mövqe",
+            "Mikro mövqe"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-asan_q4",
+          "text": "Dövlətin su sərhədi sahildən neçə dəniz mili məsafədə qəbul olunur?",
+          "options": [
+            "3",
+            "200",
+            "12",
+            "500"
+          ],
+          "answer": 2,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-asan_q5",
+          "text": "Sahildən 200 milədək olan su akvatoriyası necə adlanır?",
+          "options": [
+            "Sərhəd zolağı",
+            "İqtisadi zona",
+            "Neytral sular",
+            "Daxili dəniz"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-asan_q6",
+          "text": "1 dəniz mili neçə metrdir?",
+          "options": [
+            "1000 m",
+            "1852 m",
+            "1609 m",
+            "2500 m"
+          ],
+          "answer": 1,
+          "topic": "hidrosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-asan_q7",
+          "text": "SSRİ hansı ildə dağılıb?",
+          "options": [
+            "2000-ci ildə",
+            "1945-ci ildə",
+            "1985-ci ildə",
+            "1991-ci ildə"
+          ],
+          "answer": 3,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-asan_q8",
+          "text": "SSRİ-nin yerində neçə müstəqil dövlət yaranıb?",
+          "options": [
+            "15",
+            "27",
+            "12",
+            "9"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-asan_q9",
+          "text": "SSRİ-nin tərkibindən çıxan ölkələrin çoxu hansı təşkilatda birləşib?",
+          "options": [
+            "MDB",
+            "ASEAN",
+            "Aİ",
+            "OPEK"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-asan_q10",
+          "text": "Ölkənin qonşu ölkələrə nəzərən mövqeyi hansıdır?",
+          "options": [
+            "Makro mövqe",
+            "Mikro mövqe",
+            "Mezo mövqe",
+            "Fiziki mövqe"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-asan_q11",
+          "text": "Vətən müharibəsi neçə gün davam edib?",
+          "options": [
+            "44 gün",
+            "100 gün",
+            "1 il",
+            "30 gün"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-8-asan_q12",
+          "text": "Vətən müharibəsi hansı tarixdə başlayıb?",
+          "options": [
+            "20 sentyabr 1994",
+            "25 oktyabr 2019",
+            "10 noyabr 2020",
+            "27 sentyabr 2020"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-8-asan_q13",
+          "text": "“Əsrin müqaviləsi” hansı ildə bağlanıb?",
+          "options": [
+            "2020",
+            "1991",
+            "1994",
+            "2001"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-8-asan_q14",
+          "text": "Siyasi xəritənin Yeni dövrü hansı hadisələrlə başlayır?",
+          "options": [
+            "II Dünya müharibəsi ilə",
+            "SSRİ-nin dağılması ilə",
+            "Sənaye robotlarının yaranması ilə",
+            "Böyük Coğrafi kəşflərlə"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 8
+        },
+        {
+          "id": "ksq10-8-asan_q15",
+          "text": "Azərbaycan hansı iki qitənin qovşağında yerləşir?",
+          "options": [
+            "Asiya və Afrika",
+            "Asiya və Amerika",
+            "Avropa və Asiya",
+            "Avropa və Afrika"
+          ],
+          "answer": 2,
+          "topic": "azerbaycan",
+          "points": 9
+        },
+        {
+          "id": "ksq10-8-asan_q16",
+          "text": "2019-cu ildə Bakıda XVIII sammiti keçirilən hərəkat hansıdır?",
+          "options": [
+            "Olimpiya Hərəkatı",
+            "Yaşıllar Hərəkatı",
+            "Qırmızı Xaç Hərəkatı",
+            "Qoşulmama Hərəkatı"
+          ],
+          "answer": 3,
+          "topic": "azerbaycan",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-8-orta",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 8",
+      "title": "10-cu sinif · KSQ 8 (Orta)",
+      "level": "Orta",
+      "desc": "Siyasi münasibətlər – orta səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-8-orta_q1",
+          "text": "Ölkənin regiondakı mövqeyi hansı səviyyəyə aiddir?",
+          "options": [
+            "Qlobal mövqe",
+            "Makro mövqe",
+            "Mikro mövqe",
+            "Mezo mövqe"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-orta_q2",
+          "text": "Ölkənin dünyadakı iqtisadi və siyasi mərkəzlərə nəzərən mövqeyi hansıdır?",
+          "options": [
+            "Sərhəd mövqeyi",
+            "Mezo mövqe",
+            "Makro mövqe",
+            "Mikro mövqe"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-orta_q3",
+          "text": "Ölkənin materik, okean, dağ və düzənliklərə nəzərən mövqeyi necə adlanır?",
+          "options": [
+            "Fiziki-coğrafi mövqe",
+            "Siyasi-coğrafi mövqe",
+            "İqtisadi-coğrafi mövqe",
+            "Geosiyasi mövqe"
+          ],
+          "answer": 0,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-orta_q4",
+          "text": "İqtisadi zonadakı təbii ehtiyatlar kimin ixtiyarındadır?",
+          "options": [
+            "Yalnız sahilyanı dövlətin",
+            "Bütün dəniz dövlətlərinin",
+            "Yalnız ada dövlətlərinin",
+            "İlk gələn gəminin"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-orta_q5",
+          "text": "Aşağıdakılardan hansı bütün dövlətlərə açıq neytral sular sayılır?",
+          "options": [
+            "Liman akvatoriyası",
+            "200 mildən kənardakı sular",
+            "12 mil daxilindəki sular",
+            "Ölkənin daxili gölləri"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-orta_q6",
+          "text": "Formal müstəqil olub güclü xarici dövlətin diktəsi ilə idarə olunan hökumət necə adlanır?",
+          "options": [
+            "Federativ hökumət",
+            "Marionet hökumət",
+            "Neytral dövlət",
+            "Müvəqqəti parlament"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-orta_q7",
+          "text": "Ölkələri hissələrə bölmək siyasəti necə adlanır?",
+          "options": [
+            "Separatizm",
+            "Qloballaşma",
+            "Neytrallıq",
+            "İnteqrasiya"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-orta_q8",
+          "text": "Sahəsinin ölçüsünə görə ölkələrin təsnifatı hansıdır?",
+          "options": [
+            "İnkişaf etmiş və etməkdə olan",
+            "Respublika və monarxiya",
+            "Ada, yarımada, sahil",
+            "İri, böyük, kiçik, mikro"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-orta_q9",
+          "text": "Torpaq qurutmaqla ərazisini böyüdən ölkələrdən biri hansıdır?",
+          "options": [
+            "Monqolustan",
+            "Niderland",
+            "Boliviya",
+            "Nepal"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-orta_q10",
+          "text": "SSRİ və sosializm sisteminin dağılması hansı yarımmərhələyə aiddir?",
+          "options": [
+            "1940–1960-cı illər",
+            "1960–1980-ci illər",
+            "1990-cı illərdən indiyə qədər",
+            "I Dünya müharibəsi dövrü"
+          ],
+          "answer": 2,
+          "topic": "litosfer",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-orta_q11",
+          "text": "I Dünya müharibəsi və Rusiyada oktyabr inqilabı ilk növbədə nəyə səbəb oldu?",
+          "options": [
+            "Aİ-nin yaranmasına",
+            "SSRİ-nin dağılmasına",
+            "Antarktidanın bölünməsinə",
+            "Avropada sərhədlərin dəyişməsinə"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-8-orta_q12",
+          "text": "Döyüş əməliyyatlarında dağlıq ərazidə maneəni əsasən nə yaradır?",
+          "options": [
+            "Coğrafi uzunluq",
+            "Xəritənin proyeksiyası",
+            "Relyef xüsusiyyətləri",
+            "Saat qurşaqları"
+          ],
+          "answer": 2,
+          "topic": "litosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-8-orta_q13",
+          "text": "Qarabağ ərazisinə aid silsilə hansıdır?",
+          "options": [
+            "Murovdağ",
+            "Dərələyəz",
+            "Baş Qafqaz",
+            "Talış"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-8-orta_q14",
+          "text": "Azərbaycanın türk dövlətləri arasında əsas iqtisadi rolu necə səciyyələnir?",
+          "options": [
+            "İkinci dərəcəli xammal idxalçısı",
+            "Yalnız turist göndərən",
+            "Təcrid olunmuş",
+            "Əlaqələndirici"
+          ],
+          "answer": 3,
+          "topic": "azerbaycan",
+          "points": 8
+        },
+        {
+          "id": "ksq10-8-orta_q15",
+          "text": "Azad edilmiş ərazilərdə yaradılan sənaye parkı hansıdır?",
+          "options": [
+            "Qəbələ Aqroparkı",
+            "Ağdam Sənaye Parkı",
+            "Sumqayıt Dəniz Parkı",
+            "Naftalan Texnoparkı"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-8-orta_q16",
+          "text": "Aşağıdakılardan hansı materikdaxili ölkədir?",
+          "options": [
+            "Yaponiya",
+            "Madaqaskar",
+            "Monqolustan",
+            "İtaliya"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-8-cetin",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 8",
+      "title": "10-cu sinif · KSQ 8 (Çətin)",
+      "level": "Çətin",
+      "desc": "Siyasi münasibətlər – çətin səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-8-cetin_q1",
+          "text": "Sahildən 150 mil məsafədə neft yatağı aşkar edilib. Onu istifadə etmək hüququ kimə məxsusdur?",
+          "options": [
+            "Gəmisi ilk gələn ölkəyə",
+            "Bütün dövlətlərə bərabər",
+            "Sahilyanı dövlətə",
+            "Qonşu materikdaxili ölkəyə"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-cetin_q2",
+          "text": "Sahildən 120 mil məsafədən keçən xarici yük gəmisi haqqında hansı fikir doğrudur?",
+          "options": [
+            "Gəmi dövlət sərhədini pozmuş sayılır",
+            "İqtisadi zonada nəqliyyat məqsədli keçid sərbəstdir",
+            "Zona yalnız sahil dövlətinin gəmilərinə açıqdır",
+            "Gəmi oradan yalnız hava ilə keçə bilər"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-cetin_q3",
+          "text": "Ölkənin 12 millik zolağının eni təqribən neçə kilometrdir?",
+          "options": [
+            "370 km",
+            "22 km",
+            "12 km",
+            "18 km"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-cetin_q4",
+          "text": "200 millik iqtisadi zonanın eni təqribən neçə kilometrdir?",
+          "options": [
+            "520 km",
+            "370 km",
+            "320 km",
+            "200 km"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-cetin_q5",
+          "text": "İsveçrə materikdaxili olsa da yüksək inkişaf edib. Bu nümunə hansı nəticəni əsaslandırır?",
+          "options": [
+            "Materikdaxili ölkələr həmişə kasıb olur",
+            "Geosiyasi mövqe inkişafa təsir etmir",
+            "Yalnız ada ölkələri inkişaf edə bilər",
+            "Dənizə çıxışın olmaması inkişafı tam müəyyən etmir"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-cetin_q6",
+          "text": "Azərbaycanın İCM-ni yaxşılaşdıran amil hansıdır?",
+          "options": [
+            "Beynəlxalq nəqliyyat dəhlizlərinin qovşağında olması",
+            "Okeana birbaşa açıq çıxışının olması",
+            "Ərazisinin tamamilə düzənlik olması",
+            "Bütün qonşu ölkələrlə quru sərhədinin olmaması"
+          ],
+          "answer": 0,
+          "topic": "azerbaycan",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-cetin_q7",
+          "text": "Mövqe səviyyələri üzrə Azərbaycan üçün hansı uyğunluq düzgündür?",
+          "options": [
+            "Dünya mərkəzlərinə nəzərən mövqe – mikro",
+            "Qonşulara nəzərən mövqe – makro",
+            "Qafqazdakı mövqe – makro",
+            "Gürcüstana nəzərən mövqe – mikro"
+          ],
+          "answer": 3,
+          "topic": "azerbaycan",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-cetin_q8",
+          "text": "Siyasi xəritədə kəmiyyət dəyişikliyinə misal hansıdır?",
+          "options": [
+            "Monarxiyanın respublikaya çevrilməsi",
+            "Paytaxtın adının dəyişdirilməsi",
+            "Ölkənin ittifaqdan suverenlik statusu alması",
+            "Müharibə ilə ərazinin zəbt edilməsi"
+          ],
+          "answer": 3,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-cetin_q9",
+          "text": "Qarşıdakı illərdə siyasi xəritədə dövlətlərin sayının artmasına dərslikdə hansı səbəb göstərilir?",
+          "options": [
+            "Xəritə miqyaslarının böyüməsi",
+            "Materiklərin parçalanma sürəti",
+            "Etnik prinsipli dövlət yaratma meyilləri",
+            "Ölkələrin kütləvi birləşmə istəyi"
+          ],
+          "answer": 2,
+          "topic": "xerite",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-cetin_q10",
+          "text": "Vətən müharibəsində Şuşa əməliyyatının uğurunu hansı amil daha yaxşı izah edir?",
+          "options": [
+            "Relyefin nəzərə alınması və gözlənilməz istiqamət",
+            "Ərazinin tam meşəsiz və hamar olması",
+            "Dəniz donanmasının sahildən dəstəyi",
+            "Düzənlik ərazidə artilleriyanın üstünlüyü"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-8-cetin_q11",
+          "text": "Ölkənin iqtisadi-coğrafi mövqeyini qiymətləndirərkən hansı amil daha əsasdır?",
+          "options": [
+            "Xəritədə hansı rənglə göstərilməsi",
+            "Bayrağındakı rənglərin sayı",
+            "Ölkənin adının uzunluğu",
+            "Bazarlara və nəqliyyat yollarına yaxınlıq"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-8-cetin_q12",
+          "text": "Hansı ölkə cütünün hər ikisi ada dövlətidir?",
+          "options": [
+            "Yaponiya və Madaqaskar",
+            "Hindistan və Kuba",
+            "İtaliya və Koreya",
+            "İspaniya və İslandiya"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-8-cetin_q13",
+          "text": "Hansı fikir müstəmləkəçiliyin siyasi xəritəyə təsirini düzgün əks etdirir?",
+          "options": [
+            "Qədim dövrdə bütün koloniyalar müstəqil oldu",
+            "Yeni dövrdə Avropa dövlətləri ərazilərini genişləndirdi",
+            "Müstəmləkələr yalnız XX əsrin sonunda yarandı",
+            "Kəşflər dövlətlərin ərazilərinə təsir etmədi"
+          ],
+          "answer": 1,
+          "topic": "xerite",
+          "points": 8
+        },
+        {
+          "id": "ksq10-8-cetin_q14",
+          "text": "Azərbaycanın Vətən müharibəsi zamanı mövqeyinin BMT-də müdafiəsinə hansı əlaqələr kömək etdi?",
+          "options": [
+            "Qoşulmama Hərəkatı ölkələrinin dəstəyi",
+            "OPEK-in neft kvotaları",
+            "MERKOSUR-un iqtisadi bazarı",
+            "ASEAN-ın hərbi öhdəlikləri"
+          ],
+          "answer": 0,
+          "topic": "azerbaycan",
+          "points": 8
+        },
+        {
+          "id": "ksq10-8-cetin_q15",
+          "text": "Müharibədən əvvəlki hansı uzunmüddətli amil qələbənin iqtisadi bazasını gücləndirdi?",
+          "options": [
+            "Dəmir yollarının sökülməsi",
+            "Beynəlxalq əməkdaşlıqdan imtina",
+            "1994-cü ildən neft müqavilələri ilə gəlirlərin artması",
+            "Kənd əhalisinin sayının kəskin azaldılması"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-8-cetin_q16",
+          "text": "Ölkənin sahil xəttindən 250 mil kənardakı balıq ehtiyatları barədə hansı fikir doğrudur?",
+          "options": [
+            "İqtisadi zonanın daxilindədir",
+            "Sahil dövlətinin ərazi sularındadır",
+            "Neytral sulardadır",
+            "Dövlətin daxili sularıdır"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-9-asan",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 9",
+      "title": "10-cu sinif · KSQ 9 (Asan)",
+      "level": "Asan",
+      "desc": "Elmi-texniki inqilab və iqtisadiyyat – asan səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-9-asan_q1",
+          "text": "XX əsrin ikinci yarısında elm və texnikada baş verən inqilabi sıçrayış necə adlanır?",
+          "options": [
+            "Demoqrafik partlayış",
+            "Yaşıl inqilab",
+            "Sənaye çevrilişi",
+            "Elmi-texniki inqilab"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-asan_q2",
+          "text": "ETİ-nin bütün sahələri əhatə etməsi onun hansı əlamətidir?",
+          "options": [
+            "Əmtəəlik",
+            "Universallıq",
+            "Monosentriklik",
+            "Zonallıq"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-asan_q3",
+          "text": "Biotexnologiyanın əsas sahəsi hansıdır?",
+          "options": [
+            "Gəmiqayırma",
+            "Dağ-mədən işi",
+            "Gen mühəndisliyi",
+            "Toxuculuq"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-asan_q4",
+          "text": "Kənd təsərrüfatının maddi istehsalın əsas mənbəyi olduğu mərhələ hansıdır?",
+          "options": [
+            "Sənaye",
+            "İnformasiya",
+            "Aqrar",
+            "Postsənaye"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-asan_q5",
+          "text": "ETTKİ (R&D) nəyi ifadə edir?",
+          "options": [
+            "Ekoloji tarazlıq və təbiəti mühafizə",
+            "Əhalinin təbii artımı və köçü",
+            "Elmi-tədqiqat və konstruktor işləri",
+            "Beynəlxalq dəniz daşımaları"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-asan_q6",
+          "text": "Dünyada ən böyük boksit hasilatı rayonlarından biri hansıdır?",
+          "options": [
+            "Skandinaviya",
+            "Alyaska",
+            "And dağları",
+            "York yarımadası"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-asan_q7",
+          "text": "Çəltik əsasən hansı ərazilərdə becərilir?",
+          "options": [
+            "Tayqa meşələrində",
+            "Asiyanın musson zonalarında",
+            "Tundra zonasında",
+            "Tropik səhralarda"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-asan_q8",
+          "text": "İstehsal olunan şəkərin 60%-ni hansı bitki verir?",
+          "options": [
+            "Günəbaxan",
+            "Qarğıdalı",
+            "Şəkər qamışı",
+            "Şəkər çuğunduru"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-asan_q9",
+          "text": "Beynəlxalq yükdaşımaların çoxu hansı nəqliyyat növü ilə həyata keçirilir?",
+          "options": [
+            "Dəniz",
+            "Hava",
+            "Avtomobil",
+            "Dəmir yolu"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-asan_q10",
+          "text": "Ən gənc və dinamik nəqliyyat növü hansıdır?",
+          "options": [
+            "Hava",
+            "Dəniz",
+            "Dəmir yolu",
+            "Çay"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-asan_q11",
+          "text": "Ölkələrin müəyyən məhsul üzrə ixtisaslaşıb mübadilə aparması necə adlanır?",
+          "options": [
+            "Ekoloji audit",
+            "Beynəlxalq coğrafi əmək bölgüsü",
+            "Kartoqrafik generalizasiya",
+            "Regional demoqrafik siyasət"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-9-asan_q12",
+          "text": "Ekoloji vəziyyətin normalara uyğunluğunun kompleks öyrənilməsi necə adlanır?",
+          "options": [
+            "Ekoloji audit",
+            "Monitorinq xəritəsi",
+            "Rekreasiya",
+            "Ekoloji norma"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-9-asan_q13",
+          "text": "Panama və Süveyş nəyin nümunəsidir?",
+          "options": [
+            "Dəmir yollarının",
+            "Hava limanlarının",
+            "Təbii boğazların",
+            "Dəniz kanallarının"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-9-asan_q14",
+          "text": "Zərifyunlu qaragül qoyunçuluğu ilə seçilən ölkə hansıdır?",
+          "options": [
+            "Braziliya",
+            "Türkmənistan",
+            "Niderland",
+            "Yaponiya"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-9-asan_q15",
+          "text": "Ümumi buğda ixracatçılarından biri hansıdır?",
+          "options": [
+            "İsveçrə",
+            "Sinqapur",
+            "Yaponiya",
+            "Kanada"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-9-asan_q16",
+          "text": "Azərbaycanda havanı çirkləndirən əsas mənbələrdən biri hansıdır?",
+          "options": [
+            "Nəqliyyat",
+            "Kitabxanalar",
+            "Arıçılıq",
+            "Balıqçılıq"
+          ],
+          "answer": 0,
+          "topic": "azerbaycan",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-9-orta",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 9",
+      "title": "10-cu sinif · KSQ 9 (Orta)",
+      "level": "Orta",
+      "desc": "Elmi-texniki inqilab və iqtisadiyyat – orta səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-9-orta_q1",
+          "text": "XX əsrin 70-ci illərindən mikroprosessorlarla əlaqədar ETİ necə adlandırıldı?",
+          "options": [
+            "Hərbi-texniki inqilab",
+            "Mikroelektronika inqilabı",
+            "Neolit inqilabı",
+            "Yaşıl inqilab"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-orta_q2",
+          "text": "Elm və istehsalın birləşməsi nəticəsində yaranan mərkəzlər hansılardır?",
+          "options": [
+            "Texnoparklar",
+            "Favelalar",
+            "Aqlomerasiyalar",
+            "Fazendalar"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-orta_q3",
+          "text": "Xidmət 81,6%, sənaye 17,1%, kənd təsərrüfatı 1,3% olan ölkə hansı mərhələdədir?",
+          "options": [
+            "Postsənaye",
+            "Sənaye",
+            "Aqrar",
+            "Sənayeyəqədərki"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-orta_q4",
+          "text": "Sənaye 10%, kənd təsərrüfatı 60%, xidmət 30% olan ölkənin təsərrüfatı hansı tipdir?",
+          "options": [
+            "Postsənaye",
+            "İnformasiya",
+            "Aqrar",
+            "Sənaye"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-orta_q5",
+          "text": "İnkişaf etməkdə olan ölkələrdə təsərrüfatın ərazi quruluşunun hansı forması üstündür?",
+          "options": [
+            "Polisentrik",
+            "Halqavari",
+            "Üfüqi",
+            "Monosentrik"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-orta_q6",
+          "text": "Braziliya və Qazaxıstan zəif inkişaf etmiş ərazilərin inkişafı üçün nə ediblər?",
+          "options": [
+            "Şəhərləri birləşdiriblər",
+            "Sənayeni ləğv ediblər",
+            "Sərhədləri bağlayıblar",
+            "Paytaxtı köçürüblər"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-orta_q7",
+          "text": "“Yaşıl inqilab” hansı təsərrüfat sahəsinə aiddir?",
+          "options": [
+            "Kənd təsərrüfatı",
+            "Dağ-mədən sənayesi",
+            "Meşə sənayesi",
+            "Nəqliyyat maşınqayırması"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-orta_q8",
+          "text": "Əmtəəlik kənd təsərrüfatının əsas xüsusiyyəti hansıdır?",
+          "options": [
+            "Məhsuldarlığın çox aşağı olması",
+            "Yalnız ailə tələbatını ödəməsi",
+            "İxrac istiqamətli olması",
+            "Maşınsız aparılması"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-orta_q9",
+          "text": "Yun və kətan parça istehsalı əsasən harada cəmlənib?",
+          "options": [
+            "İnkişaf etmiş ölkələrdə",
+            "Qütb rayonlarında",
+            "Ada dövlətlərində",
+            "Tropik Afrikada"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-orta_q10",
+          "text": "Polad əridilməsinin mərkəzi hazırda xüsusilə hansı ölkəyə keçib?",
+          "options": [
+            "Portuqaliyaya",
+            "Çinə",
+            "İslandiyaya",
+            "İsveçrəyə"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-orta_q11",
+          "text": "Çoxlu gəmilərin Panama və Liberiya bayrağı altında üzməsinin səbəbi nədir?",
+          "options": [
+            "Yükü hava ilə daşımaq",
+            "Vergidən yayınmaq",
+            "Gəmini daha sürətli etmək",
+            "Kanallardan yan keçmək"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-9-orta_q12",
+          "text": "Böyük İpək yolu marşrutuna daxil olan şəhər cütü hansıdır?",
+          "options": [
+            "Lima və Santyaqo",
+            "London və Paris",
+            "Qahirə və Keyptaun",
+            "Bakı və Daşkənd"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-9-orta_q13",
+          "text": "ETİ nəticəsində təbii xammalın əvəzlənməsində hansı meyil var?",
+          "options": [
+            "Yalnız ağac xammalına qayıdış",
+            "Material tutumunun artırılması",
+            "Süni sintetik xammala keçid",
+            "Xammal emalının dayandırılması"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-9-orta_q14",
+          "text": "Atlantadakı Hartsfild–Cekson hansı obyektdir?",
+          "options": [
+            "Texnopolis",
+            "Dəniz limanı",
+            "Hava limanı",
+            "Neft kəməri"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-9-orta_q15",
+          "text": "Ən çirkli su hövzələri sırasında göstərilən hansıdır?",
+          "options": [
+            "Ross dənizi",
+            "Aralıq dənizi",
+            "Bofort dənizi",
+            "Ueddell dənizi"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-9-orta_q16",
+          "text": "Ekoloji sistemlərin müəyyən ərazidə tarazlıq vəziyyəti necə adlandırılır?",
+          "options": [
+            "Antropogen yük",
+            "Ekoloji audit",
+            "Ekoloji böhran",
+            "Ekoloji norma"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ksq10-9-cetin",
+      "grade": "10",
+      "kind": "KSQ",
+      "code": "KSQ 9",
+      "title": "10-cu sinif · KSQ 9 (Çətin)",
+      "level": "Çətin",
+      "desc": "Elmi-texniki inqilab və iqtisadiyyat – çətin səviyyə.",
+      "passScore": 50,
+      "timeSec": 2700,
+      "questions": [
+        {
+          "id": "ksq10-9-cetin_q1",
+          "text": "Eyni məhsulu istehsal edən iki zavoddan yeni texnologiyalı olan üçün hansı nəticə daha gözlənilir?",
+          "options": [
+            "Enerji sərfinin mütləq artması",
+            "Eyni xərclə keyfiyyətin düşməsi",
+            "Az xammal və enerji ilə çox məhsul",
+            "Çox işçi ilə az məhsul"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-cetin_q2",
+          "text": "Elmtutumlu sahələr nə üçün əsasən inkişaf etmiş ölkələrdə yerləşir?",
+          "options": [
+            "Xammal yataqları yalnız oradadır",
+            "Tədqiqata investisiya və ixtisaslı kadr çoxdur",
+            "Ucuz və ixtisassız işçi qüvvəsi boldur",
+            "İqlimi bütün zavodlara daha uyğundur"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-cetin_q3",
+          "text": "Boksitdən alüminium istehsal edən zavodu yerləşdirərkən hansı amil xüsusilə vacibdir?",
+          "options": [
+            "Otlaqların genişliyi",
+            "Balıq ehtiyatlarının bolluğu",
+            "Münbit əkin torpağı",
+            "Ucuz elektrik enerjisi"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-cetin_q4",
+          "text": "Filiz hasil edən ölkə ilə emal edən ölkə arasındakı əlaqə nəyi artırır?",
+          "options": [
+            "Uzaq məsafəli dəniz daşımalarını",
+            "Yerli suvarma tələbatını",
+            "Kənd yaşayışının seyrəkliyini",
+            "Daxili balıqçılığın həcmini"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-cetin_q5",
+          "text": "Sahəsi 700 km², dəmir yolunun uzunluğu 350 km olan ölkədə 100 km²-ə düşən yol sıxlığı nə qədərdir?",
+          "options": [
+            "200 km",
+            "50 km",
+            "0,5 km",
+            "2 km"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-cetin_q6",
+          "text": "Sənaye 65%, kənd təsərrüfatı 15%, xidmət 20% göstəricisi hansı quruluşa uyğundur?",
+          "options": [
+            "İstehlak",
+            "Postsənaye",
+            "Aqrar",
+            "Sənaye"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-cetin_q7",
+          "text": "Bir zonada buğda, digərində çəltik üçün əlverişli şərait var. Çəltik zonası hansıdır?",
+          "options": [
+            "Arid yüksək yayla",
+            "İsti və rütubətli musson ovalığı",
+            "Quraq mülayim çöl",
+            "Soyuq tayqa düzənliyi"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-cetin_q8",
+          "text": "İstehsal həcmi buğdaya yaxın olsa da dünya bazarına çəltiyin az çıxması nə ilə izah olunur?",
+          "options": [
+            "Yalnız yem kimi istifadə edilir",
+            "Uzun müddət saxlanmır",
+            "Becərildiyi ölkələrdə daha çox istehlak olunur",
+            "İldə yalnız bir dəfə az məhsul verir"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-cetin_q9",
+          "text": "Hansı tədbir sənaye tullantıları ilə su çirklənməsini mənbədə azaldır?",
+          "options": [
+            "Qapalı su dövranı və təmizləyici qurğular",
+            "Çirkli suyu dəniz dibinə boşaltmaq",
+            "Zavodun borusunu hündürləşdirmək",
+            "Tullantını daha uzaq çaya axıtmaq"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-cetin_q10",
+          "text": "Havaya kükürd və azot birləşmələrinin atılması ilk növbədə nəyə səbəb olur?",
+          "options": [
+            "Qabarma hadisəsinə",
+            "Qütb parıltısına",
+            "Turşulu yağışlara",
+            "Geotermik anomaliyaya"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 5
+        },
+        {
+          "id": "ksq10-9-cetin_q11",
+          "text": "ETİ dövründə AİS-lərin yaranması hansı tərkib hissəni göstərir?",
+          "options": [
+            "Ərazinin monosentrikləşməsini",
+            "Əl əməyinin genişlənməsini",
+            "İdarəetmənin avtomatlaşdırılmasını",
+            "Xammal hasilatının artmasını"
+          ],
+          "answer": 2,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-9-cetin_q12",
+          "text": "Hansı yerləşdirmə qərarı regional siyasətin məqsədinə daha uyğundur?",
+          "options": [
+            "Bütün yeni zavodları paytaxtda toplamaq",
+            "İş yerlərini yalnız liman şəhərində yaratmaq",
+            "Kənd yollarının tikintisini dayandırmaq",
+            "Geridə qalan rayonda infrastrukturlu müəssisə açmaq"
+          ],
+          "answer": 3,
+          "topic": "umumi",
+          "points": 8
+        },
+        {
+          "id": "ksq10-9-cetin_q13",
+          "text": "Gəmi Qara dənizdən Aralıq dənizinə, oradan Hind okeanına çıxmaq istəyir. Süni keçid hansıdır?",
+          "options": [
+            "Süveyş kanalı",
+            "Kil kanalı",
+            "La-Manş boğazı",
+            "Panama kanalı"
+          ],
+          "answer": 0,
+          "topic": "hidrosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-9-cetin_q14",
+          "text": "Hörmüz boğazının bağlanması dünya bazarında ilk növbədə hansı yükə təsir edər?",
+          "options": [
+            "Yun",
+            "Qəhvə",
+            "Kətan",
+            "Neft"
+          ],
+          "answer": 3,
+          "topic": "hidrosfer",
+          "points": 8
+        },
+        {
+          "id": "ksq10-9-cetin_q15",
+          "text": "Meşə və biotopların yalnız 5–10%-i qalan ərazilər barədə hansı nəticə doğrudur?",
+          "options": [
+            "İnsan təsiri demək olar yoxdur",
+            "Təbii ekosistemlər ağır pozulub",
+            "Biomüxtəliflik əvvəlkindən çox artıb",
+            "Ekoloji tarazlıq tam qorunub"
+          ],
+          "answer": 1,
+          "topic": "umumi",
+          "points": 9
+        },
+        {
+          "id": "ksq10-9-cetin_q16",
+          "text": "Neft emalı, metallurgiya və kimya zavodları cəmlənən şəhərdə ekoloji monitorinqdə ilk nə yoxlanılmalıdır?",
+          "options": [
+            "Hava, su və torpağın çirklənmə dərəcəsi",
+            "Küçələrin adlandırılması qaydası",
+            "Əhalinin danışdığı dillər",
+            "Şəhərin coğrafi uzunluğu"
+          ],
+          "answer": 0,
+          "topic": "umumi",
+          "points": 9
+        }
+      ]
     }
   ]
 }
