@@ -157,7 +157,7 @@ private fun ToolButton(icon: ImageVector, label: String, onClick: () -> Unit) {
         Modifier.clickable(onClick = onClick).padding(horizontal = 10.dp, vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(icon, label, tint = BlueA)
+        Icon(icon, label, tint = AccentA)
         Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
     }
 }

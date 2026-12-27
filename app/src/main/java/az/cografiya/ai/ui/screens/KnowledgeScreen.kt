@@ -48,7 +48,7 @@ fun KnowledgeScreen(vm: AppViewModel, onOpen: (String) -> Unit, onOpenGroup: (St
     ) {
         item {
             Column {
-                Text("MƏLUMAT BAZASI", fontSize = 11.sp, letterSpacing = 1.5.sp, fontWeight = FontWeight.Black, color = BlueA)
+                Text("MƏLUMAT BAZASI", fontSize = 11.sp, letterSpacing = 1.5.sp, fontWeight = FontWeight.Black, color = AccentA)
                 Text("Mövzular (${c.topics.size})", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
                 Text("Bölməni seçin və ya mövzu axtarın.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

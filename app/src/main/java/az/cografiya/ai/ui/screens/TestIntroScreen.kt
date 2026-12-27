@@ -45,7 +45,7 @@ fun TestIntroScreen(vm: AppViewModel, testId: String, onBack: () -> Unit, onStar
                 Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     IconTile(testIcon(t), 56.dp)
                     Column(Modifier.weight(1f)) {
-                        Text("${t.code} · ${t.kind}".uppercase(), fontSize = 10.sp, letterSpacing = 0.8.sp, fontWeight = FontWeight.Black, color = BlueA)
+                        Text("${t.code} · ${t.kind}".uppercase(), fontSize = 10.sp, letterSpacing = 0.8.sp, fontWeight = FontWeight.Black, color = AccentA)
                         Text(t.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black)
                     }
                 }
@@ -70,8 +70,8 @@ fun TestIntroScreen(vm: AppViewModel, testId: String, onBack: () -> Unit, onStar
 
         val shape = RoundedCornerShape(30.dp)
         Box(
-            Modifier.fillMaxWidth().height(56.dp).shadow(12.dp, shape, ambientColor = BlueA, spotColor = BlueA).clip(shape)
-                .background(Brush.horizontalGradient(listOf(BlueA, BlueB))).clickable { onStart(t) },
+            Modifier.fillMaxWidth().height(56.dp).shadow(12.dp, shape, ambientColor = AccentA, spotColor = AccentA).clip(shape)
+                .background(Brush.horizontalGradient(listOf(AccentA, AccentB))).clickable { onStart(t) },
             contentAlignment = Alignment.Center,
         ) { Text("Testə başla →", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp) }
     }

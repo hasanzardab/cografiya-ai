@@ -48,7 +48,7 @@ fun MapsScreen(vm: AppViewModel, onOpen: (String) -> Unit) {
     ) {
         item {
             Column {
-                Text("İNTERAKTİV XƏRİTƏLƏR", fontSize = 11.sp, letterSpacing = 1.5.sp, fontWeight = FontWeight.Black, color = BlueA)
+                Text("İNTERAKTİV XƏRİTƏLƏR", fontSize = 11.sp, letterSpacing = 1.5.sp, fontWeight = FontWeight.Black, color = AccentA)
                 Text("Xəritələr (${maps.count { it.src != null }})", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
                 Text("Aç, böyüt, yüklə və paylaş. Şəkil xəritələri internetsiz də açılır.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

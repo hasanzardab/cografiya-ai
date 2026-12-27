@@ -263,6 +263,7 @@ private fun Teacher(vm: AppViewModel, say: (String) -> Unit, open: (String) -> U
     visible.forEach { y ->
         Row {
             OutlinedButton({ open(y.str("code")) }, Modifier.weight(1f)) { Text("${y.str("title")} · ${y.str("code")}") }
+            TextButton({ shareYaris(context, y.str("title"), y.str("code")) }) { Text("📤") }
             TextButton({ doomed = y.str("code") }) { Text("🗑️ Sil") }
         }
     }
@@ -312,8 +313,8 @@ private fun Host(vm: AppViewModel, code: String, say: (String) -> Unit) {
     Text(h.str("title"), style = MaterialTheme.typography.titleLarge)
     when (h.str("status")) {
         "lobby" -> {
-            Text(code, fontSize = 44.sp, fontWeight = FontWeight.Black)
-            Text("Sayt: cografiya.org/yarislar.html?kod=$code\nQoşulan: ${players.size}")
+            YarisShareCard(h.str("title"), code)
+            Text("Qoşulan: ${players.size}", fontWeight = FontWeight.Bold)
             players.forEach { p ->
                 TextButton({ act("yaris_remove") { put("p_player", p.num("id")) } }) { Text("${p.str("nick")} ${p.str("team")}  ✕") }
             }

@@ -37,8 +37,8 @@ import az.cografiya.ai.data.Chat
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
-private val Blue = Color(0xFF1D4ED8)
-private val Cyan = Color(0xFF06B6D4)
+private val Deep = Color(0xFF0B5D4E)
+private val Teal = Color(0xFF14B8A6)
 
 /** Seçilmiş «A» ikonu: söhbət qabarcığı və qlobus. */
 @Composable
@@ -49,7 +49,7 @@ private fun ChatIcon(modifier: Modifier) {
             "M14 22a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M14 22h20M24 12c-6 6-6 14 0 20M24 12c6 6 6 14 0 20",
         ).map { PathParser().parsePathString(it).toPath() }
     }
-    Box(modifier.clip(CircleShape).background(Brush.linearGradient(listOf(Blue, Cyan))), contentAlignment = Alignment.Center) {
+    Box(modifier.clip(CircleShape).background(Brush.linearGradient(listOf(Deep, Teal))), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize(0.62f)) {
             scale(size.width / 48f, pivot = Offset.Zero) {
                 paths.forEach { drawPath(it, Color.White, style = Stroke(2.6f, cap = StrokeCap.Round, join = StrokeJoin.Round)) }
@@ -166,7 +166,7 @@ private fun ChatPanel(onMinimize: () -> Unit) {
         Column(Modifier.navigationBarsPadding()) {
             // Başlıqdan aşağı sürüşdürəndə yığılır
             Row(
-                Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(Blue, Cyan)))
+                Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(Deep, Teal)))
                     .pointerInput(Unit) {
                         detectVerticalDragGestures(onDragEnd = {
                             if (pull.value > limit) onMinimize() else scope.launch { pull.animateTo(0f, spring()) }
@@ -198,7 +198,7 @@ private fun ChatPanel(onMinimize: () -> Unit) {
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = if (m.mine) Alignment.End else Alignment.Start) {
                         Surface(
                             Modifier.widthIn(max = 300.dp), shape = RoundedCornerShape(18.dp),
-                            color = if (m.mine) Blue else MaterialTheme.colorScheme.surfaceContainerHigh,
+                            color = if (m.mine) Deep else MaterialTheme.colorScheme.surfaceContainerHigh,
                             contentColor = if (m.mine) Color.White else MaterialTheme.colorScheme.onSurface,
                         ) {
                             Box(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {

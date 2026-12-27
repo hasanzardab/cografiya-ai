@@ -55,8 +55,8 @@ import androidx.compose.ui.layout.ContentScale
 import az.cografiya.ai.data.SupabaseAuth
 import kotlinx.coroutines.launch
 
-internal val BlueA = Color(0xFF3B82F6)
-internal val BlueB = Color(0xFF1D4ED8)
+internal val AccentA = Color(0xFF0D8A76)
+internal val AccentB = Color(0xFF0B5D4E)
 
 /**
  * Giriş / qeydiyyat ekranı. Hesablar cografiya.org ilə eynidir (Supabase Auth: e-poçt + parol və ya Google/Gmail).
@@ -171,7 +171,7 @@ fun LoginScreen(vm: AppViewModel) {
             val fieldColors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                 unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-                focusedBorderColor = BlueA, unfocusedBorderColor = Color.Transparent,
+                focusedBorderColor = AccentA, unfocusedBorderColor = Color.Transparent,
             )
             val fm = Modifier.fillMaxWidth().shadow(6.dp, fieldShape)
 
@@ -235,11 +235,11 @@ fun LoginScreen(vm: AppViewModel) {
             }
 
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = keep, onCheckedChange = { keep = it }, colors = CheckboxDefaults.colors(checkedColor = BlueA))
+                Checkbox(checked = keep, onCheckedChange = { keep = it }, colors = CheckboxDefaults.colors(checkedColor = AccentA))
                 Text("Məni xatırla", style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.weight(1f))
                 if (!register) {
-                    Text("Parolu unutmusunuz?", color = BlueA, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium,
+                    Text("Parolu unutmusunuz?", color = AccentA, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.clickable(enabled = !busy) { forgot() })
                 }
             }
@@ -247,8 +247,8 @@ fun LoginScreen(vm: AppViewModel) {
 
             val btnShape = RoundedCornerShape(30.dp)
             Box(
-                Modifier.fillMaxWidth().height(58.dp).shadow(12.dp, btnShape, ambientColor = BlueA, spotColor = BlueA)
-                    .clip(btnShape).background(Brush.horizontalGradient(listOf(BlueA, BlueB)).let { if (busy) Brush.horizontalGradient(listOf(BlueA.copy(alpha = 0.6f), BlueB.copy(alpha = 0.6f))) else it })
+                Modifier.fillMaxWidth().height(58.dp).shadow(12.dp, btnShape, ambientColor = AccentA, spotColor = AccentA)
+                    .clip(btnShape).background(Brush.horizontalGradient(listOf(AccentA, AccentB)).let { if (busy) Brush.horizontalGradient(listOf(AccentA.copy(alpha = 0.6f), AccentB.copy(alpha = 0.6f))) else it })
                     .clickable(enabled = !busy) { submit() },
                 contentAlignment = Alignment.Center,
             ) {
@@ -265,7 +265,7 @@ fun LoginScreen(vm: AppViewModel) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(if (register) "Hesabınız var? " else "Hesabınız yoxdur? ", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(
-                    if (register) "Daxil olun" else "Qeydiyyatdan keçin", color = BlueA, fontWeight = FontWeight.Bold,
+                    if (register) "Daxil olun" else "Qeydiyyatdan keçin", color = AccentA, fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.clickable(enabled = !busy) { register = !register; msg = null },
                 )
@@ -273,9 +273,9 @@ fun LoginScreen(vm: AppViewModel) {
 
             Spacer(Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                HorizontalDivider(Modifier.weight(1f), color = BlueA.copy(alpha = 0.5f))
+                HorizontalDivider(Modifier.weight(1f), color = AccentA.copy(alpha = 0.5f))
                 Text("  VƏ YA  ", fontSize = 11.sp, letterSpacing = 2.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                HorizontalDivider(Modifier.weight(1f), color = BlueA.copy(alpha = 0.5f))
+                HorizontalDivider(Modifier.weight(1f), color = AccentA.copy(alpha = 0.5f))
             }
             Spacer(Modifier.height(14.dp))
             Button(
@@ -299,9 +299,9 @@ fun LoginScreen(vm: AppViewModel) {
             Spacer(Modifier.height(10.dp))
             OutlinedButton(
                 onClick = { vm.enter(null, true) }, enabled = !busy,
-                shape = btnShape, border = BorderStroke(1.5.dp, BlueA),
+                shape = btnShape, border = BorderStroke(1.5.dp, AccentA),
                 modifier = Modifier.fillMaxWidth().height(52.dp),
-            ) { Text("Qeydiyyatsız davam et", color = BlueA, fontWeight = FontWeight.Bold) }
+            ) { Text("Qeydiyyatsız davam et", color = AccentA, fontWeight = FontWeight.Bold) }
 
             Spacer(Modifier.height(20.dp))
             Text("ÖYRƏN  •  TƏKRARLA  •  KƏŞF ET", fontSize = 11.sp, letterSpacing = 2.sp, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)

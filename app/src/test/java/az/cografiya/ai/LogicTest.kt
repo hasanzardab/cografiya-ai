@@ -15,6 +15,7 @@ import az.cografiya.ai.logic.Analytics
 import az.cografiya.ai.logic.TestEngine
 import az.cografiya.ai.logic.TestSections
 import az.cografiya.ai.logic.Txt
+import az.cografiya.ai.logic.YarisShare
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -135,6 +136,12 @@ class TestEngineTest {
 }
 
 class TextAndPromptTest {
+    @Test fun yarisShareMessageHasCodeAndLink() {
+        val m = YarisShare.message("7-ci sinif", "123456")
+        assertTrue("Kod: 123456" in m)
+        assertTrue(m.endsWith("https://cografiya.org/yarislar.html?kod=123456"))
+    }
+
     @Test fun splitBold() {
         assertEquals(listOf("a " to false, "b" to true, " c" to false), Txt.splitBold("a **b** c"))
     }

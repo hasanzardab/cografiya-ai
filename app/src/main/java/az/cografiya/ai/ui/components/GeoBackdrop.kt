@@ -24,12 +24,12 @@ import kotlin.math.sqrt
  */
 @Composable
 fun GeoBackdrop(dark: Boolean, modifier: Modifier = Modifier) {
-    val sky = if (dark) listOf(Color(0xFF020A14), Color(0xFF06243D), Color(0xFF0A3350))
-              else listOf(Color(0xFFB7E0F7), Color(0xFFDCEEFB), Color(0xFFCFEBD9))
-    val grid = if (dark) Color(0xFF5FB4E6).copy(alpha = 0.20f) else Color(0xFF1D6FA5).copy(alpha = 0.20f)
+    val sky = if (dark) listOf(Color(0xFF07100D), Color(0xFF0D221C), Color(0xFF133128))
+              else listOf(Color(0xFFEFE6CF), Color(0xFFF6F2E9), Color(0xFFDDEBD8))
+    val grid = if (dark) Color(0xFF5FBFA8).copy(alpha = 0.20f) else Color(0xFF6B7A55).copy(alpha = 0.20f)
     val contour = if (dark) Color(0xFF34D399).copy(alpha = 0.22f) else Color(0xFF047857).copy(alpha = 0.24f)
     val land = if (dark) Color(0xFF34D399).copy(alpha = 0.09f) else Color(0xFF16A34A).copy(alpha = 0.13f)
-    val ocean = if (dark) Color(0xFF38BDF8).copy(alpha = 0.07f) else Color(0xFF0EA5E9).copy(alpha = 0.10f)
+    val ocean = if (dark) Color(0xFF2DD4BF).copy(alpha = 0.07f) else Color(0xFF0D9488).copy(alpha = 0.10f)
 
     Canvas(modifier.fillMaxSize()) {
         drawRect(Brush.verticalGradient(sky))

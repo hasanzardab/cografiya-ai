@@ -17,24 +17,24 @@ import androidx.compose.ui.unit.dp
 private val Light = lightColorScheme(
     primary = Color(0xFF047857), onPrimary = Color.White,
     primaryContainer = Color(0xFFD1FAE5), onPrimaryContainer = Color(0xFF022C22),
-    secondary = Color(0xFF0E7490), onSecondary = Color.White,
-    secondaryContainer = Color(0xFFCFFAFE), onSecondaryContainer = Color(0xFF083344),
+    secondary = Color(0xFF9A4A2A), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFFBE3D6), onSecondaryContainer = Color(0xFF3D1606),
     tertiary = Color(0xFFB45309), tertiaryContainer = Color(0xFFFEF3C7), onTertiaryContainer = Color(0xFF451A03),
-    // Gündüz rejimi: açıq mavi fon
-    background = Color(0xFFDCEEFB), onBackground = Color(0xFF0B1220),
-    surface = Color(0xFFDCEEFB), onSurface = Color(0xFF0B1220),
-    surfaceVariant = Color(0xFFC5E0F5), onSurfaceVariant = Color(0xFF3B556B),
-    surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFF4FAFF),
-    surfaceContainer = Color(0xFFEAF5FD), surfaceContainerHigh = Color(0xFFE0EFFA),
-    surfaceContainerHighest = Color(0xFFD3E8F8),
-    outline = Color(0xFF6B8CA6), outlineVariant = Color(0xFFB0CDE3),
+    // Gündüz rejimi: isti qum fonu
+    background = Color(0xFFF6F2E9), onBackground = Color(0xFF17211D),
+    surface = Color(0xFFF6F2E9), onSurface = Color(0xFF17211D),
+    surfaceVariant = Color(0xFFEAE3D2), onSurfaceVariant = Color(0xFF5A6158),
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFFCFAF5),
+    surfaceContainer = Color(0xFFF2EDE1), surfaceContainerHigh = Color(0xFFEDE7D8),
+    surfaceContainerHighest = Color(0xFFE6DFCD),
+    outline = Color(0xFF8A8A78), outlineVariant = Color(0xFFD5CDB8),
     errorContainer = Color(0xFFFEE2E2), onErrorContainer = Color(0xFF7F1D1D),
 )
 
 private val Dark = darkColorScheme(
     primary = Color(0xFF34D399), onPrimary = Color(0xFF022C22),
     primaryContainer = Color(0xFF065F46), onPrimaryContainer = Color(0xFFD1FAE5),
-    secondary = Color(0xFF67E8F9), secondaryContainer = Color(0xFF155E75), onSecondaryContainer = Color(0xFFCFFAFE),
+    secondary = Color(0xFFF0A985), secondaryContainer = Color(0xFF6B2F17), onSecondaryContainer = Color(0xFFFBE3D6),
     tertiary = Color(0xFFFBBF24), tertiaryContainer = Color(0xFF78350F), onTertiaryContainer = Color(0xFFFEF3C7),
     // Gecə rejimi: qara fon, boz səthlər
     background = Color(0xFF0C1014), onBackground = Color(0xFFE5E7EB),

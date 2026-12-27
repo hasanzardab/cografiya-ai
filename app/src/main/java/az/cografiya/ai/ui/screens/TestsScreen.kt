@@ -63,7 +63,7 @@ fun TestsScreen(vm: AppViewModel, onOpenSection: (String) -> Unit, onMistakes: (
         if (openMistakes > 0) item {
             Button(
                 onClick = onMistakes, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = BlueB, contentColor = Color.White),
+                colors = ButtonDefaults.buttonColors(containerColor = AccentB, contentColor = Color.White),
             ) { Text("Səhv dəftəri · $openMistakes sual") }
         }
         item { Text("Siniflər", style = MaterialTheme.typography.titleMedium) }
@@ -86,7 +86,7 @@ internal fun TestCard(t: TestDef, mine: List<az.cografiya.ai.data.TestResult>, o
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 IconTile(testIcon(t))
                 Column(Modifier.weight(1f)) {
-                    Text("${t.code} · ${t.kind}".uppercase(), fontSize = 10.sp, letterSpacing = 0.8.sp, fontWeight = FontWeight.Black, color = BlueA)
+                    Text("${t.code} · ${t.kind}".uppercase(), fontSize = 10.sp, letterSpacing = 0.8.sp, fontWeight = FontWeight.Black, color = AccentA)
                     Text(t.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 LevelBadge(t.level)
@@ -110,7 +110,7 @@ internal fun TestCard(t: TestDef, mine: List<az.cografiya.ai.data.TestResult>, o
                         color = if (passed) Color(0xFF059669) else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 } else Spacer(Modifier.weight(1f))
-                Text("İmtahana bax →", color = BlueA, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                Text("İmtahana bax →", color = AccentA, fontWeight = FontWeight.Bold, fontSize = 13.sp)
             }
         }
     }

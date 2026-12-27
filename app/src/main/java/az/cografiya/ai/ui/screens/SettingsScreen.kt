@@ -251,8 +251,8 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 Text("cografiya.org coğrafiya üzrə dərsləri, testləri, xəritələri və interaktiv öyrənmə imkanlarını bir araya gətirən təhsil platformasıdır. Veb-sayt və mobil tətbiq eyni hesab sistemi ilə əlaqələndirilir.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("cografiya.org saytını aç", color = BlueA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable { uri.openUri("https://cografiya.org") })
-                Text("Gizlilik siyasəti", color = BlueA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable { uri.openUri("https://cografiya.org/gizlilik.html") })
+                Text("cografiya.org saytını aç", color = AccentA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable { uri.openUri("https://cografiya.org") })
+                Text("Gizlilik siyasəti", color = AccentA, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable { uri.openUri("https://cografiya.org/gizlilik.html") })
                 OutlinedButton(onClick = { showReport = true }, modifier = Modifier.fillMaxWidth()) { Text("🐞 Xəta bildir (ekran şəkli ilə)") }
                 Text("Developed by Hasan Hasanov", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

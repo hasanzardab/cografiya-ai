@@ -49,7 +49,7 @@ fun ExamRunner(vm: AppViewModel, s: Session, left: Int, onFinish: () -> Unit, on
                     Button(
                         onClick = { if (s.isLast) confirmFinish = true else vm.goTo(s.index + 1) },
                         shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = if (s.isLast) BlueB else BlueA, contentColor = Color.White),
+                        colors = ButtonDefaults.buttonColors(containerColor = if (s.isLast) AccentB else AccentA, contentColor = Color.White),
                     ) { Text(if (s.isLast) "Bitir" else "Növbəti →", fontWeight = FontWeight.Bold) }
                 }
             }
@@ -77,7 +77,7 @@ fun ExamRunner(vm: AppViewModel, s: Session, left: Int, onFinish: () -> Unit, on
                 }
             }
             LinearProgressIndicator(
-                progress = { answered.toFloat() / total }, color = BlueA, trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                progress = { answered.toFloat() / total }, color = AccentA, trackColor = MaterialTheme.colorScheme.surfaceVariant,
                 modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
             )
 
@@ -90,12 +90,12 @@ fun ExamRunner(vm: AppViewModel, s: Session, left: Int, onFinish: () -> Unit, on
                         val on = chosen == i
                         Row(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-                                .background(if (on) BlueA.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                                .background(if (on) AccentA.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
                                 .clickable { vm.choose(i) }.padding(14.dp),
                             verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             Box(
-                                Modifier.size(26.dp).clip(CircleShape).background(if (on) BlueA else MaterialTheme.colorScheme.surfaceVariant),
+                                Modifier.size(26.dp).clip(CircleShape).background(if (on) AccentA else MaterialTheme.colorScheme.surfaceVariant),
                                 contentAlignment = Alignment.Center,
                             ) { Text(Txt.optionLabel(pos), fontSize = 12.sp, fontWeight = FontWeight.Black, color = if (on) Color.White else MaterialTheme.colorScheme.onSurfaceVariant) }
                             MdText(opt, Modifier.weight(1f))
@@ -112,11 +112,11 @@ fun ExamRunner(vm: AppViewModel, s: Session, left: Int, onFinish: () -> Unit, on
                     val done = s.chosen.containsKey(i)
                     Box(
                         Modifier.size(38.dp).clip(RoundedCornerShape(10.dp))
-                            .background(if (cur) BlueA else if (done) BlueA.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant)
+                            .background(if (cur) AccentA else if (done) AccentA.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant)
                             .clickable { vm.goTo(i) },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text("${i + 1}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = if (cur) Color.White else if (done) BlueA else MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("${i + 1}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = if (cur) Color.White else if (done) AccentA else MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }

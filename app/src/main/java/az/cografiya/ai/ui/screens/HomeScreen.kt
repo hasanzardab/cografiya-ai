@@ -162,8 +162,8 @@ private fun hasNews(c: Context): Boolean {
 @Composable
 internal fun FactCard(text: String) {
     Column(
-        Modifier.padding(horizontal = 20.dp).fillMaxWidth().shadow(8.dp, CardShape, ambientColor = BlueA, spotColor = BlueA).clip(CardShape)
-            .background(Brush.linearGradient(listOf(BlueA, BlueB))).padding(horizontal = 16.dp, vertical = 12.dp),
+        Modifier.padding(horizontal = 20.dp).fillMaxWidth().shadow(8.dp, CardShape, ambientColor = AccentA, spotColor = AccentA).clip(CardShape)
+            .background(Brush.linearGradient(listOf(AccentA, AccentB))).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {

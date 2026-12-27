@@ -76,7 +76,7 @@ fun ResultScreen(vm: AppViewModel, resultId: String, onHome: () -> Unit, onRetry
                             contentAlignment = Alignment.Center,
                         ) { Text(if (passed) "🏆" else "📚", fontSize = 38.sp) }
                         Spacer(Modifier.height(6.dp))
-                        Text("${test?.code ?: "Test"} · ${r.title}".uppercase(), fontSize = 10.sp, letterSpacing = 0.8.sp, fontWeight = FontWeight.Black, color = BlueA, textAlign = TextAlign.Center)
+                        Text("${test?.code ?: "Test"} · ${r.title}".uppercase(), fontSize = 10.sp, letterSpacing = 0.8.sp, fontWeight = FontWeight.Black, color = AccentA, textAlign = TextAlign.Center)
                         Text(
                             if (passed) "Keçid balını topladın!" else "Bu dəfə keçid balına çatmadı",
                             style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, textAlign = TextAlign.Center,
@@ -92,7 +92,7 @@ fun ResultScreen(vm: AppViewModel, resultId: String, onHome: () -> Unit, onRetry
                             style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp),
                         )
                         Row(Modifier.fillMaxWidth().padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Button(onClick = ::retry, modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = BlueA, contentColor = Color.White)) { Text("Yenidən cəhd et") }
+                            Button(onClick = ::retry, modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = AccentA, contentColor = Color.White)) { Text("Yenidən cəhd et") }
                             OutlinedButton(onClick = onTests, modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp)) { Text("Bütün testlər") }
                         }
                         if (wrong.isNotEmpty()) TextButton(onClick = onMistakes) { Text("Səhv dəftəri") }

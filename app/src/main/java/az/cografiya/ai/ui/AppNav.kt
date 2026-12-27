@@ -76,13 +76,13 @@ import az.cografiya.ai.R
 
 private data class Tab(val route: String, val label: String, val icon: ImageVector, val from: Color, val to: Color)
 
-private val TabBlue = Color(0xFF1D4ED8)
+private val TabAccent = Color(0xFF0B6B57)
 
 private val TABS = listOf(
-    Tab("home", "Ana səhifə", Icons.Filled.Home, TabBlue, TabBlue),
-    Tab("tests", "Testlər", Icons.Filled.Quiz, TabBlue, TabBlue),
-    Tab("knowledge", "Məlumat", Icons.Filled.MenuBook, TabBlue, TabBlue),
-    Tab("maps", "Xəritələr", Icons.Filled.Explore, TabBlue, TabBlue),
+    Tab("home", "Ana səhifə", Icons.Filled.Home, TabAccent, TabAccent),
+    Tab("tests", "Testlər", Icons.Filled.Quiz, TabAccent, TabAccent),
+    Tab("knowledge", "Məlumat", Icons.Filled.MenuBook, TabAccent, TabAccent),
+    Tab("maps", "Xəritələr", Icons.Filled.Explore, TabAccent, TabAccent),
 )
 
 /**
