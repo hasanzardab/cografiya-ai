@@ -59,10 +59,31 @@ class ContentSyncWorker(ctx: Context, params: WorkerParameters) : CoroutineWorke
         if (AppRepository(applicationContext).syncContent().isSuccess) Result.success() else Result.retry()
 }
 
+
+/** Hər gün Bakı vaxtı ilə təxminən 19:00-da öyrənmə xatırlatması. */
+class StudyReminderWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
+    override suspend fun doWork(): Result {
+        val c = applicationContext
+        if (!NotifPrefs.studyReminder(c)) return Result.success()
+        val today = DailyFact.today().toString()
+        if (NotifPrefs.lastStudyDay(c) == today) return Result.success()
+        val state = withContext(Dispatchers.IO) {
+            runCatching { AppRepository(c).state.value }.getOrNull()
+        } ?: return Result.success()
+        val mistakes = state.mistakes.count { !it.mastered }
+        val todayActive = today in state.activeDays
+        if (Notifier.showStudyReminder(c, mistakes, todayActive)) {
+            NotifPrefs.setLastStudyDay(c, today)
+        }
+        return Result.success()
+    }
+}
+
 object NotifScheduler {
     private const val FACT = "daily_fact_work"
     private const val UPDATE = "update_check_work"
     private const val CONTENT = "content_sync_work"
+    private const val STUDY = "study_reminder_work"
     private val BAKU = ZoneId.of("Asia/Baku")
 
     private fun delayToNine(): Long {
@@ -93,5 +114,19 @@ object NotifScheduler {
                 .build()
             wm.enqueueUniquePeriodicWork(UPDATE, ExistingPeriodicWorkPolicy.KEEP, req)
         } else wm.cancelUniqueWork(UPDATE)
+
+        if (NotifPrefs.studyReminder(c)) {
+            val req = PeriodicWorkRequestBuilder<StudyReminderWorker>(24, TimeUnit.HOURS)
+                .setInitialDelay(delayToEvening(), TimeUnit.MILLISECONDS)
+                .build()
+            wm.enqueueUniquePeriodicWork(STUDY, ExistingPeriodicWorkPolicy.KEEP, req)
+        } else wm.cancelUniqueWork(STUDY)
+    }
+
+    private fun delayToEvening(): Long {
+        val now = ZonedDateTime.now(BAKU)
+        var target = now.toLocalDate().atTime(19, 0).atZone(BAKU)
+        if (!target.isAfter(now)) target = target.plusDays(1)
+        return Duration.between(now, target).toMillis()
     }
 }

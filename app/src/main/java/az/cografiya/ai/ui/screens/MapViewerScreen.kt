@@ -140,7 +140,13 @@ fun MapViewerScreen(vm: AppViewModel, mapId: String, onBack: () -> Unit) {
                 contentAlignment = Alignment.Center,
             ) {
                 AsyncImage(
-                    model = ImageRequest.Builder(ctx).data(src).size(Size.ORIGINAL).build(),
+                    model = ImageRequest.Builder(ctx)
+                        .data(src)
+                        .size(Size.ORIGINAL)
+                        .crossfade(200)
+                        .memoryCachePolicy(coil.request.CachePolicy.ENABLED)
+                        .diskCachePolicy(coil.request.CachePolicy.ENABLED)
+                        .build(),
                     contentDescription = item.title, contentScale = ContentScale.Fit,
                     onState = { imgError = it is AsyncImagePainter.State.Error },
                     modifier = Modifier.fillMaxSize().graphicsLayer(scaleX = scale, scaleY = scale, translationX = offset.x, translationY = offset.y),

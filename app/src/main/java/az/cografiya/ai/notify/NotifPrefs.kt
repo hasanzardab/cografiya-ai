@@ -27,4 +27,12 @@ object NotifPrefs {
     /** İcazə dialoqu ilk açılışda yalnız bir dəfə avtomatik soruşulur. */
     fun permissionAsked(c: Context) = p(c).getBoolean("permission_asked", false)
     fun setPermissionAsked(c: Context) = p(c).edit().putBoolean("permission_asked", true).apply()
+
+    /** Axşam öyrənmə xatırlatması (səhv dəftəri / gündəlik məşq). */
+    fun studyReminder(c: Context) = p(c).getBoolean("study_reminder", true)
+    fun setStudyReminder(c: Context, v: Boolean) = p(c).edit().putBoolean("study_reminder", v).apply()
+
+    /** Son öyrənmə xatırlatmasının günü (yyyy-MM-dd). */
+    fun lastStudyDay(c: Context) = p(c).getString("last_study_day", "") ?: ""
+    fun setLastStudyDay(c: Context, v: String) = p(c).edit().putString("last_study_day", v).apply()
 }

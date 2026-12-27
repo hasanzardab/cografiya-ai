@@ -127,6 +127,7 @@ data class UserState(
     val refreshToken: String = "",
     val darkMode: Boolean? = null,                   // null = sistem
     val lastTopicId: String = "",                    // «Davam et» kartı üçün son oxunan mövzu
+    val onboardingDone: Boolean = false,             // ilk açılış tanıtımı keçilib
 )
 
 // ---------- Xəritələr (assets/maps.json, cografiya.org ilə eyni format) ----------

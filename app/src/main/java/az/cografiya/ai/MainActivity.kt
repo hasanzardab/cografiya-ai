@@ -32,8 +32,18 @@ class MainActivity : ComponentActivity() {
         setContent {
             val st by vm.state.collectAsStateWithLifecycle()
             CografiyaTheme(darkOverride = st.darkMode) {
-                AppRoot(vm)
-                if (BuildConfig.SELF_UPDATE) UpdatePrompt()
+                // Qlobal şrift ölçüsü: Sazlamalardakı slider bütün ekranlara tətbiq olunur
+                val base = androidx.compose.ui.platform.LocalDensity.current
+                val scaled = androidx.compose.ui.unit.Density(
+                    density = base.density,
+                    fontScale = (base.fontScale * st.fontScale).coerceIn(0.8f, 1.8f),
+                )
+                androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.ui.platform.LocalDensity provides scaled,
+                ) {
+                    AppRoot(vm)
+                    if (BuildConfig.SELF_UPDATE) UpdatePrompt()
+                }
             }
         }
     }

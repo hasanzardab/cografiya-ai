@@ -89,6 +89,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     val ctx = LocalContext.current
     val content by vm.content.collectAsStateWithLifecycle()
     var factOn by remember { mutableStateOf(NotifPrefs.dailyFact(ctx)) }
+    var studyOn by remember { mutableStateOf(NotifPrefs.studyReminder(ctx)) }
     var updOn by remember { mutableStateOf(NotifPrefs.updates(ctx)) }
     var canPost by remember { mutableStateOf(Notifier.canPost(ctx)) }
     val askPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { canPost = Notifier.canPost(ctx) }
@@ -134,6 +135,9 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 }
                 Text("Oxu mətninin ölçüsü: ${(st.fontScale * 100).toInt()}%", style = MaterialTheme.typography.titleSmall)
                 Slider(value = st.fontScale, onValueChange = { vm.setFontScale(it) }, valueRange = 0.8f..1.6f)
+                TextButton(onClick = { vm.resetOnboarding() }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Tanıtımı yenidən göstər")
+                }
             }
         }
         if (BuildConfig.AI_CHAT_ENABLED) {
@@ -158,6 +162,15 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                         factOn = it; NotifPrefs.setDailyFact(ctx, it); NotifScheduler.sync(ctx); if (it) needPermission()
                     })
                 }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Öyrənmə xatırlatması", style = MaterialTheme.typography.titleSmall)
+                        Text("Hər axşam saat 19:00-da səhv dəftəri və məşq", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(checked = studyOn, onCheckedChange = {
+                        studyOn = it; NotifPrefs.setStudyReminder(ctx, it); NotifScheduler.sync(ctx); if (it) needPermission()
+                    })
+                }
                 if (BuildConfig.SELF_UPDATE) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -169,7 +182,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                         })
                     }
                 }
-                if (!canPost && (factOn || (BuildConfig.SELF_UPDATE && updOn))) {
+                if (!canPost && (factOn || studyOn || (BuildConfig.SELF_UPDATE && updOn))) {
                     Text(
                         "Bildirişlər telefonun sazlamalarında bağlıdır, ona görə heç nə göndərilmir.",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error,

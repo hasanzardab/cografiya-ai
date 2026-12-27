@@ -20,8 +20,10 @@ import java.time.LocalDate
 object Notifier {
     const val CH_FACT = "daily_fact"
     const val CH_UPDATE = "app_update"
+    const val CH_STUDY = "study_reminder"
     private const val ID_FACT = 1001
     private const val ID_UPDATE = 1002
+    private const val ID_STUDY = 1003
 
     fun ensureChannels(c: Context) {
         val nm = c.getSystemService(NotificationManager::class.java)
@@ -32,6 +34,10 @@ object Notifier {
         nm.createNotificationChannel(
             NotificationChannel(CH_UPDATE, "Tətbiq yeniləmələri", NotificationManager.IMPORTANCE_DEFAULT)
                 .apply { description = "Yeni versiya çıxanda xəbər verir" },
+        )
+        nm.createNotificationChannel(
+            NotificationChannel(CH_STUDY, "Öyrənmə xatırlatması", NotificationManager.IMPORTANCE_DEFAULT)
+                .apply { description = "Səhv dəftəri və gündəlik məşq xatırlatması" },
         )
     }
 
@@ -79,6 +85,34 @@ object Notifier {
             .setAutoCancel(true)
             .build()
         NotificationManagerCompat.from(c).notify(ID_UPDATE, n)
+        return true
+    }
+
+    /** Axşam öyrənmə xatırlatması: səhv sayı və ya ümumi motivasiya. */
+    @SuppressLint("MissingPermission")
+    fun showStudyReminder(c: Context, mistakeCount: Int, todayActive: Boolean): Boolean {
+        if (!canPost(c)) return false
+        ensureChannels(c)
+        val (title, text) = when {
+            mistakeCount > 0 ->
+                "Səhv dəftərində $mistakeCount sual var" to
+                    "Bir neçə dəqiqə ayırıb səhvlərini təkrar et — zəif mövzularını gücləndir."
+            !todayActive ->
+                "Bu gün hələ məşq etməmisən" to
+                    "10 sual həll et və ya bir mövzu oxu. Kiçik addımlar böyük nəticə verir."
+            else ->
+                "Günün təkrarı" to
+                    "Bir az təkrar etmək istəyirsən? Testlər və səhv dəftəri səni gözləyir."
+        }
+        val n = NotificationCompat.Builder(c, CH_STUDY)
+            .setSmallIcon(R.drawable.ic_stat_notify)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setContentIntent(openApp(c))
+            .setAutoCancel(true)
+            .build()
+        NotificationManagerCompat.from(c).notify(ID_STUDY, n)
         return true
     }
 }

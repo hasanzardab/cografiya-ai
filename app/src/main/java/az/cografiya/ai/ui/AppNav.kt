@@ -66,6 +66,10 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
         az.cografiya.ai.ui.screens.LoginScreen(vm)
         return
     }
+    if (!userState.onboardingDone) {
+        az.cografiya.ai.ui.screens.OnboardingScreen(vm)
+        return
+    }
     if (content == null) {
         if (error != null) androidx.compose.material3.Text("Xəta: $error") else LoadingBox()
         return
