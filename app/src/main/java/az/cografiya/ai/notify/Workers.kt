@@ -10,6 +10,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import az.cografiya.ai.BuildConfig
 import az.cografiya.ai.data.AppJson
+import az.cografiya.ai.data.AppRepository
 import az.cografiya.ai.data.FactsFile
 import az.cografiya.ai.data.fetchUpdate
 import az.cografiya.ai.logic.DailyFact
@@ -52,9 +53,16 @@ class UpdateCheckWorker(ctx: Context, params: WorkerParameters) : CoroutineWorke
     }
 }
 
+/** Hər saat GitHub-dakı test və məzmunu yoxlayıb yükləyir. */
+class ContentSyncWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
+    override suspend fun doWork(): Result =
+        if (AppRepository(applicationContext).syncContent().isSuccess) Result.success() else Result.retry()
+}
+
 object NotifScheduler {
     private const val FACT = "daily_fact_work"
     private const val UPDATE = "update_check_work"
+    private const val CONTENT = "content_sync_work"
     private val BAKU = ZoneId.of("Asia/Baku")
 
     private fun delayToNine(): Long {
@@ -68,6 +76,10 @@ object NotifScheduler {
     fun sync(c: Context) {
         Notifier.ensureChannels(c)
         val wm = WorkManager.getInstance(c)
+        val content = PeriodicWorkRequestBuilder<ContentSyncWorker>(1, TimeUnit.HOURS)
+            .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+            .build()
+        wm.enqueueUniquePeriodicWork(CONTENT, ExistingPeriodicWorkPolicy.KEEP, content)
         if (NotifPrefs.dailyFact(c)) {
             val req = PeriodicWorkRequestBuilder<DailyFactWorker>(24, TimeUnit.HOURS)
                 .setInitialDelay(delayToNine(), TimeUnit.MILLISECONDS)

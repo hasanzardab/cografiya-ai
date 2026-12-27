@@ -55,6 +55,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: Exception) {
                 _loadError.value = e.message ?: "Məlumat yüklənmədi"
             }
+            refreshContent() // açılışda yeni testləri yoxlayır; internet yoxdursa səssiz keçir
         }
     }
 
