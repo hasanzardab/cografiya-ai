@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
@@ -43,6 +44,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
@@ -59,24 +61,42 @@ data class NavItem(val route: String, val label: String, val icon: ImageVector, 
 
 private val Bar = 60.dp
 private val Raise = 20.dp
-private val Bubble = 56.dp
+private val Bubble = 50.dp
 private val Purple = Brush.linearGradient(listOf(Color(0xFFB57BFF), Color(0xFF5B2BD9)))
 
-/** Yuvarlaq künclü zolaq + seçilmiş tabın üstündə qabaran dairə (vahid fiqur, bir kölgə ilə). */
-private class BumpShape(private val centerX: Dp) : Shape {
+private val Edge = 12.dp
+private val Funnel = 46.dp
+private val Blue = Brush.verticalGradient(listOf(Color(0xFF4AA8FF), Color(0xFF1456D9)))
+
+/**
+ * Qabarın üst yarısı: zolaqdan maili əyri ilə qalxır və yenə maili enir.
+ * [closeAt] verilərsə, alt yarı da eyni cür əyilir (qara dəlik effekti).
+ */
+private fun funnel(cx: Float, half: Float, top: Float, closeAt: Float? = null) = Path().apply {
+    moveTo(cx - half, top)
+    cubicTo(cx - half * 0.5f, top, cx - half * 0.55f, 0f, cx, 0f)
+    cubicTo(cx + half * 0.55f, 0f, cx + half * 0.5f, top, cx + half, top)
+    if (closeAt != null) {
+        cubicTo(cx + half * 0.5f, top, cx + half * 0.55f, closeAt, cx, closeAt)
+        cubicTo(cx - half * 0.55f, closeAt, cx - half * 0.5f, top, cx - half, top)
+    }
+    close()
+}
+
+/** Yuvarlaq künclü zolaq + seçilmiş tabın üstündə maili qabar (vahid fiqur, bir kölgə ilə). */
+private class BumpShape(private val centerX: Dp, private val half: Dp) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline = with(density) {
         val bar = Path().apply {
-            addRoundRect(RoundRect(Rect(0f, Raise.toPx(), size.width, size.height), CornerRadius(20.dp.toPx())))
+            addRoundRect(RoundRect(Rect(0f, Raise.toPx(), size.width, size.height), CornerRadius(16.dp.toPx())))
         }
-        val r = Bubble.toPx() / 2
-        val bump = Path().apply { addOval(Rect(Offset(centerX.toPx(), r), r)) }
+        val bump = funnel(centerX.toPx(), half.toPx(), Raise.toPx())
         Outline.Generic(Path.combine(PathOperation.Union, bar, bump))
     }
 }
 
 /**
  * Üzən naviqasiya paneli: hər tabda ikon və ad. Seçilmiş tab dairəvi qabarın içinə qalxır,
- * ikonu bənövşəyi qradiyentlə dolu olur. Qabar tablar arasında sürüşür.
+ * gündüz temasında qabar mavi, gecə temasında ikon bənövşəyi olur. Qabar tablar arasında sürüşür.
  */
 @Composable
 fun CurvedNavBar(items: List<NavItem>, selected: Int, onSelect: (NavItem) -> Unit) {
@@ -92,15 +112,24 @@ fun CurvedNavBar(items: List<NavItem>, selected: Int, onSelect: (NavItem) -> Uni
             .padding(start = 12.dp, end = 12.dp, bottom = inset + 8.dp)
             .height(Bar + Raise),
     ) {
-        val slot = maxWidth / items.size
+        val slot = (maxWidth - Edge * 2) / items.size
         val center by animateDpAsState(
-            slot * selected.coerceAtLeast(0) + slot / 2,
+            Edge + slot * selected.coerceAtLeast(0) + slot / 2,
             spring(0.75f, Spring.StiffnessMediumLow),
             label = "bump",
         )
-        val shape = BumpShape(center)
+        // Kənar tablarda əyri zolağın yuvarlaq küncünə çıxmasın
+        val half = minOf(Funnel, Edge + slot / 2 - 4.dp)
+        val shape = BumpShape(center, half)
 
         Box(Modifier.fillMaxSize().shadow(8.dp, shape).background(barColor, shape))
+        if (!isDark && selected >= 0) {
+            Box(
+                Modifier.fillMaxSize().drawBehind {
+                    drawPath(funnel(center.toPx(), half.toPx(), Raise.toPx(), Bubble.toPx()), Blue)
+                },
+            )
+        }
 
         items.forEachIndexed { i, item ->
             val on = i == selected
@@ -110,7 +139,7 @@ fun CurvedNavBar(items: List<NavItem>, selected: Int, onSelect: (NavItem) -> Uni
             val iconY = lerp(Raise + 22.dp, Bubble / 2, p)
             Box(
                 Modifier
-                    .offset(x = slot * i)
+                    .offset(x = Edge + slot * i)
                     .width(slot)
                     .height(Bar + Raise)
                     .selectable(on, remember { MutableInteractionSource() }, null, role = Role.Tab) {
@@ -120,12 +149,12 @@ fun CurvedNavBar(items: List<NavItem>, selected: Int, onSelect: (NavItem) -> Uni
                 Icon(
                     if (on) item.selectedIcon else item.icon,
                     contentDescription = null,
-                    tint = idle,
+                    tint = if (isDark) idle else lerp(idle, Color.White, p.coerceIn(0f, 1f)),
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .offset(y = iconY - iconSize / 2)
                         .size(iconSize)
-                        .then(if (on) Modifier.gradient(Purple) else Modifier),
+                        .then(if (on && isDark) Modifier.gradient(Purple) else Modifier),
                 )
                 Text(
                     item.label,
