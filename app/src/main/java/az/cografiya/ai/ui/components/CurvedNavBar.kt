@@ -87,7 +87,19 @@ private fun funnel(cx: Float, half: Float, top: Float, closeAt: Float? = null) =
 private class BumpShape(private val centerX: Dp, private val half: Dp) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline = with(density) {
         val bar = Path().apply {
-            addRoundRect(RoundRect(Rect(0f, Raise.toPx(), size.width, size.height), CornerRadius(16.dp.toPx())))
+            // Qabar küncə yaxınlaşanda üst künc kiçilir ki, qabarın ucu zolaqdan kənarda qalmasın
+            val r = 16.dp.toPx()
+            val left = (centerX - half).toPx().coerceIn(0f, r)
+            val right = (size.width - (centerX + half).toPx()).coerceIn(0f, r)
+            addRoundRect(
+                RoundRect(
+                    Rect(0f, Raise.toPx(), size.width, size.height),
+                    topLeft = CornerRadius(left),
+                    topRight = CornerRadius(right),
+                    bottomRight = CornerRadius(r),
+                    bottomLeft = CornerRadius(r),
+                ),
+            )
         }
         val bump = funnel(centerX.toPx(), half.toPx(), Raise.toPx())
         Outline.Generic(Path.combine(PathOperation.Union, bar, bump))
@@ -96,15 +108,15 @@ private class BumpShape(private val centerX: Dp, private val half: Dp) : Shape {
 
 /**
  * Üzən naviqasiya paneli: hər tabda ikon və ad. Seçilmiş tab dairəvi qabarın içinə qalxır,
- * gündüz temasında qabar mavi, gecə temasında ikon bənövşəyi olur. Qabar tablar arasında sürüşür.
+ * gündüz temasında zolaq tünd bənövşəyi, qabar mavi, gecə temasında ikon bənövşəyi olur. Qabar tablar arasında sürüşür.
  */
 @Composable
 fun CurvedNavBar(items: List<NavItem>, selected: Int, onSelect: (NavItem) -> Unit) {
     val inset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val barColor = if (isDark) Color(0xFF1C1F27) else Color.White
-    val idle = if (isDark) Color(0xFFA9ADB6) else Color(0xFF6B6B75)
-    val active = if (isDark) Color.White else Color(0xFF1E1D27)
+    val barColor = if (isDark) Color(0xFF1C1F27) else Color(0xFF2A1766)
+    val idle = if (isDark) Color(0xFFA9ADB6) else Color(0xFFC9BFEA)
+    val active = Color.White
 
     BoxWithConstraints(
         Modifier
@@ -113,11 +125,13 @@ fun CurvedNavBar(items: List<NavItem>, selected: Int, onSelect: (NavItem) -> Uni
             .height(Bar + Raise),
     ) {
         val slot = (maxWidth - Edge * 2) / items.size
-        val center by animateDpAsState(
+        val animated by animateDpAsState(
             Edge + slot * selected.coerceAtLeast(0) + slot / 2,
             spring(0.75f, Spring.StiffnessMediumLow),
             label = "bump",
         )
+        // Yayın sıçrayışı qabarı kənar tablardan o yana keçirməsin
+        val center = animated.coerceIn(Edge + slot / 2, Edge + slot * items.size - slot / 2)
         // Kənar tablarda əyri zolağın yuvarlaq küncünə çıxmasın
         val half = minOf(Funnel, Edge + slot / 2 - 4.dp)
         val shape = BumpShape(center, half)
