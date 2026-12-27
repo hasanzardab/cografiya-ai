@@ -4,41 +4,14 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.Quiz
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -49,6 +22,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Quiz
+import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Explore
+import az.cografiya.ai.ui.components.CurvedNavBar
+import az.cografiya.ai.ui.components.NavItem
 import az.cografiya.ai.AppViewModel
 import az.cografiya.ai.ui.components.LoadingBox
 import az.cografiya.ai.ui.screens.HomeScreen
@@ -61,7 +40,6 @@ import az.cografiya.ai.ui.screens.RunnerScreen
 import az.cografiya.ai.ui.screens.TestsScreen
 import az.cografiya.ai.ui.screens.TopicScreen
 import android.net.Uri
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -70,64 +48,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import az.cografiya.ai.R
-
-private data class Tab(val route: String, val label: String, val icon: ImageVector, val from: Color, val to: Color)
-
-private val TabAccent = Color(0xFF0B6B57)
 
 private val TABS = listOf(
-    Tab("home", "Ana səhifə", Icons.Filled.Home, TabAccent, TabAccent),
-    Tab("tests", "Testlər", Icons.Filled.Quiz, TabAccent, TabAccent),
-    Tab("knowledge", "Məlumat", Icons.Filled.MenuBook, TabAccent, TabAccent),
-    Tab("maps", "Xəritələr", Icons.Filled.Explore, TabAccent, TabAccent),
+    NavItem("home", "Ana səhifə", Icons.Outlined.Home, Color(0xFFF24685)),
+    NavItem("tests", "Testlər", Icons.Outlined.Quiz, Color(0xFFE0AF15)),
+    NavItem("knowledge", "Məlumat", Icons.Outlined.MenuBook, Color(0xFF3D7BF2)),
+    NavItem("maps", "Xəritələr", Icons.Outlined.Explore, Color(0xFF14A57F)),
 )
-
-/**
- * Rəngli, animasiyalı naviqasiya ikonu. Seçilməyəndə solğun rəngli lövhə üzərində öz rəngində,
- * seçiləndə gradient lövhə + ağ ikon: zıplayır (spring) və hər bölmənin öz hərəkəti var
- * (ev yuxarı-aşağı, test yırğalanır, kitab səhifə çevirir, kompas əyilir).
- */
-@Composable
-private fun AnimatedTabIcon(tab: Tab, index: Int, selected: Boolean) {
-    val pop by animateFloatAsState(
-        if (selected) 1.14f else 1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium), label = "pop",
-    )
-    val fill by animateFloatAsState(if (selected) 1f else 0f, tween(280), label = "fill")
-    val idle = rememberInfiniteTransition(label = "idle")
-    val phase by idle.animateFloat(
-        -1f, 1f, infiniteRepeatable(tween(1100, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "phase",
-    )
-    val k = phase * fill
-    val density = LocalDensity.current.density
-    val shape = RoundedCornerShape(16.dp)
-    val bgFrom = tab.from.copy(alpha = fill)
-    val bgTo = tab.to.copy(alpha = fill)
-    Box(
-        Modifier
-            .graphicsLayer { scaleX = pop; scaleY = pop }
-            .shadow((8 * fill).dp, shape, ambientColor = tab.from, spotColor = tab.from)
-            .size(width = 54.dp, height = 34.dp)
-            .clip(shape)
-            .background(Brush.linearGradient(listOf(bgFrom, bgTo))),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            tab.icon, contentDescription = tab.label,
-            tint = lerp(MaterialTheme.colorScheme.onSurfaceVariant, Color.White, fill),
-            modifier = Modifier.size(24.dp).graphicsLayer {
-                when (index) {
-                    0 -> translationY = -3f * density * k
-                    1 -> rotationZ = 14f * k
-                    2 -> { cameraDistance = 12f * density; rotationY = 28f * k }
-                    else -> rotationZ = 22f * k
-                }
-            },
-        )
-    }
-}
 
 @Composable
 fun AppRoot(vm: AppViewModel = viewModel()) {
@@ -172,24 +99,7 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             if (showBar) {
-                NavigationBar(
-                    containerColor = scheme.surfaceContainerLowest,
-                    tonalElevation = 0.dp,
-                    modifier = Modifier.shadow(16.dp),
-                ) {
-                    TABS.forEachIndexed { i, t ->
-                        NavigationBarItem(
-                            selected = route == t.route,
-                            onClick = { openTab(t.route) },
-                            icon = { AnimatedTabIcon(t, i, route == t.route) },
-                            label = {
-                                // Ad bir sətirdə qalsın («Ana səhifə» iki yerə bölünürdü)
-                                Text(t.label, style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, fontWeight = if (route == t.route) FontWeight.Bold else FontWeight.Medium)
-                            },
-                            colors = NavigationBarItemDefaults.colors(indicatorColor = Color.Transparent),
-                        )
-                    }
-                }
+                CurvedNavBar(TABS, TABS.indexOfFirst { it.route == route }) { openTab(it.route) }
             }
         },
     ) { pad: PaddingValues ->
