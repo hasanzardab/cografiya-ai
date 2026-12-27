@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -30,21 +31,28 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
 data class NavItem(val route: String, val label: String, val icon: ImageVector, val accent: Color)
 
-private val BarColor = Color(0xFF1E1D27)
-private val Bump = 32.dp
-private val Bar = 64.dp
-private val Dot = 60.dp
+// Daha yığcam ölçü + şəffaf fon (seçilmiş düymə ətrafındakı «blok» da görünmür)
+private val Bump = 22.dp
+private val Bar = 52.dp
+private val Dot = 46.dp
 
-/** Əyri qabarlı naviqasiya: qabar seçilən bölməyə sürüşür, ikon rəngli dairədə yuxarı qalxır. */
+/** Əyri qabarlı naviqasiya: qabar seçilən bölməyə sürüşür, ikon rəngli dairədə yuxarı qalxır.
+ *  Fon yarı-şəffafdır — seçilmiş düymə səviyyəsində digər ikonların üstündə qeyri-şəffaf blok yaranmır. */
 @Composable
 fun CurvedNavBar(items: List<NavItem>, selected: Int, onSelect: (NavItem) -> Unit) {
     val inset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    // Yarı-şəffaf panel: arxa plan (məzmun) görünür, qabar «blok» kimi görünmür
+    val barColor = if (isDark) Color(0xCC12151A) else Color(0xCC1E1D27)
+    val idleIcon = if (isDark) Color(0xFFB0B4BA) else Color(0xFFE8E8EC)
+
     BoxWithConstraints(Modifier.fillMaxWidth().height(Bump + Bar + inset)) {
         val slot = maxWidth / items.size
         val center by animateFloatAsState(selected + 0.5f, tween(500, easing = FastOutSlowInEasing), label = "bump")
@@ -52,7 +60,7 @@ fun CurvedNavBar(items: List<NavItem>, selected: Int, onSelect: (NavItem) -> Uni
         Canvas(Modifier.fillMaxSize()) {
             val top = Bump.toPx()
             val cx = slot.toPx() * center
-            val w = 80.dp.toPx()
+            val w = 64.dp.toPx() // əvvəl 80dp idi — daha dar qabar
             val path = Path().apply {
                 moveTo(0f, top)
                 lineTo(cx - w, top)
@@ -63,7 +71,7 @@ fun CurvedNavBar(items: List<NavItem>, selected: Int, onSelect: (NavItem) -> Uni
                 lineTo(0f, size.height)
                 close()
             }
-            drawPath(path, BarColor)
+            drawPath(path, barColor)
         }
 
         items.forEachIndexed { i, item ->
@@ -77,10 +85,10 @@ fun CurvedNavBar(items: List<NavItem>, selected: Int, onSelect: (NavItem) -> Uni
                 Modifier.offset(x = slot * i).width(slot).height(Bump + Bar)
                     .selectable(on, remember { MutableInteractionSource() }, null, role = Role.Tab) { onSelect(item) },
             ) {
-                // Seçilməyəndə zolağın ortasında, seçiləndə 17dp yuxarıda
+                // Seçilməyəndə zolağın ortasında, seçiləndə yuxarı qalxır
                 Box(
                     Modifier.align(Alignment.TopCenter)
-                        .offset(y = Bump + (Bar - Dot) / 2 - 17.dp * p)
+                        .offset(y = Bump + (Bar - Dot) / 2 - 14.dp * p)
                         .size(Dot),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -89,7 +97,12 @@ fun CurvedNavBar(items: List<NavItem>, selected: Int, onSelect: (NavItem) -> Uni
                             .graphicsLayer { scaleX = p; scaleY = p; alpha = p.coerceIn(0f, 1f) }
                             .background(item.accent, CircleShape),
                     )
-                    Icon(item.icon, contentDescription = item.label, tint = Color.White, modifier = Modifier.size(28.dp))
+                    Icon(
+                        item.icon,
+                        contentDescription = item.label,
+                        tint = if (on) Color.White else idleIcon,
+                        modifier = Modifier.size(24.dp),
+                    )
                 }
             }
         }
