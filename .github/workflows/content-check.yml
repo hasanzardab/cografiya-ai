@@ -1,0 +1,21 @@
+# main-ə məzmun əlavə ediləndə testləri yoxlayır. APK release yaratmır.
+name: Content Check
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/src/main/assets/**"]
+  pull_request:
+    paths: ["app/src/main/assets/**"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - run: gradle testDebugUnitTest --stacktrace
