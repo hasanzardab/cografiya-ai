@@ -40,7 +40,8 @@ internal fun LevelBadge(level: String) {
     val c = when (level) {
         "Asan" -> Color(0xFF059669)
         "Orta" -> Color(0xFFD97706)
-        "Peşəkar" -> Color(0xFFE11D48)
+        "Çətin", "Peşəkar" -> Color(0xFFE11D48)
+        "Qarışıq" -> Color(0xFF7C3AED)
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
     Text(

@@ -12,7 +12,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
-import az.cografiya.ai.logic.Txt
 import az.cografiya.ai.ui.components.MdText
 
 /** Səhv dəftəri: yanlış cavablanmış suallar; təkrar və yeni mini-test yaratma. */
@@ -51,7 +50,7 @@ fun MistakesScreen(vm: AppViewModel, onBack: () -> Unit, onStart: () -> Unit) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text("${c.categoryTitle(q.topic)} · ${m.count} dəfə səhv", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
                         MdText(q.text, style = MaterialTheme.typography.titleSmall)
-                        Text("Düzgün cavab: ${Txt.optionLabel(q.answer)}) ${q.options[q.answer]}", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                        Text("Düzgün cavab: ${q.options[q.answer]}", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                         q.explanation?.let { MdText(it, style = MaterialTheme.typography.bodySmall) }
                     }
                 }

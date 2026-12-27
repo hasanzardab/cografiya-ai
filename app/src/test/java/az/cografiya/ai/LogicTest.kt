@@ -13,6 +13,7 @@ import az.cografiya.ai.data.TestsFile
 import az.cografiya.ai.data.Topic
 import az.cografiya.ai.logic.Analytics
 import az.cografiya.ai.logic.TestEngine
+import az.cografiya.ai.logic.TestSections
 import az.cografiya.ai.logic.Txt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -107,6 +108,23 @@ class TestEngineTest {
         assertEquals(0, TestEngine.timeLimit(t, 1, false))
         assertEquals(900, TestEngine.timeLimit(t, 1, true))
         assertEquals(600, TestEngine.timeLimit(null, 10, true))
+    }
+
+    @Test fun optionOrderIsAPermutation() {
+        val order = TestEngine.optionOrder(q("a"), Random(3))
+        assertEquals(listOf(0, 1, 2, 3), order.sorted())
+    }
+
+    @Test fun secondsLeftIsComputedFromStartTime() {
+        assertEquals(60, TestEngine.secondsLeft(60, 1_000L, 1_000L))
+        assertEquals(45, TestEngine.secondsLeft(60, 0L, 15_900L))
+        assertEquals(0, TestEngine.secondsLeft(60, 0L, 999_000L))
+    }
+
+    @Test fun gradeSectionIsSortedByNumberThenLevel() {
+        fun t(id: String, code: String, level: String) = TestDef(id, "KSQ", code, id, level = level, grade = "11")
+        val list = listOf(t("c", "KSQ 2", "Asan"), t("b", "KSQ 1", "Çətin"), t("a", "KSQ 1", "Asan"))
+        assertEquals(listOf("a", "b", "c"), TestSections.testsIn(list, "g11").map { it.id })
     }
 
     @Test fun passRule() {

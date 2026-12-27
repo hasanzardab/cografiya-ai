@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
 import az.cografiya.ai.logic.TestEngine
-import az.cografiya.ai.logic.Txt
 import az.cografiya.ai.ui.components.FigureViewer
 import az.cografiya.ai.ui.components.MdText
 import az.cografiya.ai.ui.components.formatClock
@@ -125,9 +124,9 @@ fun ResultScreen(vm: AppViewModel, resultId: String, onHome: () -> Unit, onRetry
                     MdText(q.text, style = MaterialTheme.typography.titleSmall)
                     q.figure?.let { FigureViewer(it) }
                     if (!a.correct && a.chosen >= 0) {
-                        Text("Sənin cavabın: ${Txt.optionLabel(a.chosen)}) ${q.options.getOrNull(a.chosen).orEmpty()}", color = Bad, style = MaterialTheme.typography.bodyMedium)
+                        Text("Sənin cavabın: ${q.options.getOrNull(a.chosen).orEmpty()}", color = Bad, style = MaterialTheme.typography.bodyMedium)
                     }
-                    Text("Düzgün cavab: ${Txt.optionLabel(q.answer)}) ${q.options[q.answer]}", color = Ok, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Düzgün cavab: ${q.options[q.answer]}", color = Ok, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                     q.explanation?.let { MdText(it, style = MaterialTheme.typography.bodySmall) }
                 }
             }

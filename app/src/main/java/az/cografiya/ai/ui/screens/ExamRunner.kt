@@ -85,7 +85,8 @@ fun ExamRunner(vm: AppViewModel, s: Session, left: Int, onFinish: () -> Unit, on
                 Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     MdText(q.text, style = MaterialTheme.typography.titleMedium)
                     q.figure?.let { FigureViewer(it) }
-                    q.options.forEachIndexed { i, opt ->
+                    s.optionOrders[s.index].forEachIndexed { pos, i ->
+                        val opt = q.options[i]
                         val on = chosen == i
                         Row(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
@@ -96,7 +97,7 @@ fun ExamRunner(vm: AppViewModel, s: Session, left: Int, onFinish: () -> Unit, on
                             Box(
                                 Modifier.size(26.dp).clip(CircleShape).background(if (on) BlueA else MaterialTheme.colorScheme.surfaceVariant),
                                 contentAlignment = Alignment.Center,
-                            ) { Text(Txt.optionLabel(i), fontSize = 12.sp, fontWeight = FontWeight.Black, color = if (on) Color.White else MaterialTheme.colorScheme.onSurfaceVariant) }
+                            ) { Text(Txt.optionLabel(pos), fontSize = 12.sp, fontWeight = FontWeight.Black, color = if (on) Color.White else MaterialTheme.colorScheme.onSurfaceVariant) }
                             MdText(opt, Modifier.weight(1f))
                         }
                     }

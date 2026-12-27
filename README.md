@@ -1,4 +1,4 @@
-# Coğrafiya AI (Android · Kotlin · Compose · Material 3)
+# Coğrafiya.org (Android · Kotlin · Compose · Material 3)
 
 KSQ / BSQ / MİQ və məktəb coğrafiyası üzrə test, məlumat bazası və xəritələr tətbiqi.
 
@@ -8,7 +8,7 @@ KSQ / BSQ / MİQ və məktəb coğrafiyası üzrə test, məlumat bazası və x�
 settings.gradle.kts, build.gradle.kts, gradle.properties
 app/build.gradle.kts                  AGP 8.10.1, Kotlin 2.0.20, Compose BOM 2024.09.03, minSdk 26, targetSdk 36
 app/src/main/AndroidManifest.xml, res/
-app/src/main/assets/tests.json        8 test, 119 sual (cografiya.org-dan)
+app/src/main/assets/tests.json        48 test (cografiya.org-dan)
 app/src/main/assets/knowledge.json    29 mövzu + kateqoriyalar
 app/src/main/assets/maps.json         xəritə siyahısı (src = şəkil xəritəsi, url = cografiya.org keçidi)
 app/src/main/assets/maps/             xəritə şəkilləri (JPG), internetsiz açılır
@@ -50,9 +50,10 @@ Bunun işləməsi üçün bir dəfə (Supabase panelində):
 
 ## Məlumatı yeniləmək
 ```
-node tools/export_exams.js && python3 tools/build_assets.py
+node tools/export_exams.js && python3 tools/add_tests.py   # yalnız yeni testləri əlavə edir
+python3 tools/build_assets.py                                  # knowledge.json
 ```
-`tools/exams-data.js` və `tools/articles.json` saytdan kopyalanan mənbələrdir. Suallarda `topic` sahəsi açar sözlərlə təxmin edilib (səhv dəftəri və "zəif mövzu" bunun üzərindədir); JSON-da əl ilə düzəldə bilərsən.
+`tools/exams-data.js` və `tools/articles.json` saytdan kopyalanan mənbələrdir. `add_tests.py` mövcud testlərə toxunmur: saytda dəyişən sualı `tests.json`-da əl ilə düzəlt. Suallarda `topic` sahəsi test üzrə təyin olunub və ya açar sözlərlə təxmin edilib (səhv dəftəri və "zəif mövzu" bunun üzərindədir); JSON-da əl ilə düzəldə bilərsən.
 
 ## Google Play-ə yükləmə
 Ətraflı: [docs/PLAY_STORE.md](docs/PLAY_STORE.md).
@@ -62,5 +63,5 @@ Qısası: repo **Secrets**-ə `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS
 Debug APK (saytdan birbaşa yükləmə) üçün o, açıq qalır. Keystore-u heç vaxt commit etməyin və itirməyin.
 
 ## Məlum məhdudiyyətlər
-- Test suallarında şəkil (`figure`) dəstəyi var, lakin saytın bazasında hələ sxemli sual yoxdur.
+- Variantlar hər cəhddə qarışdırılır; sualın sırası dəyişmir.
 - Test nəticələri və səhv dəftəri yalnız cihazda saxlanır (hesab/sinxronizasiya yoxdur).

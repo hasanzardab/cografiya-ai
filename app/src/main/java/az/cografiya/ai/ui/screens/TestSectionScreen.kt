@@ -19,7 +19,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
 import az.cografiya.ai.data.TestDef
+import az.cografiya.ai.logic.TestEngine
 import az.cografiya.ai.logic.TestSections
+import az.cografiya.ai.ui.components.ChipRow
 
 /**
  * Bölmənin testləri. Sinif bölmələrində yuxarıda KSQ / BSQ / DQ filtri var ki,
@@ -40,7 +42,10 @@ fun TestSectionScreen(vm: AppViewModel, key: String, onBack: () -> Unit, onOpen:
     var selected by rememberSaveable(key) {
         mutableStateOf(TestSections.TYPES.firstOrNull { ty -> inSection.any { typeOf(it) == ty } } ?: TestSections.TYPES.first())
     }
-    val shown = if (section.byType) inSection.filter { typeOf(it) == selected } else inSection
+    val ofType = if (section.byType) inSection.filter { typeOf(it) == selected } else inSection
+    var level by rememberSaveable(key, selected) { mutableStateOf<String?>(null) }
+    val levels = TestSections.levelsIn(ofType)
+    val shown = TestEngine.filterTests(ofType, level)
 
     LazyColumn(
         Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(),
@@ -64,6 +69,7 @@ fun TestSectionScreen(vm: AppViewModel, key: String, onBack: () -> Unit, onOpen:
                         }
                     }
                 }
+                if (levels.size > 1) ChipRow(levels, level, { level = it }, allLabel = "Bütün səviyyələr")
             }
         }
         if (shown.isEmpty()) {

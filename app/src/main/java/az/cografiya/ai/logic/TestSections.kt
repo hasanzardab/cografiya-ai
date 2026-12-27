@@ -31,5 +31,17 @@ object TestSections {
         else -> GENERAL
     }
 
-    fun testsIn(all: List<TestDef>, key: String): List<TestDef> = all.filter { sectionKeyOf(it) == key }
+    /** Səviyyə filtrində göstərilmə sırası. */
+    val LEVELS = listOf("Asan", "Orta", "Çətin", "Qarışıq", "Peşəkar")
+
+    /** Sinif bölmələrində testlər nömrəyə (KSQ 1, 2…), sonra səviyyəyə görə sıralanır. */
+    fun testsIn(all: List<TestDef>, key: String): List<TestDef> {
+        val list = all.filter { sectionKeyOf(it) == key }
+        if (!key.startsWith("g")) return list
+        return list.sortedWith(compareBy<TestDef>({ numberOf(it) }, { LEVELS.indexOf(it.level) }))
+    }
+
+    private fun numberOf(t: TestDef): Int = Regex("\\d+").find(t.code)?.value?.toIntOrNull() ?: 0
+
+    fun levelsIn(tests: List<TestDef>): List<String> = LEVELS.filter { l -> tests.any { it.level == l } }
 }

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""cografiya.org məlumatını (exams.json + articles.json) tətbiqin assets/ formatına çevirir.
-İstifadə:  node tools/export_exams.js && python3 tools/build_assets.py
+"""cografiya.org məqalələrini (articles.json) tətbiqin assets/knowledge.json formatına çevirir.
+İstifadə:  python3 tools/build_assets.py
+Testlər üçün: tools/add_tests.py
 """
 import json, re, os
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -12,60 +13,11 @@ CATEGORIES = [
   ("xerite", "Xəritə və koordinat"), ("kosmos", "Yer və Kosmos"), ("azerbaycan", "Azərbaycan"),
   ("ehali", "Əhali"), ("avropa", "Avropa"), ("avrasiya", "Avrasiya"), ("umumi", "Ümumi"),
 ]
-KEYWORDS = [  # sıra vacibdir: ilk uyğunluq qazanır; JSON-da "topic" əl ilə dəyişmək olar
-  ("xerite", ["xəritə", "miqyas", "koordinat", "enlik", "uzunluq", "meridian", "paralel", "azimut", "qövs"]),
-  ("kosmos", ["saat qurşağ", "günəş", "planet", "fəsil", "kosmos", "yerin öz oxu", "ay "]),
-  ("litosfer", ["süxur", "mineral", "vulkan", "zəlzələ", "litosfer", "platforma", "geosinklinal", "pangeya", "geoloji", "tava", "relyef", "dağ"]),
-  ("atmosfer", ["külək", "atmosfer", "təzyiq", "iqlim", "passat", "musson", "yağıntı", "temperatur", "hava"]),
-  ("hidrosfer", ["çay", "göl", "dəniz", "okean", "boğaz", "körfəz", "su "]),
-  ("azerbaycan", ["azərbaycan", "bakı", "kür", "araz", "xəzər", "naxçıvan"]),
-  ("ehali", ["əhali", "etnos", "miqrasiya", "şəhər"]),
-  ("avropa", ["avropa"]), ("avrasiya", ["avrasiya"]),
-]
-
 def latex(s):
     s = re.sub(r'\$\\text\{([^}]*)\}\^2\$', r'\1²', s)
     s = re.sub(r'\$\\text\{([^}]*)\}\^3\$', r'\1³', s)
     s = re.sub(r'\$\\text\{([^}]*)\}\$', r'\1', s)
     return s
-
-def guess(text):
-    t = text.lower()
-    for cat, kws in KEYWORDS:
-        if any(k in t for k in kws):
-            return cat
-    return "umumi"
-
-def kind_of(i):
-    if i.startswith('bsq'): return 'BSQ'
-    if i.startswith('ksq'): return 'KSQ'
-    if i.startswith('miq'): return 'MİQ'
-    return 'Mövzu'
-
-exams = json.load(open(os.path.join(HERE, 'exams.json'), encoding='utf-8'))
-tests = []
-for key, e in exams.items():
-    kind = kind_of(key)
-    forced = 'litosfer' if key.startswith('lit') else None
-    qs = []
-    for n, q in enumerate(e['questions'], 1):
-        text = latex(q['q'])
-        opts = [latex(o) for o in q['opts']]
-        item = {
-            "id": f"{key}_q{n}", "text": text, "options": opts, "answer": q['ans'],
-            "topic": forced or guess(text + " " + q.get('exp', '')),
-            "points": max(1, int(q.get('pts', 1) or 1))
-        }
-        if q.get('exp'): item["explanation"] = latex(q['exp'])
-        if q.get('img'):  # sual şəkli (xəritə/sxem/diaqram) -> tətbiqdə Question.figure
-            item["figure"] = {"type": "image", "src": q['img']}
-        qs.append(item)
-    tests.append({
-        "id": key, "kind": kind, "code": e.get('code', key.upper()), "title": e.get('title', key),
-        "level": e.get('level', 'Orta'), "desc": e.get('desc', ''), "passScore": e.get('pass', 0),
-        "timeSec": e.get('time', 0), "questions": qs
-    })
-json.dump({"version": 1, "tests": tests}, open(os.path.join(OUT, 'tests.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # ---- Məlumat bazası ----
 TAG2CAT = {"Avropa": "avropa", "Avrasiya materiki": "avrasiya", "Kartoqrafiya": "xerite",
@@ -116,4 +68,4 @@ topics = [
 
 json.dump({"version": 1, "categories": [{"id": i, "title": t} for i, t in CATEGORIES], "topics": topics},
           open(os.path.join(OUT, 'knowledge.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print(len(tests), "test,", sum(len(t['questions']) for t in tests), "sual,", len(topics), "mövzu")
+print(len(topics), "mövzu")

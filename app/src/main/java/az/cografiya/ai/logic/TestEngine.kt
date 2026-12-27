@@ -16,6 +16,13 @@ object TestEngine {
     fun pickQuick(pool: List<Question>, count: Int, rnd: Random = Random): List<Question> =
         pool.shuffled(rnd).take(count)
 
+    /** Variantların göstərilmə sırası (orijinal indekslər). Cavablar həmişə orijinal indekslə saxlanır. */
+    fun optionOrder(q: Question, rnd: Random = Random): List<Int> = q.options.indices.shuffled(rnd)
+
+    /** Vaxtın qalığı (saniyə) başlanğıc anından hesablanır: ekran fırlananda taymer sıfırlanmır. */
+    fun secondsLeft(timeSec: Int, startedAt: Long, now: Long): Int =
+        (timeSec - (now - startedAt) / 1000).toInt().coerceIn(0, timeSec)
+
     /** Kateqoriya üzrə mini-test; sual çatmırsa digər kateqoriyalardan tamamlanır. */
     fun forCategory(all: List<Question>, category: String, count: Int, rnd: Random = Random): List<Question> {
         val own = all.filter { it.topic == category }.shuffled(rnd)

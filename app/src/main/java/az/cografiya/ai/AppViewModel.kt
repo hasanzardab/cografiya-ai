@@ -29,6 +29,7 @@ data class Session(
     val chosen: Map<Int, Int> = emptyMap(),
     val startedAt: Long = System.currentTimeMillis(),
     val code: String = "",               // testin qısa kodu (KSQ, BSQ 1...)
+    val optionOrders: List<List<Int>> = questions.map { TestEngine.optionOrder(it) },
 ) {
     val current: Question get() = questions[index]
     val isLast: Boolean get() = index == questions.lastIndex

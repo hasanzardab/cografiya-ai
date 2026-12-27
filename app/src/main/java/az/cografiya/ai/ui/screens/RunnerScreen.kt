@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.cografiya.ai.AppViewModel
+import az.cografiya.ai.logic.TestEngine
 import az.cografiya.ai.logic.Txt
 import az.cografiya.ai.ui.components.FigureViewer
 import az.cografiya.ai.ui.components.MdText
@@ -40,10 +41,12 @@ fun RunnerScreen(vm: AppViewModel, onFinished: (String) -> Unit, onExit: () -> U
     }
     val finish = { done = true; vm.finish(onFinished) }
 
-    var left by remember(session.startedAt) { mutableIntStateOf(session.timeSec) }
+    fun remaining() = TestEngine.secondsLeft(session.timeSec, session.startedAt, System.currentTimeMillis())
+    var left by remember(session.startedAt) { mutableIntStateOf(remaining()) }
     if (session.timeSec > 0) {
         LaunchedEffect(session.startedAt) {
-            while (left > 0) { delay(1000); left -= 1 }
+            while (remaining() > 0) { left = remaining(); delay(250) }
+            left = 0
             finish()
         }
     }
@@ -103,7 +106,8 @@ fun RunnerScreen(vm: AppViewModel, onFinished: (String) -> Unit, onExit: () -> U
             LinearProgressIndicator(progress = { prog }, modifier = Modifier.fillMaxWidth())
             MdText(q.text, style = MaterialTheme.typography.titleMedium)
             q.figure?.let { FigureViewer(it) }
-            q.options.forEachIndexed { i, opt ->
+            session.optionOrders[session.index].forEachIndexed { pos, i ->
+                val opt = q.options[i]
                 val state = when {
                     revealed && i == q.answer -> OptState.Correct
                     revealed && i == chosen -> OptState.Wrong
@@ -111,7 +115,7 @@ fun RunnerScreen(vm: AppViewModel, onFinished: (String) -> Unit, onExit: () -> U
                     chosen == i -> OptState.Selected
                     else -> OptState.Idle
                 }
-                OptionCard(Txt.optionLabel(i), opt, state, enabled = !revealed) { vm.choose(i) }
+                OptionCard(Txt.optionLabel(pos), opt, state, enabled = !revealed) { vm.choose(i) }
             }
             if (revealed) {
                 q.explanation?.takeIf { it.isNotBlank() }?.let { ex ->
