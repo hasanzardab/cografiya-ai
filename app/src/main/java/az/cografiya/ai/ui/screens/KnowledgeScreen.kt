@@ -44,7 +44,7 @@ fun KnowledgeScreen(vm: AppViewModel, onOpen: (String) -> Unit, onOpenGroup: (St
 
     LazyColumn(
         Modifier.fillMaxSize().statusBarsPadding(),
-        contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(start = 20.dp, top = 20.dp, end = 20.dp, bottom = 20.dp + az.cografiya.ai.ui.components.LocalNavBarSpace.current), verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
             Column {

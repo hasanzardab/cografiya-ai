@@ -101,7 +101,7 @@ fun HomeScreen(
 
     LazyColumn(
         Modifier.fillMaxSize().statusBarsPadding(),
-        contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp),
+        contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp + az.cografiya.ai.ui.components.LocalNavBarSpace.current),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item(key = "header") { HomeHeader(first, onSettings) }
