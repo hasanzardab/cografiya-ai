@@ -1,12 +1,11 @@
 {
   "version": 1,
   "tests": [
-    
     {
       "id": "miq",
       "kind": "MİQ",
       "code": "MİQ",
-      "title": "Coğrafiya müəllimliyi üzrə sınaq",
+      "title": "Coğrafiya müəllimliyi MİQ-1",
       "level": "Peşəkar",
       "desc": "Xəritə-sxem, diaqram və hesablama tipli tapşırıqlarla real imtahan formatına yaxın peşəkar sınaq.",
       "passScore": 28,
