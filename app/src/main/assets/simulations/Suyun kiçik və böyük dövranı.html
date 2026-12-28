@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suyun kiçik və böyük dövranı</title>
+<meta name="claude:search" content="Azərbaycan dilində suyun kiçik və böyük dövranının interaktiv simulyasiyası. Buxarlanma, bulud, yağıntı, çay və yeraltı axın animasiya ilə göstərilir.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06101c;--card:#0e1d2f;--ink:#eaf2fa;--mute:#9bb2c9;--a:#6fd0ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:18px 14px}
+h1{font-size:clamp(1.4rem,5vw,2rem);margin:0 0 12px}
+canvas{display:block;width:100%;border-radius:18px}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
+button{font:600 15px Manrope,system-ui,sans-serif;color:var(--mute);background:none;border:0;border-radius:9px;padding:10px;flex:1}
+button[aria-pressed=true]{background:var(--a);color:#06101c}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-top:12px}
+p{margin:0}ol{margin:8px 0 0;padding-left:20px;color:var(--mute)}
+input{width:100%;accent-color:var(--a)}
+</style>
+</head>
+<body>
+<main>
+<h1>Suyun dövranı</h1>
+<div class="seg" id="type"><button>Kiçik dövran</button><button>Böyük dövran</button></div>
+<canvas id="c" width="720" height="560"></canvas>
+<div class="card"><b>💧 Damcının gündəliyi</b><p id="story" aria-live="polite"></p><p id="count" style="color:var(--a)"></p></div>
+<div class="card"><p id="txt"></p><ol id="steps"></ol></div>
+<div class="card"><label>☀️ Günəşin gücü<input id="sun" type="range" min="0.2" max="1" step="0.05" value="0.7"></label><label>Sürət<input id="spd" type="range" min="0" max="3" step="0.1" value="1"></label></div>
+</main>
+<script>
+let big=false,t=0,last=0;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)spd.value=0;
+const g=c.getContext('2d'),R=Math.random;
+const drops=Array.from({length:90},()=>({f:R(),x:R(),o:R()}));
+function path(pts,fill){g.beginPath();pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](...p));g.closePath();g.fillStyle=fill;g.fill()}
+function cloud(x,y,s){g.fillStyle='rgba(240,247,255,.92)';g.beginPath();for(const[a,b,r]of[[-50,8,28],[-15,-10,40],[30,-4,34],[58,12,24],[5,16,32]]){g.moveTo(x+a*s+r*s,y+b*s);g.arc(x+a*s,y+b*s,r*s,0,7)}g.fill()}
+function label(s,x,y){g.font='600 21px Manrope,system-ui';g.textAlign='center';const w=g.measureText(s).width+20;g.fillStyle='rgba(6,16,28,.78)';g.fillRect(x-w/2,y-22,w,32);g.fillStyle='#fff';g.fillText(s,x,y)}
+function flow(pts,color,n=14){for(let i=0;i<n;i++){const f=(t*.09+i/n)%1*(pts.length-1),k=f|0,m=f-k,a=pts[k],b=pts[k+1];g.fillStyle=color;g.beginPath();g.arc(a[0]+(b[0]-a[0])*m,a[1]+(b[1]-a[1])*m,5,0,7);g.fill()}}
+function rain(x,w,y1,y2){g.strokeStyle='#d5efff';g.lineWidth=2.5;for(const d of drops.slice(0,90*sun.value|0)){const f=(d.f+t*.55)%1,px=x+d.x*w-f*12,py=y1+f*(y2-y1);g.beginPath();g.moveTo(px,py);g.lineTo(px-2,py+11);g.stroke()}}
+function vapor(x,w){g.fillStyle='#aee6ff';for(const d of drops.slice(0,90*sun.value|0)){const f=(d.o+t*.14)%1;g.globalAlpha=Math.sin(f*Math.PI)*.8;g.beginPath();g.arc(x+d.x*w+Math.sin(f*9+d.f*7)*8,430-f*270,3.5,0,7);g.fill()}g.globalAlpha=1}
+function draw(){
+ const s=g.createLinearGradient(0,0,0,450);s.addColorStop(0,'#123a66');s.addColorStop(1,'#8cc4e8');g.fillStyle=s;g.fillRect(0,0,720,560);
+ g.fillStyle='#ffd45c';g.beginPath();g.arc(65,65,22+22*sun.value,0,7);g.fill();
+ g.strokeStyle='#ffd45c';g.lineWidth=4;for(let i=0;i<12;i++){const a=i*.524+t*.3,r=30+22*sun.value;g.beginPath();g.moveTo(65+r*Math.cos(a),65+r*Math.sin(a));g.lineTo(65+(r+20*sun.value)*Math.cos(a),65+(r+20*sun.value)*Math.sin(a));g.stroke()};
+ // okean
+ const sea=[[0,560],[0,440]];for(let x=0;x<=470;x+=10)sea.push([x,440+Math.sin(x/28+t*2)*4]);sea.push([470,560]);
+ const w=g.createLinearGradient(0,440,0,560);w.addColorStop(0,'#1b77b5');w.addColorStop(1,'#07304f');path(sea,w);
+ // quru və dağ
+ path([[400,560],[455,438],[525,415],[610,225],[650,290],[690,250],[720,285],[720,560]],'#4f7b45');
+ path([[610,225],[588,268],[608,260],[622,275],[636,267]],'#eef6fb');
+ path([[400,560],[440,475],[720,430],[720,560]],'#6b4c34');
+ vapor(40,300);
+ rain(130,150,165,438);cloud(205,140,1.25);
+ label('Buxarlanma',90,405);label('Kondensasiya',205,75);label('Yağıntı',205,310);
+ if(big){
+  flow([[280,150],[400,105],[540,130]],'#fff',7);
+  rain(530,120,160,300);cloud(590,135,1.05);
+  const river=[[620,285],[575,360],[520,420],[455,443]];
+  g.strokeStyle='#2c92d6';g.lineWidth=10;g.lineJoin='round';g.beginPath();river.forEach((p,i)=>g[i?'lineTo':'moveTo'](...p));g.stroke();
+  flow(river,'#d5efff',8);
+  flow([[650,330],[610,455],[520,495],[420,510]],'#6fd0ff',11);
+  label('Nəmliyin daşınması',420,65);label('Yağıntı',610,330);label('Çay axını',490,375);label('Yeraltı axın',580,520);
+ }
+}
+let j=0,trips=0;
+const S=[[150,455,'Mən okeandayam. Günəş məni yaman qızdırır!'],[170,300,'Uçuram! İndi gözə görünməyən buxaram.'],[210,150,'Yuxarı soyuqdur. Dostlarımla birləşib bulud oldum.']];
+const small=[...S,[180,300,'Ağırlaşdım, yağış olub aşağı düşürəm!'],[150,455,'Yenə evdəyəm, okeanda.']];
+const river=[...S,[590,140,'Külək bizi dağların üstünə apardı.'],[620,285,'Yağışla dağa düşdüm.'],[520,420,'Çayla sürətlə aşağı axıram.'],[455,443,'Dənizin qoxusu gəlir!'],[150,455,'Böyük səyahətdən okeana qayıtdım.']];
+const under=[...S,[590,140,'Külək bizi dağların üstünə apardı.'],[650,330,'Bu dəfə torpağa hopdum.'],[520,495,'Qaranlıqda, süxurların arasında yavaş-yavaş süzülürəm.'],[420,510,'Az qaldı, okean yaxındır.'],[150,455,'Yeraltı yolla evə qayıtdım.']];
+function hero(dt){
+ const P=big?(trips%2?under:river):small;j+=dt*.35;
+ if(j>=P.length-1){j=0;trips++;return}
+ const k=j|0,m=j-k,a=P[k],b=P[k+1],x=a[0]+(b[0]-a[0])*m,y=a[1]+(b[1]-a[1])*m+Math.sin(t*5)*3;
+ g.shadowColor='#fff';g.shadowBlur=18;g.fillStyle='#38c6ff';g.beginPath();g.moveTo(x,y-28);g.bezierCurveTo(x+8,y-14,x+17,y-6,x+17,y+4);g.arc(x,y+4,17,0,Math.PI);g.bezierCurveTo(x-17,y-6,x-8,y-14,x,y-28);g.fill();g.shadowBlur=0;
+ g.fillStyle='#04243a';g.beginPath();g.arc(x-6,y+2,2.6,0,7);g.arc(x+6,y+2,2.6,0,7);g.fill();g.strokeStyle='#04243a';g.lineWidth=2;g.beginPath();g.arc(x,y+7,5,.3,2.8);g.stroke();
+ const line=(m<.5?a:b)[2];if(story.textContent!==line)story.textContent=line;
+ count.textContent='Tamamlanan səyahət: '+trips;
+}
+function ui(){
+ j=0;
+ [...type.children].forEach((b,i)=>b.setAttribute('aria-pressed',(i==1)==big));
+ txt.textContent=big?'Böyük (ümumdünya) dövran okeanı, atmosferi və qurunu əhatə edir.':'Kiçik (okean) dövranı yalnız okean və onun üzərindəki atmosfer arasında baş verir.';
+ const a=big?['Okeandan su buxarlanır.','Külək nəmliyi qurunun üzərinə aparır.','Buxar soyuyur, bulud və yağıntı yaranır.','Su çaylar və yeraltı axınla okeana qayıdır.']:['Okeandan su buxarlanır.','Buxar yuxarıda soyuyub buluda çevrilir.','Yağıntı yenidən okeana düşür.'];
+ steps.innerHTML=a.map(x=>`<li>${x}</li>`).join('');
+}
+[...type.children].forEach((b,i)=>b.onclick=()=>{big=i==1;ui()});
+function loop(n){const dt=Math.min((n-last)/1000,.05)*spd.value;t+=dt;last=n;draw();hero(dt);requestAnimationFrame(loop)}
+ui();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
