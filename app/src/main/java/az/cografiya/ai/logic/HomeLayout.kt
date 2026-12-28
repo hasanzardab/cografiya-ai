@@ -2,7 +2,7 @@ package az.cografiya.ai.logic
 
 /** Ana səhifə bloklarının sırası. İstifadəçi dəyişə bilir; yeni bloklar köhnə sıranın sonuna əlavə olunur. */
 object HomeLayout {
-    val DEFAULT = listOf("search", "continue", "tests", "knowledge", "maps", "games", "mistakes", "exam", "progress")
+    val DEFAULT = listOf("search", "continue", "tests", "knowledge", "maps", "games", "simulations", "mistakes", "exam", "progress")
     private val WIDE = setOf("search", "continue", "progress")
 
     fun parse(saved: String?): List<String> {

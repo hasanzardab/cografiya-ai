@@ -45,7 +45,7 @@ private val Side = Modifier.padding(horizontal = 16.dp).fillMaxWidth()
 
 private val BLOCK_NAMES = mapOf(
     "search" to "Axtarış", "continue" to "Oxumağa davam et", "tests" to "Testlər", "knowledge" to "Mövzular",
-    "maps" to "Xəritələr", "games" to "Oyunlar", "mistakes" to "Səhv dəftəri", "exam" to "İmtahan mərkəzi",
+    "maps" to "Xəritələr", "games" to "Oyunlar", "simulations" to "Simulyasiyalar", "mistakes" to "Səhv dəftəri", "exam" to "İmtahan mərkəzi",
     "progress" to "Nəticələrim",
 )
 
@@ -83,11 +83,14 @@ fun HomeScreen(
         else c.topics.filter { it.title.lowercase().contains(q) || it.summary.lowercase().contains(q) }.take(20)
     }
 
+    az.cografiya.ai.data.AssetSync.version.intValue
+
     fun tile(id: String): TileData = when (id) {
         "tests" -> TileData("Testlər", "${c.tests.size} test · ${c.tests.sumOf { it.questions.size }} sual", GeoArt.TEST, onClick = onTests)
         "knowledge" -> TileData("Mövzular", "${c.topics.size} mövzu", GeoArt.BOOK, onClick = onKnowledge)
         "maps" -> TileData("Xəritələr", "${c.maps.count { it.src != null }} xəritə", GeoArt.MAP, onClick = onMaps)
         "games" -> TileData("Oyunlar", "${Games.all.size + az.cografiya.ai.data.AssetSync.newGames(ctx).size} oyun", GeoArt.GLOBE, onClick = onAllGames)
+        "simulations" -> TileData("Simulyasiyalar", "${az.cografiya.ai.data.AssetSync.simulations(ctx).size} simulyasiya", GeoArt.GLOBE, onClick = onSimulations)
         "mistakes" -> TileData("Səhv dəftəri", "$openMistakes sual", GeoArt.NOTE, onClick = onMistakes)
         else -> TileData("İmtahan mərkəzi", "Kodla yarış", GeoArt.CUP, onClick = onExam)
     }
@@ -106,16 +109,6 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item(key = "header") { HomeHeader(first, onSettings) }
-        item(key = "sims") {
-            val v = az.cografiya.ai.data.AssetSync.version.intValue
-            val n = remember(v) { az.cografiya.ai.data.AssetSync.simulations(ctx).size }
-            Card(onClick = onSimulations, modifier = Side.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp)) {
-                    Text("🧪 Simulyasiyalar", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text("$n simulyasiya")
-                }
-            }
-        }
         if (editing) {
             item(key = "edit-title") {
                 Row(Side, verticalAlignment = Alignment.CenterVertically) {
