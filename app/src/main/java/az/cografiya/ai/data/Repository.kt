@@ -64,7 +64,8 @@ class AppRepository(private val context: Context) {
                 }
                 prefs.edit().putInt(KEY_BASE, BuildConfig.VERSION_CODE).apply()
             }
-            changed
+            val files = runCatching { AssetSync.sync(context) }
+            if (!changed) files.getOrThrow() else true
         }
     }
 

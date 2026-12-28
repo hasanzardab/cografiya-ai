@@ -65,7 +65,9 @@ fun MapViewerScreen(vm: AppViewModel, mapId: String, onBack: () -> Unit) {
 
     BackHandler { onBack() }
 
-    fun toast(t: String) = Toast.makeText(ctx, t, Toast.LENGTH_LONG).show()
+    fun toast(t: String) {
+        android.os.Handler(android.os.Looper.getMainLooper()).post { Toast.makeText(ctx, t, Toast.LENGTH_LONG).show() }
+    }
 
     fun zoom(factor: Float) {
         scale = (scale * factor).coerceIn(1f, 6f)
@@ -89,18 +91,20 @@ fun MapViewerScreen(vm: AppViewModel, mapId: String, onBack: () -> Unit) {
     fun download() {
         val name = fileName(item.title)
         val assetPath = src.removePrefix("file:///android_asset/")
+        val ext = src.substringAfterLast('.').lowercase().takeIf { it == "png" || it == "webp" } ?: "jpg"
+        kotlin.concurrent.thread {
         runCatching {
             val resolver = ctx.contentResolver
             val values = ContentValues().apply {
-                put(MediaStore.Images.Media.DISPLAY_NAME, "$name.jpg")
-                put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+                put(MediaStore.Images.Media.DISPLAY_NAME, "$name.$ext")
+                put(MediaStore.Images.Media.MIME_TYPE, if (ext == "jpg") "image/jpeg" else "image/$ext")
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Cografiya.org")
                     put(MediaStore.Images.Media.IS_PENDING, 1)
                 }
             }
             val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: error("insert")
-            ctx.assets.open(assetPath).use { input -> resolver.openOutputStream(uri)?.use { out -> input.copyTo(out) } }
+            (if (src.startsWith("https://")) java.net.URL(src).openStream() else ctx.assets.open(assetPath)).use { input -> resolver.openOutputStream(uri)?.use { out -> input.copyTo(out) } }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 values.clear()
                 values.put(MediaStore.Images.Media.IS_PENDING, 0)
@@ -108,6 +112,7 @@ fun MapViewerScreen(vm: AppViewModel, mapId: String, onBack: () -> Unit) {
             }
             toast("Xəritə Şəkillər qovluğuna yükləndi.")
         }.onFailure { toast("Yükləmək alınmadı.") }
+        }
     }
 
     Scaffold(

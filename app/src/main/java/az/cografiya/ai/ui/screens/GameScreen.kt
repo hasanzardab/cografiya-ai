@@ -1,5 +1,6 @@
 package az.cografiya.ai.ui.screens
 
+import androidx.compose.runtime.remember
 import android.annotation.SuppressLint
 import android.view.HapticFeedbackConstants
 import android.view.ViewGroup
@@ -38,7 +39,12 @@ import az.cografiya.ai.logic.Games
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun GameScreen(gameId: String, onBack: () -> Unit) {
-    val game = Games.byId(gameId)
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val game = Games.byId(gameId) ?: remember(gameId) {
+        az.cografiya.ai.data.AssetSync.newGames(context).find { it.id == gameId } ?:
+        az.cografiya.ai.data.AssetSync.simulations(context).find { "sim:${it.first}" == gameId }
+            ?.let { az.cografiya.ai.logic.GameItem(gameId, it.second, "", 0, "../simulations/${android.net.Uri.encode(it.first)}", "") }
+    }
     if (game == null) { LaunchedEffect(Unit) { onBack() }; return }
     val bg = MaterialTheme.colorScheme.surface
     val dark = bg.luminance() < 0.5f
@@ -77,6 +83,14 @@ fun GameScreen(gameId: String, onBack: () -> Unit) {
                         }
                     }
                     webViewClient = object : WebViewClient() {
+                        override fun shouldInterceptRequest(v: WebView, r: WebResourceRequest): android.webkit.WebResourceResponse? {
+                            if (r.url.host != "cg.local") return null
+                            val p = r.url.path.orEmpty().trimStart('/')
+                            val mime = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(p.substringAfterLast('.'))
+                                ?: if (p.endsWith(".js")) "text/javascript" else "application/octet-stream"
+                            val data = if (".." in p) null else runCatching { az.cografiya.ai.data.AssetSync.open(v.context, p) }.getOrNull()
+                            return android.webkit.WebResourceResponse(mime, "utf-8", data ?: "".byteInputStream())
+                        }
                         override fun onReceivedError(v: WebView, r: WebResourceRequest, e: WebResourceError) {
                             Log.e("GameWebView", "${r.url}: ${e.description}")
                             if (r.isForMainFrame) {
@@ -97,7 +111,7 @@ fun GameScreen(gameId: String, onBack: () -> Unit) {
                     }, "AndroidHaptics")
                     // Səhifə yalnız WebView-un ölçüsü bəlli olandan sonra yüklənir: əks halda vh = 0 çıxır
                     // (çarxda sual pəncərəsi əzilir, rayon xəritəsi görünmür).
-                    val url = "file:///android_asset/games/${game.page}.html#k=${game.key}&dark=${if (dark) 1 else 0}"
+                    val url = "https://cg.local/games/${game.page}.html#k=${game.key}&dark=${if (dark) 1 else 0}"
                     var started = false
                     addOnLayoutChangeListener { v, l, t, r, b, _, _, _, _ ->
                         if (!started && r - l > 0 && b - t > 0) { started = true; (v as WebView).loadUrl(url) }

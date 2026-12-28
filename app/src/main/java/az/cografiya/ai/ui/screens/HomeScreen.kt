@@ -60,6 +60,7 @@ fun HomeScreen(
     onMaps: () -> Unit,
     onExam: () -> Unit,
     onSettings: () -> Unit,
+    onSimulations: () -> Unit,
 ) {
     val ctx = LocalContext.current
     LaunchedEffect(Unit) { News.refresh() }
@@ -86,7 +87,7 @@ fun HomeScreen(
         "tests" -> TileData("Testlər", "${c.tests.size} test · ${c.tests.sumOf { it.questions.size }} sual", GeoArt.TEST, onClick = onTests)
         "knowledge" -> TileData("Mövzular", "${c.topics.size} mövzu", GeoArt.BOOK, onClick = onKnowledge)
         "maps" -> TileData("Xəritələr", "${c.maps.count { it.src != null }} xəritə", GeoArt.MAP, onClick = onMaps)
-        "games" -> TileData("Oyunlar", "${Games.all.size} oyun", GeoArt.GLOBE, onClick = onAllGames)
+        "games" -> TileData("Oyunlar", "${Games.all.size + az.cografiya.ai.data.AssetSync.newGames(ctx).size} oyun", GeoArt.GLOBE, onClick = onAllGames)
         "mistakes" -> TileData("Səhv dəftəri", "$openMistakes sual", GeoArt.NOTE, onClick = onMistakes)
         else -> TileData("İmtahan mərkəzi", "Kodla yarış", GeoArt.CUP, onClick = onExam)
     }
@@ -105,6 +106,16 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item(key = "header") { HomeHeader(first, onSettings) }
+        item(key = "sims") {
+            val v = az.cografiya.ai.data.AssetSync.version.intValue
+            val n = remember(v) { az.cografiya.ai.data.AssetSync.simulations(ctx).size }
+            Card(onClick = onSimulations, modifier = Side.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp)) {
+                    Text("🧪 Simulyasiyalar", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text("$n simulyasiya")
+                }
+            }
+        }
         if (editing) {
             item(key = "edit-title") {
                 Row(Side, verticalAlignment = Alignment.CenterVertically) {

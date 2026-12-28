@@ -51,6 +51,22 @@ object Notifier {
     )
 
     @SuppressLint("MissingPermission")
+    fun showHoliday(c: Context, text: String): Boolean {
+        if (!canPost(c)) return false
+        ensureChannels(c)
+        val n = NotificationCompat.Builder(c, CH_FACT)
+            .setSmallIcon(R.drawable.ic_stat_notify)
+            .setContentTitle("Coğrafiya.org ailəsi")
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setContentIntent(openApp(c))
+            .setAutoCancel(true)
+            .build()
+        NotificationManagerCompat.from(c).notify(7001, n)
+        return true
+    }
+
+    @SuppressLint("MissingPermission")
     fun showDailyFact(c: Context, fact: Fact, day: LocalDate = DailyFact.today()): Boolean {
         if (!canPost(c)) return false
         ensureChannels(c)

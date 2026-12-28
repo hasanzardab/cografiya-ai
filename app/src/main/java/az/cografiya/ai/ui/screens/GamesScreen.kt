@@ -19,7 +19,10 @@ import az.cografiya.ai.ui.components.ColorCard
 @Composable
 fun GamesScreen(onBack: () -> Unit, onOpenGame: (String) -> Unit) {
     var kind by remember { mutableStateOf<String?>(null) }
-    val list = Games.all.filter { kind == null || it.kind == kind }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val v = az.cografiya.ai.data.AssetSync.version.intValue
+    val extra = remember(v) { az.cografiya.ai.data.AssetSync.newGames(context) }
+    val list = (Games.all + extra).filter { kind == null || it.kind == kind }
     Scaffold(
         topBar = {
             TopAppBar(

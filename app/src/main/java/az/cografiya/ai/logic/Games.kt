@@ -60,7 +60,7 @@ object Games {
 
     val all: List<GameItem> = siteGames + mountains + plains
 
-    val kinds: List<String> = listOf("Xəritə tapmacaları", "Quiz oyunları", "Təsadüfi", "Dağlar", "Düzənliklər")
+    val kinds: List<String> = listOf("Xəritə tapmacaları", "Quiz oyunları", "Təsadüfi", "Dağlar", "Düzənliklər", "Yeni oyunlar")
 
     /** Ana səhifə üçün qısa seçmə: hər növdən bir neçə kart (qalanı "Hamısı"nda). */
     val featured: List<GameItem> = siteGames + mountains.take(2) + plains.take(2)

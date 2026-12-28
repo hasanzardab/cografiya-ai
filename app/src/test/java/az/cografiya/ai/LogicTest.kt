@@ -180,10 +180,10 @@ class AssetsTest {
         val root = File("src/main/assets")
         maps.forEach { m ->
             val src = m.src
-            if (src != null) {
+            if (src != null && !src.startsWith("https://")) {
                 val rel = src.removePrefix("file:///android_asset/")
                 assertTrue("${m.id}: $rel tapılmadı", File(root, rel).isFile)
-            } else {
+            } else if (src == null) {
                 assertTrue("${m.id}: url yazılmayıb", !m.url.isNullOrBlank())
             }
         }

@@ -1,5 +1,7 @@
 package az.cografiya.ai.ui
 
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -60,6 +62,7 @@ private val TABS = listOf(
     NavItem("maps", "Xəritələr", Icons.Outlined.Explore, Icons.Filled.Explore),
 )
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun AppRoot(vm: AppViewModel = viewModel()) {
     val content by vm.content.collectAsStateWithLifecycle()
@@ -112,7 +115,23 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
         },
     ) { pad: PaddingValues ->
         CompositionLocalProvider(az.cografiya.ai.ui.components.LocalNavBarSpace provides pad.calculateBottomPadding()) {
+        var refreshing by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        val context = androidx.compose.ui.platform.LocalContext.current
+        androidx.compose.material3.pulltorefresh.PullToRefreshBox(isRefreshing = refreshing, onRefresh = {
+            refreshing = true
+            scope.launch {
+                val message = vm.refreshContent().fold(
+                    { if (it) "Məzmun yeniləndi" else "Məzmun aktualdır" },
+                    { "Yeniləmək alınmadı. İnterneti yoxlayın." })
+                android.widget.Toast.makeText(context, message, android.widget.Toast.LENGTH_SHORT).show()
+                refreshing = false
+            }
+        }) {
         NavHost(nav, startDestination = "home") {
+            composable("simulations") {
+                az.cografiya.ai.ui.screens.SimulationsScreen(onBack = { nav.popBackStack() }, onOpen = { id -> nav.navigate("game/${Uri.encode(id)}") })
+            }
             composable("home") {
                 HomeScreen(
                     vm,
@@ -124,6 +143,7 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                     onMaps = { openTab("maps") },
                     onExam = { nav.navigate("yaris") },
                     onSettings = { nav.navigate("settings") },
+                    onSimulations = { nav.navigate("simulations") },
                 )
             }
             composable("notifications") {
@@ -207,6 +227,7 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
             composable("mistakes") {
                 MistakesScreen(vm, onBack = { nav.popBackStack() }, onStart = { nav.navigate("run") { launchSingleTop = true } })
             }
+        }
         }
         }
     }

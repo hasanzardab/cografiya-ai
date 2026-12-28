@@ -54,6 +54,23 @@ class UpdateCheckWorker(ctx: Context, params: WorkerParameters) : CoroutineWorke
 }
 
 /** Hər saat GitHub-dakı test və məzmunu yoxlayıb yükləyir. */
+class HolidayWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
+    override suspend fun doWork(): Result {
+        runCatching {
+            val c = applicationContext
+            val now = java.time.ZonedDateTime.now(java.time.ZoneId.of("Asia/Baku"))
+            val today = now.toLocalDate().toString()
+            val prefs = c.getSharedPreferences("cg_holiday", Context.MODE_PRIVATE)
+            if (now.hour < 9 || prefs.getString("sent", null) == today) return@runCatching
+            val json = az.cografiya.ai.data.AssetSync.open(c, "holidays.json").bufferedReader().use { it.readText() }
+            val o = org.json.JSONObject(json)
+            val text = o.optString(today).ifEmpty { o.optString(today.substring(5)) }
+            if (text.isNotEmpty() && Notifier.showHoliday(c, text)) prefs.edit().putString("sent", today).apply()
+        }
+        return Result.success()
+    }
+}
+
 class ContentSyncWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result =
         if (AppRepository(applicationContext).syncContent().isSuccess) Result.success() else Result.retry()
@@ -100,6 +117,7 @@ object NotifScheduler {
         val content = PeriodicWorkRequestBuilder<ContentSyncWorker>(1, TimeUnit.HOURS)
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
             .build()
+        wm.enqueueUniquePeriodicWork("holiday", ExistingPeriodicWorkPolicy.KEEP, PeriodicWorkRequestBuilder<HolidayWorker>(3, TimeUnit.HOURS).build())
         wm.enqueueUniquePeriodicWork(CONTENT, ExistingPeriodicWorkPolicy.KEEP, content)
         if (NotifPrefs.dailyFact(c)) {
             val req = PeriodicWorkRequestBuilder<DailyFactWorker>(24, TimeUnit.HOURS)
