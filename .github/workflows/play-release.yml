@@ -9,6 +9,8 @@ jobs:
   bundle:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -45,12 +47,12 @@ jobs:
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
           echo "KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
 
-      - name: Imzalı AAB yarat
+      - name: Imzalı AAB və release APK yarat
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle bundleRelease --stacktrace
+        run: gradle bundleRelease assembleRelease --stacktrace
 
       - name: İmzanı yoxla
         run: |
@@ -69,3 +71,14 @@ jobs:
           name: CografiyaAI-r8-mapping
           path: app/build/outputs/mapping/release/mapping.txt
           if-no-files-found: warn
+
+      # Admin paneldəki yükləmə düymələri üçün. "prerelease" olduğundan debug APK-nın yeniləmə yoxlamasına təsir etmir.
+      - name: AAB və release APK-nı Releases-ə qoy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp app/build/outputs/bundle/release/*.aab cografiya-release.aab
+          cp app/build/outputs/apk/release/*.apk cografiya-release.apk
+          TAG="play-${{ github.run_number }}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "${{ github.sha }}" --title "Play versiyası ${{ github.run_number }}" --notes "Play AAB və release APK" --prerelease
+          gh release upload "$TAG" cografiya-release.aab cografiya-release.apk --clobber
