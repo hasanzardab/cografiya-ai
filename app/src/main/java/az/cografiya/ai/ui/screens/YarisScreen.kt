@@ -51,7 +51,7 @@ fun YarisScreen(vm: AppViewModel, onBack: () -> Unit, startPage: String = "home"
     }
     BackHandler(onBack = back)
     Column(
-        Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp),
+        Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         TextButton(onClick = back) { Text("‹ Geri") }

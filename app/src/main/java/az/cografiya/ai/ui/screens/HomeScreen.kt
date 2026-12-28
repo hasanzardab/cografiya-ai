@@ -83,7 +83,7 @@ fun HomeScreen(
     }
 
     fun tile(id: String): TileData = when (id) {
-        "tests" -> TileData("Testlər", "${c.tests.size} test", GeoArt.TEST, onClick = onTests)
+        "tests" -> TileData("Testlər", "${c.tests.size} test · ${c.tests.sumOf { it.questions.size }} sual", GeoArt.TEST, onClick = onTests)
         "knowledge" -> TileData("Mövzular", "${c.topics.size} mövzu", GeoArt.BOOK, onClick = onKnowledge)
         "maps" -> TileData("Xəritələr", "${c.maps.count { it.src != null }} xəritə", GeoArt.MAP, onClick = onMaps)
         "games" -> TileData("Oyunlar", "${Games.all.size} oyun", GeoArt.GLOBE, onClick = onAllGames)

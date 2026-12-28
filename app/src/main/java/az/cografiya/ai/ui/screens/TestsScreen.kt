@@ -38,9 +38,9 @@ fun TestsScreen(vm: AppViewModel, onOpenSection: (String) -> Unit, onMistakes: (
     val sections = TestSections.ALL.map { sec ->
         val inSection = TestSections.testsIn(tests, sec.key)
         val passed = inSection.count { t -> st.results.any { it.testId == t.id && TestEngine.isPassed(t, it) } }
-        val count = if (inSection.isEmpty()) "Tezliklə" else "${inSection.size} test"
+        val count = if (inSection.isEmpty()) "Tezliklə" else "${inSection.size} test · ${inSection.sumOf { it.questions.size }} sual"
         TileData(
-            sec.title, if (passed > 0) "$count · ✓ $passed keçilib" else count,
+            sec.title, if (passed > 0) "$count\n✓ $passed keçilib" else count,
             when (sec.key) { TestSections.GENERAL -> GeoArt.TEST; TestSections.MIQ -> GeoArt.CUP; else -> GeoArt.BAG },
         ) { onOpenSection(sec.key) }
     }
@@ -60,6 +60,9 @@ fun TestsScreen(vm: AppViewModel, onOpenSection: (String) -> Unit, onMistakes: (
             )
         }
         item { Heading("Testlər", MaterialTheme.typography.titleLarge) }
+        item {
+            Text("Cəmi: ${tests.size} test · ${tests.sumOf { it.questions.size }} sual", Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        }
         if (openMistakes > 0) item {
             Button(
                 onClick = onMistakes, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
