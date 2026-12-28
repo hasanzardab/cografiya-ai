@@ -31,7 +31,9 @@ class AppRepository(private val context: Context) {
         File(contentDir, name).takeIf { overrideValid() && it.isFile }?.readText(Charsets.UTF_8)
 
     private fun parse(read: (String) -> String?): Content {
-        val tests = AppJson.decodeFromString<TestsFile>(read("tests.json")!!).tests
+        // tests-update.json yalnız tətbiqin içindən oxunur: bu testlər tətbiq yeniləndikdə görünür.
+        val later = runCatching { AppJson.decodeFromString<TestsFile>(readBundled("tests-update.json")).tests }.getOrDefault(emptyList())
+        val tests = (AppJson.decodeFromString<TestsFile>(read("tests.json")!!).tests + later).distinctBy { it.id }
         val kb = AppJson.decodeFromString<KnowledgeFile>(read("knowledge.json")!!)
         val facts = runCatching { AppJson.decodeFromString<FactsFile>(read("facts.json")!!).items }.getOrDefault(emptyList())
         val maps = runCatching { AppJson.decodeFromString<MapsFile>(read("maps.json")!!).items }.getOrDefault(emptyList())
