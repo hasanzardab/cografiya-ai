@@ -111,7 +111,8 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
             }
         },
     ) { pad: PaddingValues ->
-        NavHost(nav, startDestination = "home", modifier = Modifier.padding(pad).consumeWindowInsets(pad)) {
+        CompositionLocalProvider(az.cografiya.ai.ui.components.LocalNavBarSpace provides pad.calculateBottomPadding()) {
+        NavHost(nav, startDestination = "home") {
             composable("home") {
                 HomeScreen(
                     vm,
@@ -206,6 +207,7 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
             composable("mistakes") {
                 MistakesScreen(vm, onBack = { nav.popBackStack() }, onStart = { nav.navigate("run") { launchSingleTop = true } })
             }
+        }
         }
     }
     }
