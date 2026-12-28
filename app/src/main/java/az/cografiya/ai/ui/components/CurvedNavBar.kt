@@ -55,6 +55,9 @@ import androidx.compose.ui.unit.sp
 
 data class NavItem(val route: String, val label: String, val icon: ImageVector, val selectedIcon: ImageVector)
 
+/** Alt panelin tutduğu yer: tab ekranları siyahının sonuna bu qədər boşluq əlavə edir. */
+val LocalNavBarSpace = androidx.compose.runtime.compositionLocalOf { 0.dp }
+
 private val Bar = 72.dp
 private val Raise = 24.dp
 private val Bubble = 58.dp
