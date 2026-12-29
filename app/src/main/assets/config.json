@@ -1,1 +1,13 @@
-{}
+{
+  "announcement": {},
+  "home": {
+    "hidden": [
+      "exam"
+    ]
+  },
+  "games": {
+    "titles": {},
+    "hidden": []
+  },
+  "titles": {}
+}
