@@ -24,7 +24,7 @@ internal val ExamShape = RoundedCornerShape(20.dp)
 
 internal fun testIcon(t: TestDef): String = when (t.id) {
     "ksq" -> "📘"; "bsq" -> "📗"; "bsq2" -> "📙"; "miq" -> "📕"
-    else -> when (t.kind) { "KSQ" -> "📘"; "BSQ" -> "📗"; "MİQ" -> "📕"; else -> "📒" }
+    else -> when (t.kind) { "KSQ" -> "📘"; "BSQ" -> "📗"; "MİQ" -> "📕"; "Sertifikasiya" -> "🏅"; else -> "📒" }
 }
 
 internal fun limitLabel(sec: Int) = if (sec > 0) "${sec / 60} dəq" else "Limitsiz"

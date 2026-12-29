@@ -2,7 +2,7 @@ package az.cografiya.ai.logic
 
 import az.cografiya.ai.data.TestDef
 
-/** Testlər ekranındakı bölmələr: 6–11-ci siniflər, ümumiləşdirici testlər, MİQ. */
+/** Testlər ekranındakı bölmələr: 6–11-ci siniflər, ümumiləşdirici testlər, MİQ (sertifikasiya daxil). */
 data class TestSection(val key: String, val title: String, val emoji: String, val hint: String, val byType: Boolean)
 
 object TestSections {
@@ -15,7 +15,7 @@ object TestSections {
     val ALL: List<TestSection> =
         (6..11).map { TestSection("g$it", gradeTitle(it), "🎒", "KSQ · BSQ · DQ", true) } +
             TestSection(GENERAL, "Ümumiləşdirici testlər", "🧩", "Mövzu üzrə ümumiləşdirici testlər", false) +
-            TestSection(MIQ, "MİQ/Sertifikasiya", "🎓", "Müəllimlərin işə qəbulu və Sertifikasiyası üzrə sınaq", false)
+            TestSection(MIQ, "MİQ", "🎓", "İşə qəbul və sertifikasiya üzrə sınaqlar", false)
 
     fun gradeTitle(g: Int) = when (g) {
         6 -> "6-cı sinif"; 7 -> "7-ci sinif"; 8 -> "8-ci sinif"; 9 -> "9-cu sinif"
@@ -26,7 +26,7 @@ object TestSections {
 
     /** Test hansı bölməyə aiddir. */
     fun sectionKeyOf(t: TestDef): String = when {
-        t.kind == "MİQ" -> MIQ
+        t.kind == "MİQ" || t.kind == "Sertifikasiya" -> MIQ
         t.grade.trim() in (6..11).map { it.toString() } -> "g${t.grade.trim()}"
         else -> GENERAL
     }
