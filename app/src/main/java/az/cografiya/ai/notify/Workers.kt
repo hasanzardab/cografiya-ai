@@ -28,13 +28,7 @@ class DailyFactWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(
         if (!NotifPrefs.dailyFact(c)) return Result.success()
         val today = DailyFact.today()
         if (NotifPrefs.lastFactDay(c) == today.toString()) return Result.success()
-        val facts = withContext(Dispatchers.IO) {
-            runCatching {
-                c.assets.open("facts.json").bufferedReader(Charsets.UTF_8).use {
-                    AppJson.decodeFromString<FactsFile>(it.readText()).items
-                }
-            }.getOrDefault(emptyList())
-        }
+        val facts = runCatching { AppRepository(c).loadContent().facts }.getOrDefault(emptyList())
         val fact = DailyFact.pick(facts, today) ?: return Result.success()
         if (Notifier.showDailyFact(c, fact, today)) NotifPrefs.setLastFactDay(c, today.toString())
         return Result.success()
@@ -73,7 +67,16 @@ class HolidayWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
 
 class ContentSyncWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result =
-        if (AppRepository(applicationContext).syncContent().isSuccess) Result.success() else Result.retry()
+        AppRepository(applicationContext).let { repo ->
+            if (repo.syncContent().isFailure) return@let Result.retry()
+            repo.loadContent()
+            val cfg = az.cografiya.ai.logic.Cfg
+            val prefs = applicationContext.getSharedPreferences("cg_notice", Context.MODE_PRIVATE)
+            if (cfg.noticeText.isNotBlank() && prefs.getString("sent", "") != cfg.noticeId &&
+                Notifier.showNotice(applicationContext, cfg.noticeTitle, cfg.noticeText)
+            ) prefs.edit().putString("sent", cfg.noticeId).apply()
+            Result.success()
+        }
 }
 
 

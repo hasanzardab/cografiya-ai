@@ -19,6 +19,12 @@ object AssetSync {
     fun open(c: Context, path: String) =
         File(dir(c), path).takeIf { it.isFile }?.inputStream() ?: c.assets.open(path)
 
+    /** Yüklənmiş fayl varsa onun ünvanı, yoxsa APK-dakı. */
+    fun resolve(c: Context, src: String): String {
+        val f = File(dir(c), src.removePrefix("file:///android_asset/"))
+        return if (src.startsWith("file:///android_asset/") && f.isFile) android.net.Uri.fromFile(f).toString() else src
+    }
+
     fun simulations(c: Context) = pages(c, "simulations")
 
     /** games/yeni qovluğuna atılan hər .html siyahıda yeni oyun kimi görünür. */
@@ -54,7 +60,7 @@ object AssetSync {
             val full = e.getString("path")
             if (e.getString("type") != "blob" || !full.startsWith(ROOT)) continue
             val p = full.removePrefix(ROOT)
-            if (!p.startsWith("games/") && !p.startsWith("simulations/") && p != "holidays.json") continue
+            if (!p.startsWith("games/") && !p.startsWith("simulations/") && !p.startsWith("maps/") && p != "holidays.json" && p != "config.json") continue
             remote += p
             val old = runCatching { open(c, p).use { it.readBytes() } }.getOrNull()
             if (old != null && sha(old) == e.getString("sha")) continue

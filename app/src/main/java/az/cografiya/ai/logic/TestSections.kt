@@ -12,7 +12,9 @@ object TestSections {
     /** Sinif bölmələrində filtr kimi göstərilən test növləri (sıra əhəmiyyətlidir). */
     val TYPES = listOf("KSQ", "BSQ", "DQ")
 
-    val ALL: List<TestSection> =
+    val ALL: List<TestSection> get() = BASE.map { it.copy(title = Cfg.titles[it.key] ?: it.title) }
+
+    private val BASE: List<TestSection> =
         (6..11).map { TestSection("g$it", gradeTitle(it), "🎒", "KSQ · BSQ · DQ", true) } +
             TestSection(GENERAL, "Ümumiləşdirici testlər", "🧩", "Mövzu üzrə ümumiləşdirici testlər", false) +
             TestSection(MIQ, "MİQ", "🎓", "İşə qəbul və sertifikasiya üzrə sınaqlar", false)

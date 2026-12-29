@@ -72,7 +72,7 @@ fun HomeScreen(
     val first = st.username.trim().split(Regex("\\s+")).firstOrNull().orEmpty()
 
     val prefs = remember { ctx.getSharedPreferences("cg_home", Context.MODE_PRIVATE) }
-    var order by remember { mutableStateOf(HomeLayout.parse(prefs.getString("order", null))) }
+    var order by remember { mutableStateOf(HomeLayout.parse(prefs.getString("order", null) ?: az.cografiya.ai.logic.Cfg.homeOrder.joinToString(","))) }
     var editing by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     fun save(v: List<String>) { order = v; prefs.edit().putString("order", v.joinToString(",")).apply() }
@@ -96,7 +96,7 @@ fun HomeScreen(
     }
 
     val visible = order.filter {
-        when (it) {
+        if (it in az.cografiya.ai.logic.Cfg.homeHidden) false else when (it) {
             "continue" -> unfinished != null
             "progress" -> st.results.isNotEmpty()
             else -> true
@@ -109,6 +109,15 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item(key = "header") { HomeHeader(first, onSettings) }
+        val cfg = az.cografiya.ai.logic.Cfg
+        if (cfg.noticeText.isNotBlank()) item(key = "notice") {
+            Card(Side) {
+                Column(Modifier.padding(16.dp)) {
+                    Text(cfg.noticeTitle, style = MaterialTheme.typography.titleMedium)
+                    Text(cfg.noticeText)
+                }
+            }
+        }
         if (editing) {
             item(key = "edit-title") {
                 Row(Side, verticalAlignment = Alignment.CenterVertically) {

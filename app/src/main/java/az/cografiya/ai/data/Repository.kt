@@ -37,11 +37,15 @@ class AppRepository(private val context: Context) {
         val kb = AppJson.decodeFromString<KnowledgeFile>(read("knowledge.json")!!)
         val facts = runCatching { AppJson.decodeFromString<FactsFile>(read("facts.json")!!).items }.getOrDefault(emptyList())
         val maps = runCatching { AppJson.decodeFromString<MapsFile>(read("maps.json")!!).items }.getOrDefault(emptyList())
-        return Content(tests, kb.categories, kb.topics, facts, maps)
+        return Content(
+            tests.filter { az.cografiya.ai.logic.Cfg.visible(it.id) }, kb.categories, kb.topics, facts,
+            maps.map { m -> m.copy(src = m.src?.let { AssetSync.resolve(context, it) }) },
+        )
     }
 
     suspend fun loadContent(): Content = withContext(Dispatchers.IO) {
         // Əvvəl yüklənmiş (yenilənmiş) məzmun; xətalı/yarımçıq olarsa APK-dakı məzmuna qayıdır.
+        az.cografiya.ai.logic.Cfg.load(runCatching { AssetSync.open(context, "config.json").bufferedReader().use { it.readText() } }.getOrDefault("{}"))
         runCatching { parse { readDownloaded(it) ?: readBundled(it) } }
             .getOrElse { parse(::readBundled) }
     }

@@ -58,12 +58,16 @@ object Games {
         map("cenubi-amerika", "Cənubi Amerika ölkələri"),
     )
 
-    val all: List<GameItem> = siteGames + mountains + plains
+    val all: List<GameItem> get() = arrange(siteGames + mountains + plains)
+
+    private fun arrange(list: List<GameItem>) = list.filter { it.id !in Cfg.gameHidden }
+        .map { it.copy(title = Cfg.gameTitles[it.id] ?: it.title) }
+        .sortedBy { Cfg.gameOrder.indexOf(it.id).let { i -> if (i < 0) Int.MAX_VALUE else i } }
 
     val kinds: List<String> = listOf("Xəritə tapmacaları", "Quiz oyunları", "Təsadüfi", "Dağlar", "Düzənliklər", "Yeni oyunlar")
 
     /** Ana səhifə üçün qısa seçmə: hər növdən bir neçə kart (qalanı "Hamısı"nda). */
-    val featured: List<GameItem> = siteGames + mountains.take(2) + plains.take(2)
+    val featured: List<GameItem> get() = arrange(siteGames + mountains.take(2) + plains.take(2))
 
     fun byId(id: String): GameItem? = all.firstOrNull { it.id == id }
 }

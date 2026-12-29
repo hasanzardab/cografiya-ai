@@ -9,7 +9,9 @@ object KnowledgeGroups {
     /** Heç bir qrupa uyğun gəlməyən mövzular (məs. Avropa, Avrasiya) buraya düşür. */
     const val OTHER = "diger"
 
-    val ALL: List<KnowledgeGroup> = listOf(
+    val ALL: List<KnowledgeGroup> get() = BASE.map { it.copy(title = Cfg.titles[it.key] ?: it.title) }
+
+    private val BASE: List<KnowledgeGroup> = listOf(
         KnowledgeGroup("cografi-bilikler", "Coğrafi biliklərin inkişafı", "📜"),
         KnowledgeGroup("cografi-unvanlar", "Coğrafi ünvanlar", "🧭"),
         KnowledgeGroup("kainat", "Kainat və günəş sisteminin yaranması", "🌌"),

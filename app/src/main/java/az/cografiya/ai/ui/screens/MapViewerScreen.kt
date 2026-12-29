@@ -104,7 +104,7 @@ fun MapViewerScreen(vm: AppViewModel, mapId: String, onBack: () -> Unit) {
                 }
             }
             val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: error("insert")
-            (if (src.startsWith("https://")) java.net.URL(src).openStream() else ctx.assets.open(assetPath)).use { input -> resolver.openOutputStream(uri)?.use { out -> input.copyTo(out) } }
+            (if (!src.startsWith("file:///android_asset/")) java.net.URL(src).openStream() else ctx.assets.open(assetPath)).use { input -> resolver.openOutputStream(uri)?.use { out -> input.copyTo(out) } }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 values.clear()
                 values.put(MediaStore.Images.Media.IS_PENDING, 0)
