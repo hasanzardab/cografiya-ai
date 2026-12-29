@@ -102,19 +102,33 @@ private fun BlockView(b: Block, body: TextStyle, scale: Float) {
 
 @Composable
 private fun TableBlock(b: Block, body: TextStyle) {
-    val headers = b.headers.orEmpty()
-    val rows = b.rows.orEmpty()
+    // Köhnə yazılarda qalmış kənar "|" boş sütunlarını və "|---|" sətrini təmizləyir
+    val raw = (listOf(b.headers.orEmpty()) + b.rows.orEmpty())
+        .filterNot { r -> r.isNotEmpty() && r.all { it.matches(Regex(":?-*:?")) } && r.any { "---" in it } }
+    val outerPipes = raw.isNotEmpty() && raw.all { it.size > 2 && it.first().isBlank() && it.last().isBlank() }
+    val table = if (outerPipes) raw.map { it.subList(1, it.size - 1) } else raw
+    val headers = table.firstOrNull().orEmpty()
+    val rows = table.drop(1)
+    val columns = table.maxOfOrNull { it.size } ?: 0
     val small = body.copy(fontSize = body.fontSize * 0.9f, lineHeight = body.lineHeight * 0.9f)
+    // Sütunun eni mətnin uzunluğuna görə bölünür
+    val weights = List(columns) { c ->
+        table.maxOf { it.getOrNull(c)?.length ?: 0 }.coerceIn(12, 40).toFloat()
+    }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Column(Modifier.horizontalScroll(rememberScrollState())) {
-            if (headers.isNotEmpty()) {
-                Row(Modifier.height(IntrinsicSize.Min).background(MaterialTheme.colorScheme.primaryContainer)) {
-                    headers.forEach { h -> Box(Modifier.width(150.dp).fillMaxHeight().padding(8.dp)) { Text(h, style = small, fontWeight = FontWeight.Bold) } }
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val total = weights.sum()
+            val widths = weights.map { (maxWidth * (it / total)).coerceAtLeast(100.dp) }
+            Column(Modifier.horizontalScroll(rememberScrollState())) {
+                if (headers.isNotEmpty()) {
+                    Row(Modifier.height(IntrinsicSize.Min).background(MaterialTheme.colorScheme.primaryContainer)) {
+                        widths.forEachIndexed { c, w -> Box(Modifier.width(w).fillMaxHeight().padding(8.dp)) { Text(headers.getOrElse(c) { "" }, style = small, fontWeight = FontWeight.Bold) } }
+                    }
                 }
-            }
-            rows.forEachIndexed { i, r ->
-                Row(Modifier.height(IntrinsicSize.Min).background(if (i % 2 == 0) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))) {
-                    r.forEach { cell -> Box(Modifier.width(150.dp).fillMaxHeight().padding(8.dp)) { MdText(cell, style = small) } }
+                rows.forEachIndexed { i, r ->
+                    Row(Modifier.height(IntrinsicSize.Min).background(if (i % 2 == 0) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))) {
+                        widths.forEachIndexed { c, w -> Box(Modifier.width(w).fillMaxHeight().padding(8.dp)) { MdText(r.getOrElse(c) { "" }, style = small) } }
+                    }
                 }
             }
         }
