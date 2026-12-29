@@ -15,7 +15,7 @@ object TestSections {
     val ALL: List<TestSection> =
         (6..11).map { TestSection("g$it", gradeTitle(it), "🎒", "KSQ · BSQ · DQ", true) } +
             TestSection(GENERAL, "Ümumiləşdirici testlər", "🧩", "Mövzu üzrə ümumiləşdirici testlər", false) +
-            TestSection(MIQ, "MİQ", "🎓", "Müəllimlərin işə qəbulu üzrə sınaq", false)
+            TestSection(MIQ, "MİQ/Sertifikasiya", "🎓", "Müəllimlərin işə qəbulu üzrə sınaq", false)
 
     fun gradeTitle(g: Int) = when (g) {
         6 -> "6-cı sinif"; 7 -> "7-ci sinif"; 8 -> "8-ci sinif"; 9 -> "9-cu sinif"
