@@ -3190,19 +3190,19 @@
     },
     {
      "type": "p",
-     "text": "Qalaktikalar, ulduzlar və bürclər\n\nQalaktika cazibə qüvvəsi ilə bir arada qalan ulduzlar, planetlər, qaz və toz sistemidir. Kainatda milyardlarla qalaktika var.\n\nBizim qalaktikamız Süd Yolu (Kəhkəşan) adlanır. Burada 100–400 milyard ulduz olduğu hesablanır. Günəş sistemi qalaktikanın mərkəzindən təxminən 26 min işıq ili uzaqlıqdadır.\n\nUlduzlar özündən işıq və istilik saçan nəhəng qaz (plazma) kürələridir. Onlar ölçüsünə, temperaturuna, rənginə və parlaqlığına görə fərqlənir. Mavi ulduzlar daha isti, qırmızı ulduzlar isə nisbətən soyuqdur.\n\nBürclər səmanın şərti sahələri və oradakı ulduz fiqurlarıdır. Bir bürcün ulduzları yaxın görünsə də, əslində bir-birindən çox uzaq ola bilər. Hazırda rəsmi olaraq 88 bürc var."
+     "text": "**Qalaktikalar, ulduzlar və bürclər**\n\nQalaktika cazibə qüvvəsi ilə bir arada qalan ulduzlar, planetlər, qaz və toz sistemidir. Kainatda milyardlarla qalaktika var.\n\nBizim qalaktikamız Süd Yolu (Kəhkəşan) adlanır. Burada 100–400 milyard ulduz olduğu hesablanır. Günəş sistemi qalaktikanın mərkəzindən təxminən 26 min işıq ili uzaqlıqdadır.\n\nUlduzlar özündən işıq və istilik saçan nəhəng qaz (plazma) kürələridir. Onlar ölçüsünə, temperaturuna, rənginə və parlaqlığına görə fərqlənir. Mavi ulduzlar daha isti, qırmızı ulduzlar isə nisbətən soyuqdur.\n\nBürclər səmanın şərti sahələri və oradakı ulduz fiqurlarıdır. Bir bürcün ulduzları yaxın görünsə də, əslində bir-birindən çox uzaq ola bilər. Hazırda rəsmi olaraq 88 bürc var."
     },
     {
      "type": "p",
-     "text": "Günəş\n\nGünəş Yerə ən yaxın ulduzdur və Günəş sisteminin kütləsinin 99,8%-i onun payına düşür. Yaşı təxminən 4,6 milyard ildir. Əsasən hidrogen və heliumdan ibarətdir.\n\nSəthində temperatur təxminən 5500°C, mərkəzində isə təxminən 15 milyon °C-dir. Günəşdən Yerə qədər orta məsafə 150 milyon km-dir və işıq bu yolu təxminən 8 dəqiqə 20 saniyəyə qət edir. Günəş olmasaydı, Yerdə həyat mümkün olmazdı."
+     "text": "**Günəş**\n\nGünəş Yerə ən yaxın ulduzdur və Günəş sisteminin kütləsinin 99,8%-i onun payına düşür. Yaşı təxminən 4,6 milyard ildir. Əsasən hidrogen və heliumdan ibarətdir.\n\nSəthində temperatur təxminən 5500°C, mərkəzində isə təxminən 15 milyon °C-dir. Günəşdən Yerə qədər orta məsafə 150 milyon km-dir və işıq bu yolu təxminən 8 dəqiqə 20 saniyəyə qət edir. Günəş olmasaydı, Yerdə həyat mümkün olmazdı."
     },
     {
      "type": "table",
      "headers": [
-      "Planet",
-      "Diametri (km)",
-      "Dövr müddəti",
-      "Əsas xüsusiyyəti"
+      "**Planet**",
+      "**Diametri (km)**",
+      "**Dövr müddəti**",
+      "**Əsas xüsusiyyəti**"
      ],
      "rows": [
       [
@@ -3257,20 +3257,20 @@
     },
     {
      "type": "p",
-     "text": "Peyklər və Ay\n\nPeyklər planetlərin ətrafında dövr edən təbii cisimlərdir. 2026-cı ilin NASA məlumatına görə, Saturnun 293, Yupiterin 115 məlum peyki var. Uranın 29, Neptunun 16, Marsın 2, Yerin 1 peyki var. Merkuri və Veneranın peyki yoxdur. Yeni kəşflərlə bu saylar dəyişə bilər.\n\nAy Yerin yeganə təbii peykidir və ondan orta hesabla 384 400 km uzaqlıqdadır. O, özü işıq saçmır, Günəş işığını əks etdirir. Ayın öz oxu və Yer ətrafında dövr müddəti eyni olduğu üçün Yerdən həmişə onun bir tərəfini görürük. İnsan ilk dəfə 1969-cu ildə Aya ayaq basmışdır."
+     "text": "**Peyklər və Ay**\n\nPeyklər planetlərin ətrafında dövr edən təbii cisimlərdir. 2026-cı ilin NASA məlumatına görə, Saturnun 293, Yupiterin 115 məlum peyki var. Uranın 29, Neptunun 16, Marsın 2, Yerin 1 peyki var. Merkuri və Veneranın peyki yoxdur. Yeni kəşflərlə bu saylar dəyişə bilər.\n\nAy Yerin yeganə təbii peykidir və ondan orta hesabla 384 400 km uzaqlıqdadır. O, özü işıq saçmır, Günəş işığını əks etdirir. Ayın öz oxu və Yer ətrafında dövr müddəti eyni olduğu üçün Yerdən həmişə onun bir tərəfini görürük. İnsan ilk dəfə 1969-cu ildə Aya ayaq basmışdır."
     },
     {
      "type": "p",
-     "text": "Kiçik səma cisimləri\n\nAsteroidlər qaya və metaldan ibarət kiçik cisimlərdir. Əksəriyyəti Mars ilə Yupiter arasındakı qurşaqda yerləşir.\n\nKometlər buz və tozdan ibarətdir. Günəşə yaxınlaşanda buz buxarlanır və uzun quyruq yaranır.\n\nMeteoroid kosmosda hərəkət edən kiçik daş və ya metal parçasıdır. Atmosferdə yananda yaranan işıq meteor (\"axan ulduz\"), Yerə çatan qalığı isə meteorit adlanır."
+     "text": "**Kiçik səma cisimləri**\n\nAsteroidlər qaya və metaldan ibarət kiçik cisimlərdir. Əksəriyyəti Mars ilə Yupiter arasındakı qurşaqda yerləşir.\n\nKometlər buz və tozdan ibarətdir. Günəşə yaxınlaşanda buz buxarlanır və uzun quyruq yaranır.\n\nMeteoroid kosmosda hərəkət edən kiçik daş və ya metal parçasıdır. Atmosferdə yananda yaranan işıq meteor (\"axan ulduz\"), Yerə çatan qalığı isə meteorit adlanır."
     },
     {
      "type": "p",
-     "text": "Kainat necə öyrənilir?\n\nQədim insanlar Merkuri, Venera, Mars, Yupiter və Saturnu adi gözlə müşahidə etmişlər. 1609-cu ildə Qalileo Qaliley teleskopla Ayın dağlarını müşahidə etdi, 1610-cu ildə isə Yupiterin dörd böyük peykini kəşf etdi. Uran 1781-ci ildə, Neptun isə 1846-cı ildə kəşf edildi.\n\n1977-ci ildə göndərilən \"Voyacer\" aparatları uzaq planetləri yaxından öyrənməyə imkan verdi. \"Voyacer-2\" Yupiter, Saturn, Uran və Neptunun yanından keçdi. Bu gün kosmik teleskoplar, o cümlədən \"Ceyms Uebb\", çox uzaq qalaktikaları müşahidə edir."
+     "text": "**Kainat necə öyrənilir?**\n\nQədim insanlar Merkuri, Venera, Mars, Yupiter və Saturnu adi gözlə müşahidə etmişlər. 1609-cu ildə Qalileo Qaliley teleskopla Ayın dağlarını müşahidə etdi, 1610-cu ildə isə Yupiterin dörd böyük peykini kəşf etdi. Uran 1781-ci ildə, Neptun isə 1846-cı ildə kəşf edildi.\n\n1977-ci ildə göndərilən \"Voyacer\" aparatları uzaq planetləri yaxından öyrənməyə imkan verdi. \"Voyacer-2\" Yupiter, Saturn, Uran və Neptunun yanından keçdi. Bu gün kosmik teleskoplar, o cümlədən \"Ceyms Uebb\", çox uzaq qalaktikaları müşahidə edir."
     },
     {
      "type": "list",
      "items": [
-      "Özünü yoxla",
+      "**Ö z ü n ü   y o x l a**",
       "1. Kainat nədir?",
       "2. Süd Yolu nədir və Günəş sistemi onun harasında yerləşir?",
       "3. Yer qrupu planetləri nəhəng planetlərdən nə ilə fərqlənir?",
