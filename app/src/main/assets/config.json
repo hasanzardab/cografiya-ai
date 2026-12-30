@@ -2,7 +2,10 @@
   "announcement": {},
   "home": {
     "hidden": [
-      "exam"
+      "exam",
+      "progress",
+      "mistakes",
+      "simulations"
     ]
   },
   "games": {
