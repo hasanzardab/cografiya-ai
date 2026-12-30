@@ -24,6 +24,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Açılış loqosu yalnız ilk kadra qədərdir; sonra ekranların arxasında görünməsin.
+        window.setBackgroundDrawableResource(R.color.window_background)
         enableEdgeToEdge()
         if (savedInstanceState == null) handleIntent(intent)
         NotifScheduler.sync(this)
