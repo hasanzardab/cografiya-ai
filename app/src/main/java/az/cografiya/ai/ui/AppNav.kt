@@ -133,6 +133,7 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                 az.cografiya.ai.ui.screens.SimulationsScreen(onBack = { nav.popBackStack() }, onOpen = { id -> nav.navigate("game/${Uri.encode(id)}") })
             }
             composable("home") {
+                val uri = androidx.compose.ui.platform.LocalUriHandler.current
                 HomeScreen(
                     vm,
                     onMistakes = { nav.navigate("mistakes") },
@@ -144,6 +145,18 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                     onExam = { nav.navigate("yaris") },
                     onSettings = { nav.navigate("settings") },
                     onSimulations = { nav.navigate("simulations") },
+                    onLink = { link ->
+                        val arg = Uri.encode(link.substringAfter('/', ""))
+                        when (link.substringBefore('/')) {
+                            "https:" -> runCatching { uri.openUri(link) }
+                            "game" -> nav.navigate("game/$arg")
+                            "map" -> nav.navigate("map/$arg")
+                            "topic" -> nav.navigate("topic/$arg")
+                            "tests", "knowledge", "maps" -> openTab(link)
+                            "games", "simulations", "mistakes" -> nav.navigate(link)
+                            "exam" -> nav.navigate("yaris")
+                        }
+                    },
                 )
             }
             composable("notifications") {

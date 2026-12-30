@@ -6,10 +6,11 @@ object HomeLayout {
     private val WIDE = setOf("search", "continue", "progress")
 
     fun parse(saved: String?): List<String> {
-        val kept = saved.orEmpty().split(",").filter { it in DEFAULT }.distinct()
+        val all = DEFAULT + Cfg.homeCustom.map { it.id }
+        val kept = saved.orEmpty().split(",").filter { it in all }.distinct()
         val out = kept.toMutableList()
         // Yeni bloklar "gün ardıcıl" (progress) blokundan yuxarıya əlavə olunur ki, o, aşağıda qalsın.
-        DEFAULT.filter { it !in kept }.forEach { id ->
+        all.filter { it !in kept }.forEach { id ->
             val p = out.indexOf("progress")
             if (p >= 0) out.add(p, id) else out.add(id)
         }
@@ -23,12 +24,14 @@ object HomeLayout {
         return order.toMutableList().apply { removeAt(from); add(to, id) }
     }
 
+    private fun wide(id: String) = id in WIDE || id.startsWith("x-")
+
     /** Geniş bloklar tək sətirdə, yanaşı plitələr cüt-cüt. */
     fun rows(visible: List<String>): List<List<String>> {
         val out = mutableListOf<MutableList<String>>()
         for (id in visible) {
             val last = out.lastOrNull()
-            if (id !in WIDE && last != null && last.size == 1 && last[0] !in WIDE) last.add(id)
+            if (!wide(id) && last != null && last.size == 1 && !wide(last[0])) last.add(id)
             else out.add(mutableListOf(id))
         }
         return out

@@ -61,6 +61,7 @@ fun HomeScreen(
     onExam: () -> Unit,
     onSettings: () -> Unit,
     onSimulations: () -> Unit,
+    onLink: (String) -> Unit,
 ) {
     val ctx = LocalContext.current
     LaunchedEffect(Unit) { News.refresh() }
@@ -85,6 +86,10 @@ fun HomeScreen(
 
     az.cografiya.ai.data.AssetSync.version.intValue
 
+    // Admin paneldə blok əlavə olunanda və ya silinəndə siyahı yenilənir.
+    val blocks = HomeLayout.parse(order.joinToString(","))
+    val custom = az.cografiya.ai.logic.Cfg.homeCustom.associateBy { it.id }
+
     fun tile(id: String): TileData = when (id) {
         "tests" -> TileData("Testlər", "${c.tests.size} test · ${c.tests.sumOf { it.questions.size }} sual", GeoArt.TEST, onClick = onTests)
         "knowledge" -> TileData("Mövzular", "${c.topics.size} mövzu", GeoArt.BOOK, onClick = onKnowledge)
@@ -95,7 +100,7 @@ fun HomeScreen(
         else -> TileData("İmtahan mərkəzi", "Kodla yarış", GeoArt.CUP, onClick = onExam)
     }
 
-    val visible = order.filter {
+    val visible = blocks.filter {
         if (it in az.cografiya.ai.logic.Cfg.homeHidden) false else when (it) {
             "continue" -> unfinished != null
             "progress" -> st.results.isNotEmpty()
@@ -126,14 +131,14 @@ fun HomeScreen(
                     Button(onClick = { editing = false }) { Text("Hazır") }
                 }
             }
-            itemsIndexed(order, key = { _, id -> "edit-$id" }) { i, id ->
+            itemsIndexed(blocks, key = { _, id -> "edit-$id" }) { i, id ->
                 Card(Side, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)) {
                     Row(Modifier.padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(BLOCK_NAMES[id].orEmpty(), Modifier.weight(1f))
-                        IconButton(onClick = { save(HomeLayout.move(order, id, -1)) }, enabled = i > 0) {
+                        Text(BLOCK_NAMES[id] ?: custom[id]?.title.orEmpty(), Modifier.weight(1f))
+                        IconButton(onClick = { save(HomeLayout.move(blocks, id, -1)) }, enabled = i > 0) {
                             Icon(Icons.Filled.KeyboardArrowUp, "Yuxarı")
                         }
-                        IconButton(onClick = { save(HomeLayout.move(order, id, 1)) }, enabled = i < order.lastIndex) {
+                        IconButton(onClick = { save(HomeLayout.move(blocks, id, 1)) }, enabled = i < blocks.lastIndex) {
                             Icon(Icons.Filled.KeyboardArrowDown, "Aşağı")
                         }
                     }
@@ -155,6 +160,14 @@ fun HomeScreen(
                         ContinueReading(c.topicById.getValue(unfinished.key), unfinished.value) { onOpenTopic(unfinished.key) }
                     }
                     "progress" -> ProgressStrip(st)
+                    in custom -> custom.getValue(row.first()).let { b ->
+                        Card(Side.clickable(enabled = b.link.isNotBlank()) { onLink(b.link) }) {
+                            Column(Modifier.padding(16.dp)) {
+                                Text(b.title, style = MaterialTheme.typography.titleMedium)
+                                if (b.text.isNotBlank()) Text(b.text, style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                    }
                     else -> TileRow(row.map { tile(it) }, Modifier.padding(horizontal = 16.dp))
                 }
             }
