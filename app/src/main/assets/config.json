@@ -1,12 +1,7 @@
 {
   "announcement": {},
   "home": {
-    "hidden": [
-      "exam",
-      "progress",
-      "mistakes",
-      "simulations"
-    ]
+    "hidden": []
   },
   "games": {
     "titles": {},
