@@ -1,13 +1,11 @@
 {
   "announcement": {},
   "home": {
-    "hidden": [],
-    "custom": []
+    "hidden": []
   },
   "games": {
     "titles": {},
     "hidden": []
   },
-  "titles": {},
-  "publish": {}
+  "titles": {}
 }
