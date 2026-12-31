@@ -9,7 +9,7 @@ import org.json.JSONObject
 
 data class AppUpdate(val code: Int, val notes: String, val url: String)
 
-private const val RELEASES_API = "https://api.github.com/repos/hasanzardab/cografiya-ai/releases/latest"
+private const val RELEASES_API = "https://api.github.com/repos/hasanzardab/cografiya-content/releases/latest"
 
 /** GitHub Releases-dən ən son versiyanı oxuyur (həm dialoq, həm bildiriş üçün). Şəbəkə xətası olarsa null qaytarır. */
 suspend fun fetchUpdate(current: Int): AppUpdate? = withContext(Dispatchers.IO) {

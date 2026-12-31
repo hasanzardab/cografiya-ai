@@ -97,7 +97,7 @@ class AppRepository(private val context: Context) {
     private companion object {
         const val KEY = "user_state_v1"
         const val KEY_BASE = "content_base_code"
-        const val RAW_BASE = "https://raw.githubusercontent.com/hasanzardab/cografiya-ai/main/app/src/main/assets"
+        const val RAW_BASE = "https://raw.githubusercontent.com/hasanzardab/cografiya-content/main/app/src/main/assets"
         val FILES = listOf("tests.json", "knowledge.json", "facts.json", "maps.json")
     }
 }

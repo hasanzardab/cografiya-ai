@@ -11,7 +11,7 @@ import org.json.JSONObject
 /** main budağındakı oyun, simulyasiya və bayram fayllarını avtomatik yükləyir. */
 object AssetSync {
     val version = mutableIntStateOf(0)
-    private const val REPO = "hasanzardab/cografiya-ai"
+    private const val REPO = "hasanzardab/cografiya-content"
     private const val ROOT = "app/src/main/assets/"
 
     private fun dir(c: Context) = File(c.filesDir, "web-${BuildConfig.VERSION_CODE}")
