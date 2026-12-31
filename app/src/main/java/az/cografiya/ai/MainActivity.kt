@@ -26,6 +26,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // Açılış loqosu yalnız ilk kadra qədərdir; sonra ekranların arxasında görünməsin.
         window.setBackgroundDrawableResource(R.color.window_background)
+        if (CrashApp.show(this)) return
         enableEdgeToEdge()
         if (savedInstanceState == null) handleIntent(intent)
         NotifScheduler.sync(this)
