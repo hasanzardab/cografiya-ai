@@ -13,6 +13,7 @@ import az.cografiya.ai.data.with
 import az.cografiya.ai.data.Content
 import az.cografiya.ai.data.Question
 import az.cografiya.ai.data.TestDef
+import az.cografiya.ai.data.TestResult
 import az.cografiya.ai.data.UserState
 import az.cografiya.ai.logic.Analytics
 import az.cografiya.ai.logic.AppStats
@@ -252,7 +253,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         _session.value = null
         AppStats.testDone()
         syncProgress()
+        s.testId?.let { sendToSite(it, result) }
         onFinished(result.id)
+    }
+
+    /** Bitmiş testi saytda da görünsün deyə göndərir (yalnız hesabla daxil olanda). */
+    private fun sendToSite(testId: String, result: TestResult) {
+        if (currentEmail().isBlank()) return
+        val test = _content.value?.tests?.firstOrNull { it.id == testId }
+        viewModelScope.launch {
+            runCatching {
+                val token = teacherToken() ?: return@runCatching
+                YarisApi.saveExamResult(
+                    token, testId, result.correct, result.total,
+                    TestEngine.isPassed(test, result), result.durationSec,
+                )
+            }.onFailure { android.util.Log.w("ExamResult", it) }
+        }
     }
 
     fun discardSession() { _session.value = null }
