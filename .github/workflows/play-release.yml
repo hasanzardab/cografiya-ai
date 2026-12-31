@@ -13,6 +13,12 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: hasanzardab/cografiya-content
+          path: _content
+      - name: Ən son məzmunu götür
+        run: rsync -a --delete _content/app/src/main/assets/ app/src/main/assets/ && rm -rf _content
 
       - name: Gizli açarların yoxlanması
         env:

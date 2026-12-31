@@ -11,6 +11,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: hasanzardab/cografiya-content
+          path: _content
+      - name: Ən son məzmunu götür
+        run: rsync -a --delete _content/app/src/main/assets/ app/src/main/assets/ && rm -rf _content
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -42,3 +48,11 @@ jobs:
               --title "Versiya ${{ github.run_number }}" \
               --notes "$NOTES" --latest
           fi
+      - name: Public repoya da APK qoy
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          TAG="build-${{ github.run_number }}"
+          gh release create "$TAG" cografiya.org.apk --repo hasanzardab/cografiya-content \
+            --title "Versiya ${{ github.run_number }}" --notes "$(git log -1 --pretty=%s)" --latest \
+            || gh release upload "$TAG" cografiya.org.apk --repo hasanzardab/cografiya-content --clobber
