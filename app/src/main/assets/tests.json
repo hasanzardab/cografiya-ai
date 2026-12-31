@@ -1278,7 +1278,7 @@
             "Paleozoy",
             "Mezozoy",
             "Kaynozoy",
-            "Arxey"
+            "Arxey,Proterozoy"
           ],
           "answer": 3,
           "topic": "litosfer",
@@ -27901,6 +27901,169 @@
           "points": 9
         }
       ]
+    },
+    {
+      "id": "yerin-illik-ve-sutkaliq-hereketi-sinagi-1",
+      "kind": "Mövzu",
+      "title": "Yerin illik və sutkalıq hərəkəti — Mövzu sınağı",
+      "level": "Qarışıq",
+      "questions": [
+        {
+          "id": "yerin-illik-ve-sutkaliq-hereketi-sinagi-1_q1",
+          "text": "Yerin xəyali oxunun orbit müstəvisinə meylliliyi 66,5° deyil, 70° olsaydı, aşağıdakı dəyişikliklərdən hansı baş verərdi?",
+          "options": [
+            "Tropik işıqlanma qurşağının sahəsi genişlənərdi.",
+            "Qütb işıqlanma qurşaqlarının sahəsi genişlənərdi.",
+            "Mülayim işıqlanma qurşaqlarının sahəsi genişlənərdi.",
+            "Tropik xətlər 23,5°-dən daha yüksək enliklərdən keçərdi.",
+            "Qütb dairələri 66,5°-dən ekvatora doğru sürüşərdi."
+          ],
+          "answer": 2,
+          "explanation": "Meyllilik 70° olsa, qütb dairələri 70°-dən, tropiklər isə 90° − 70° = 20°-dən keçərdi. Nəticədə tropik və qütb qurşaqları kiçilər, mülayim qurşaqlar (20°–70° arası) genişlənərdi.",
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "yerin-illik-ve-sutkaliq-hereketi-sinagi-1_q2",
+          "text": "22 dekabr tarixində Bakı şəhərində (40° şm.e) günorta vaxtı Günəş şüalarının düşmə bucağı neçə dərəcə olar?",
+          "options": [
+            "73,5°",
+            "50°",
+            "26,5°",
+            "43°",
+            "66,5°"
+          ],
+          "answer": 2,
+          "explanation": "22 dekabrda Günəş 23,5° c.e-də zenitdə olur. Bakı ilə müxtəlif yarımkürələrdə yerləşdiyi üçün enliklər toplanır: 90° − (40° + 23,5°) = 26,5°.",
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "yerin-illik-ve-sutkaliq-hereketi-sinagi-1_q3",
+          "text": "22 iyun tarixində 10° c.e-də yerləşən məntəqədə günorta vaxtı Günəşin düşmə bucağı və düz səthdəki cismin kölgəsinin istiqaməti necə olar?",
+          "options": [
+            "76,5°, şimala",
+            "56,5°, şimala",
+            "56,5°, cənuba",
+            "66,5°, cənuba",
+            "33,5°, cənuba"
+          ],
+          "answer": 2,
+          "explanation": "22 iyunda Günəş 23,5° şm.e-də zenitdədir. Düşmə bucağı: 90° − (10° + 23,5°) = 56,5°. Günəş bu məntəqədən şimalda olduğu üçün kölgə cənuba düşür.",
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "yerin-illik-ve-sutkaliq-hereketi-sinagi-1_q4",
+          "text": "Günorta vaxtı üfüqi səthdəki şaquli dirəyin kölgəsinin uzunluğu öz uzunluğunun yarısından qısa, lakin sıfırdan böyükdürsə, Günəşin düşmə bucağı hansı intervaldadır?",
+          "options": [
+            "0° – 30°",
+            "30° – 45°",
+            "45° – 60°",
+            "60° – 90°",
+            "Dəqiq 90°"
+          ],
+          "answer": 3,
+          "explanation": "Günəşin düşmə bucağı 60°-dən böyük olduqda kölgə cismin uzunluğunun yarısından qısa olur, 90°-də isə ümumiyyətlə yaranmır.",
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "yerin-illik-ve-sutkaliq-hereketi-sinagi-1_q5",
+          "text": "Yerin illik hərəkəti zamanı aşağıdakı ərazilərdən hansında gecə-gündüzün adi növbələşməsi pozulur?",
+          "options": [
+            "Ekvatorboyu ərazilərdə",
+            "Tropik xətlər üzərində",
+            "Mülayim işıqlanma qurşaqlarında",
+            "Qütb dairələri və qütblər arasında",
+            "Yalnız 23,5° şm.e və 23,5° c.e enliklərində"
+          ],
+          "answer": 3,
+          "explanation": "66,5° qütb dairələri ilə 90° qütblər arasındakı ərazilərdə qütb gecə-gündüzləri baş verdiyi üçün gecə-gündüzün adi növbələşməsi pozulur.",
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "yerin-illik-ve-sutkaliq-hereketi-sinagi-1_q6",
+          "text": "143° q.u meridianı hansı saat qurşağında yerləşir?",
+          "options": [
+            "IX saat qurşağında",
+            "X saat qurşağında",
+            "XIV saat qurşağında",
+            "XV saat qurşağında",
+            "XVI saat qurşağında"
+          ],
+          "answer": 2,
+          "explanation": "143° : 15° = 9 (qalıq 8). Qalıq 7,5°-dən böyük olduğu üçün 9 + 1 = 10. Qərb yarımkürəsində yerləşdiyi üçün 24 − 10 = 14 (XIV saat qurşağı).",
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "yerin-illik-ve-sutkaliq-hereketi-sinagi-1_q7",
+          "text": "XX saat qurşağının orta meridianını və kənar sərhəd meridianlarını müəyyən edin.",
+          "options": [
+            "60° ş.u; kənarları 52,5° ş.u və 67,5° ş.u",
+            "60° q.u; kənarları 52,5° q.u və 67,5° q.u",
+            "30° q.u; kənarları 22,5° q.u və 37,5° q.u",
+            "120° q.u; kənarları 112,5° q.u və 127,5° q.u",
+            "60° q.u; kənarları 45° q.u və 75° q.u"
+          ],
+          "answer": 1,
+          "explanation": "Orta meridian: 20 × 15° = 300°. 180°-dən böyük olduğu üçün 360° − 300° = 60° q.u. Kənar meridianlar: 60° − 7,5° = 52,5° q.u və 60° + 7,5° = 67,5° q.u.",
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "yerin-illik-ve-sutkaliq-hereketi-sinagi-1_q8",
+          "text": "150° ş.u-da yerləşən A məntəqəsində 21 mart saat 19:50 olarsa, 160° q.u-da yerləşən B məntəqəsində yerli vaxt və tarix necə olar?",
+          "options": [
+            "22 mart, 23:10",
+            "20 mart, 23:10",
+            "21 mart, 23:10",
+            "20 mart, 16:30",
+            "22 mart, 16:30"
+          ],
+          "answer": 1,
+          "explanation": "180° meridianı üzrə dərəcə fərqi 30° + 20° = 50°, vaxt fərqi 50 × 4 = 200 dəq = 3 saat 20 dəq. Saat 19:50 + 03:20 = 23:10. Qərb yarımkürəsinə keçildiyi üçün tarix 1 gün geri (20 mart) olur.",
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "yerin-illik-ve-sutkaliq-hereketi-sinagi-1_q9",
+          "text": "VI saat qurşağının şərq sərhədi ilə Bakı şəhəri (50° ş.u) arasındakı yerli vaxt fərqi nə qədərdir?",
+          "options": [
+            "2 saat 40 dəq",
+            "3 saat 00 dəq",
+            "3 saat 10 dəq",
+            "3 saat 30 dəq",
+            "2 saat 50 dəq"
+          ],
+          "answer": 2,
+          "explanation": "VI qurşağın orta meridianı 90° ş.u, şərq sərhədi 97,5° ş.u-dur. Bakı ilə fərq: 97,5° − 50° = 47,5°. Vaxt fərqi: 47,5 × 4 dəq = 190 dəq = 3 saat 10 dəq.",
+          "topic": "umumi",
+          "points": 1
+        },
+        {
+          "id": "yerin-illik-ve-sutkaliq-hereketi-sinagi-1_q10",
+          "text": "35° q.u ilə 101° ş.u arasındakı qurşaq vaxtı fərqi neçə saatdır?",
+          "options": [
+            "7 saat",
+            "8 saat",
+            "9 saat",
+            "10 saat",
+            "11 saat"
+          ],
+          "answer": 2,
+          "explanation": "35° q.u XXII saat qurşağında (0-a qədər 2 saat), 101° ş.u isə VII saat qurşağında (0-dan 7 saat) yerləşir. Cəmi fərq: 2 + 7 = 9 saat.",
+          "topic": "umumi",
+          "points": 1
+        }
+      ],
+      "code": "Yerin illik hərəkəti ",
+      "passScore": 7,
+      "timeSec": 0,
+      "author": "Coğrafiya.org",
+      "desc": "Yerin illik və sutkalıq hərəkətləri mövzusu üzrə 10 suallıq mövzu sınağı. Sınaq oxun meylliliyi, gündönümü və bərabərlik tarixləri, Günəşin düşmə bucağı, kölgə uzunluğu, işıqlanma qurşaqları, saat qurşaqları və yerli/qurşaq vaxtının hesablanmasını əhatə edir."
     }
   ]
 }

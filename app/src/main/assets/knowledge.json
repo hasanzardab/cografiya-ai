@@ -3350,6 +3350,182 @@
    "group": "cografi-bilikler",
    "section": "İnkişaf mərhələsi",
    "readMin": 10
+  },
+  {
+   "id": "movzu1",
+   "title": "Yerin illik hərəkəti ",
+   "category": "kosmos",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Yerin illik hərəkəti: Fəsillər, gündönümləri və işıqlanma qurşaqları"
+    },
+    {
+     "type": "p",
+     "text": "Yerdə həyatın mövcudluğu Günəşlə məsafədən, temperatur balansından, suyun üç halda olmasından və cazibə qüvvəsindən asılıdır. Bununla yanaşı, Yerin Günəş ətrafında illik hərəkəti iqlim ritmini, fəsillərin növbələşməsini və günəş radiasiyasının paylanmasını müəyyən edir.  "
+    },
+    {
+     "type": "list",
+     "items": [
+      "Orbitin uzunluğu: təxminən 940 mln km",
+      "​Hərəkət sürəti: 29,8 km/san",
+      "​Tam dövr müddəti: 365 gün 5 saat 48 dəq 46 saniyə",
+      "​Oxun meylliliyi: orbit müstəvisinə 66,5° (dəyişmir; Şimal qütbü Qütb ulduzuna yönəlir) "
+     ]
+    },
+    {
+     "type": "term",
+     "term": "Zenit vəziyyəti ",
+     "definition": "Günəşin 90° bucaq altında göründüyü haldır. "
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Tarix",
+      "Hadisə",
+      "Zenit xətti",
+      "Şimal yarımkürəsi",
+      "Cənub yarımkürəsi"
+     ],
+     "rows": [
+      [
+       "21 mart",
+       "Yaz gecə-gündüz bərabərliyi",
+       "Ekvator",
+       "Yaz başlayır",
+       "Payız başlayır"
+      ],
+      [
+       "22 iyun",
+       "Yay gündönümü",
+       "23,5° şm.e",
+       "Ən uzun gündüz, yay",
+       "Ən uzun gecə, qış"
+      ],
+      [
+       "23 sentyabr",
+       "Payız gecə-gündüz bərabərliyi",
+       "Ekvator",
+       "Payız başlayır",
+       "Yaz başlayır"
+      ],
+      [
+       "22 dekabr",
+       "Qış gündönümü",
+       "23,5° c.e",
+       "Ən qısa gündüz, qış",
+       "Ən uzun gündüz, yay"
+      ]
+     ]
+    },
+    {
+     "type": "image",
+     "src": "https://img.cografiya.org/articles/yerin_orbitdeki_hereketi.jpg",
+     "alt": "Fəsillər ",
+     "caption": "Fəsillər "
+    },
+    {
+     "type": "h",
+     "text": "Kölgə uzunluğu və düşmə bucağının hesablanması"
+    },
+    {
+     "type": "p",
+     "text": "Günəşin düşmə bucağı artdıqca kölgə qısalır, azaldıqca uzanır (90° olduqda kölgə yaranmır). Hesablama düsturu: h = 90° − (f ± b), burada f məntəqənin enliyi, b Günəşin zenitdə olduğu enlikdir. Eyni yarımkürədə çıxılır, müxtəlif yarımkürələrdə toplanır."
+    },
+    {
+     "type": "list",
+     "items": [
+      "45° bucaq: kölgə cismin uzunluğuna bərabərdir",
+      "​60°-dən böyük bucaq: kölgə cismin yarısından qısadır",
+      "​30°-dən kiçik bucaq: kölgə cismin iki qatından uzundur",
+      "​Bakı (40° şm.e, 22 iyun): 90° − (40° − 23,5°) = 73,5°",
+      "​10° c.e (22 iyun): 90° − (10° + 23,5°) = 56,5°  "
+     ]
+    },
+    {
+     "type": "h",
+     "text": "İşıqlanma qurşaqları və oxun meylliliyi məsələsi"
+    },
+    {
+     "type": "list",
+     "items": [
+      "​Tropik qurşaq (23,5° şm.e – 23,5° c.e): ildə iki dəfə zenit, isti iqlim",
+      "​Şimal və Cənub mülayim qurşaqları: zenit olmur, 4 fəsil aydın seçilir",
+      "​Şimal və Cənub qütb qurşaqları: qütb gecə-gündüzləri, alçaq Günəş, 2 fəsil (yay və qış)  "
+     ]
+    },
+    {
+     "type": "p",
+     "text": "​Sınaq məsələsi: Oxun meylliliyi 70° olsaydı, qütb dairələri 70°-dən, tropiklər 20°-dən keçər və Cənub qütb qurşağının sahəsi azalardı. 22 dekabrda (b = 20° c.e) Günəşin 20° bucaqla düşdüyü məntəqələr: 50° şm.e və 90° c.e.  "
+    },
+    {
+     "type": "image",
+     "src": "https://img.cografiya.org/articles/isiqlanma_qursaqlari.png",
+     "caption": "Yer kürəsinin işıqlanma qurşaqları: tropik (0°–30°), mülayim (30°–60°) və qütb (60°–90°) qurşaqlarının coğrafi enliklər üzrə yerləşməsi.",
+     "alt": "Işıqlanma qurşaqları "
+    },
+    {
+     "type": "h",
+     "text": "​Öz oxu ətrafında hərəkət, saat qurşaqları və yerli vaxt"
+    },
+    {
+     "type": "list",
+     "items": [
+      "​360° = 24 saat | 15° = 1 saat | 1° = 4 dəqiqə",
+      "​Dünyada 24 saat qurşağı var (I–XI Şərq, XIII–XXIII Qərb, XII keçid)",
+      "​180° meridian: Beynəlxalq dəyişmə xətti (qərbə 1 gün geri, şərqə 1 gün irəli)",
+      "​Yerli vaxt fərqi: uzunluq fərqi × 4 dəqiqə  "
+     ]
+    },
+    {
+     "type": "term",
+     "term": "​Qurşaq vaxtı",
+     "definition": "Saat qurşağının orta meridianına (qurşaq × 15°) əsasən müəyyən edilən vaxtdır; 15°-yə qalıqsız bölünən uzunluqlarda yerli vaxtla üst-üstə düşür."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Məsələ",
+      "Əsas hesablama",
+      "Nəticə"
+     ],
+     "rows": [
+      [
+       "Bakı (50° ş.u)",
+       "50 : 15 = 3 (qalıq 5 < 7,5)",
+       "III saat qurşağı"
+      ],
+      [
+       "143° q.u",
+       "143 : 15 = 9 (qalıq 8 > 7,5) → 24 − 10",
+       "XIV saat qurşağı"
+      ],
+      [
+       "150° ş.u (21 mart, 19:50) → 160° q.u",
+       "+3 saat 20 dəq, 1 gün geri",
+       "20 mart, 23:10"
+      ],
+      [
+       "VI qurşağın şərq sərhədi–Bakı",
+       "(97,5° − 50°) × 4 dəq",
+       "3 saat 10 dəq"
+      ],
+      [
+       "35° q.u – 101° ş.u qurşaq fərqi",
+       "XXII və VII qurşaqlar (0-a nəzərən 2 + 7)",
+       "9 saat"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Qeyd: ABŞ, Kanada, Meksika, Çili, Uruqvay, Misir, Avstraliya, Yeni Zelandiya, İran və bir çox Avropa ölkələri yay-qış vaxtı tətbiqi ilə bağlı mənbələrdə qeyd olunur.  "
+    }
+   ],
+   "group": "kainat",
+   "section": "Yerin Günəş və öz oxu ətrafında hərəkəti",
+   "readMin": 15,
+   "summary": "Yerin Günəş və öz oxu ətrafında hərəkəti"
   }
  ]
 }

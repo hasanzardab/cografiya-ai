@@ -1,4 +1,6 @@
 {
+  "minVersionApk": 146,
+  "minVersionPlay": 0,
   "announcement": {},
   "home": {
     "hidden": []
@@ -7,5 +9,6 @@
     "titles": {},
     "hidden": []
   },
-  "titles": {}
+  "titles": {},
+  "publish": {}
 }
