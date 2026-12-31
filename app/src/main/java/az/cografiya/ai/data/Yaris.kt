@@ -45,6 +45,14 @@ object YarisApi {
     suspend fun rpc(name: String, token: String? = null, args: JsonObjectBuilder.() -> Unit = {}): JsonElement =
         checked(http("/rest/v1/rpc/$name", buildJsonObject(args), token))
 
+    /** Saytın oxuduğu cədvəl (quizzes.html, «nəticələrim»). user_id-ni server özü yazır. */
+    suspend fun saveExamResult(token: String, examId: String, correct: Int, total: Int, passed: Boolean, timeUsed: Int) {
+        checked(http("/rest/v1/exam_results", buildJsonObject {
+            put("exam_id", examId); put("correct", correct); put("total", total)
+            put("passed", passed); put("time_used", timeUsed)
+        }, token))
+    }
+
     /** Admin paneldən dərc olunan imtahanlar: başlıq → suallar. */
     suspend fun siteExams(): List<Pair<String, JsonArray>> = runCatching {
         checked(http("/rest/v1/site_content?select=data&kind=eq.exam&published=eq.true", null, null)).jsonArray.mapNotNull {
