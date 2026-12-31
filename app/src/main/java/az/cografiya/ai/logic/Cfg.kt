@@ -16,6 +16,9 @@ object Cfg {
     var noticeId = ""
     var noticeTitle = ""
     var noticeText = ""
+    /** Bundan kiçik versiyalar yeniləməlidir (0 = söndürülüb). Compose dəyişikliyi izləyir. */
+    val minApk = androidx.compose.runtime.mutableIntStateOf(0)
+    val minPlay = androidx.compose.runtime.mutableIntStateOf(0)
 
     /** publish: tarix (İİİİ-AA-GG) və ya "gizli" (hər tarixdən böyük sayılır). */
     fun visible(testId: String, today: String = DailyFact.today().toString()) = (publish[testId] ?: "") <= today
@@ -25,6 +28,7 @@ object Cfg {
         fun map(j: org.json.JSONObject?) = j?.keys()?.asSequence()?.associateWith { j.optString(it) }.orEmpty()
         fun list(j: org.json.JSONArray?) = (0 until (j?.length() ?: 0)).map { j!!.optString(it) }
         val h = o.optJSONObject("home"); val g = o.optJSONObject("games"); val n = o.optJSONObject("announcement")
+        minApk.intValue = o.optInt("minVersionApk"); minPlay.intValue = o.optInt("minVersionPlay")
         titles = map(o.optJSONObject("titles")); publish = map(o.optJSONObject("publish"))
         homeOrder = list(h?.optJSONArray("order")); homeHidden = list(h?.optJSONArray("hidden"))
         val custom = h?.optJSONArray("custom")
