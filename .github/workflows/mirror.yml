@@ -1,0 +1,27 @@
+# Keçid dövrü: köhnə tətbiqlər üçün məzmunu bu repoya köçürür. Private etməzdən əvvəl SİLİN.
+name: Mirror Content
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
+concurrency: mirror
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: hasanzardab/cografiya-content
+          path: _content
+      - run: |
+          rsync -a --delete _content/app/src/main/assets/ app/src/main/assets/
+          rm -rf _content
+          git add app/src/main/assets
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Məzmun köçürüldü"
+          git push
