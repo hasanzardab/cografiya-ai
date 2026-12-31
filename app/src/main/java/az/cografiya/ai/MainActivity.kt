@@ -45,6 +45,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     AppRoot(vm)
                     if (BuildConfig.SELF_UPDATE) UpdatePrompt()
+                    az.cografiya.ai.ui.components.ForceUpdate()
                 }
             }
         }
