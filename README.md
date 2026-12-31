@@ -64,4 +64,4 @@ Debug APK (saytdan birbaşa yükləmə) üçün o, açıq qalır. Keystore-u he�
 
 ## Məlum məhdudiyyətlər
 - Variantlar hər cəhddə qarışdırılır; sualın sırası dəyişmir.
-- Test nəticələri və səhv dəftəri yalnız cihazda saxlanır (hesab/sinxronizasiya yoxdur).
+- Test nəticələri və səhv dəftəri hesabla daxil olanda sinxronlaşır (`supabase/progress.sql`); qonaq rejimində yalnız cihazda saxlanır.
