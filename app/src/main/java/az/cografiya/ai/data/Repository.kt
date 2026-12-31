@@ -90,12 +90,38 @@ class AppRepository(private val context: Context) {
         runCatching { prefs.edit().putString(KEY, AppJson.encodeToString(UserState.serializer(), _state.value)).apply() }
     }
 
+    /**
+     * Cihazdakı nəticələrin hansı hesaba aid olduğunu izləyir. Başqa hesaba keçəndə əvvəlkinin
+     * məlumatı ayrıca saxlanılır ki, bir şagirdin nəticəsi o birinin hesabına yazılmasın.
+     */
+    fun adoptOwner(email: String) {
+        val owner = prefs.getString(KEY_OWNER, null)
+        if (owner == email) return
+        if (owner != null) {
+            val json = AppJson.encodeToString(Progress.serializer(), _state.value.progress())
+            prefs.edit().putString(STASH + owner, json).apply()
+            val mine = runCatching {
+                AppJson.decodeFromString(Progress.serializer(), prefs.getString(STASH + email, null)!!)
+            }.getOrDefault(Progress())
+            update { it.with(mine) }
+        }
+        prefs.edit().putString(KEY_OWNER, email).apply()
+    }
+
+    /** Hesab silinəndə ona aid yerli qeydləri də silir. */
+    fun forgetOwner() {
+        val owner = prefs.getString(KEY_OWNER, null) ?: return
+        prefs.edit().remove(STASH + owner).remove(KEY_OWNER).apply()
+    }
+
     private fun loadState(): UserState = runCatching {
         prefs.getString(KEY, null)?.let { AppJson.decodeFromString(UserState.serializer(), it) }
     }.getOrNull() ?: UserState()
 
     private companion object {
         const val KEY = "user_state_v1"
+        const val KEY_OWNER = "progress_owner"
+        const val STASH = "progress_"
         const val KEY_BASE = "content_base_code"
         const val RAW_BASE = "https://raw.githubusercontent.com/hasanzardab/cografiya-content/main/app/src/main/assets"
         val FILES = listOf("tests.json", "knowledge.json", "facts.json", "maps.json")
