@@ -3,7 +3,13 @@ package az.cografiya.ai
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import az.cografiya.ai.data.AppJson
 import az.cografiya.ai.data.AppRepository
+import az.cografiya.ai.data.Progress
+import az.cografiya.ai.data.YarisApi
+import az.cografiya.ai.data.mergeProgress
+import az.cografiya.ai.data.progress
+import az.cografiya.ai.data.with
 import az.cografiya.ai.data.Content
 import az.cografiya.ai.data.Question
 import az.cografiya.ai.data.TestDef
@@ -16,6 +22,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.serialization.json.put
 import java.time.LocalDate
 
 /** Aktiv test sessiyası (məşq və ya imtahan rejimi). */
@@ -47,7 +56,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val _session = MutableStateFlow<Session?>(null)
     val session: StateFlow<Session?> = _session.asStateFlow()
 
+    private var accountEmail = ""
+    private var accessToken: String = "" // yalnız yaddaşda saxlanır, diskə yazılmır
+    private var tokenAt = 0L
+    private val tokenLock = Mutex()
+    private val syncLock = Mutex()
+
     init {
+        syncProgress()
         viewModelScope.launch {
             try {
                 val c = repo.loadContent()
@@ -71,11 +87,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val sessionEntered: StateFlow<Boolean> = _sessionEntered.asStateFlow()
 
     /** Qonaq: account == null. remember == false → hesab yalnız bu açılış üçün (diskdə saxlanmır). */
-    // Giriş tokeni yalnız yaddaşda saxlanır (diskə yazılmır); hesabı silmək üçün istifadə olunur.
-    private var accessToken: String = ""
-
     fun enter(account: az.cografiya.ai.data.SupabaseAuth.Account?, remember: Boolean) {
         accessToken = account?.accessToken.orEmpty()
+        tokenAt = System.currentTimeMillis()
+        accountEmail = account?.email.orEmpty()
+        if (accountEmail.isNotBlank()) repo.adoptOwner(accountEmail)
         _sessionEntered.value = true
         repo.update {
             it.copy(
@@ -85,7 +101,30 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 refreshToken = if (remember) account?.refreshToken.orEmpty() else "",
             )
         }
+        syncProgress()
     }
+
+    private fun currentEmail() = accountEmail.ifBlank { state.value.email }
+
+    /** Serverdəki və cihazdakı nəticələri birləşdirir. İnternet yoxdursa növbəti dəfə cəhd edilir. */
+    fun syncProgress() {
+        viewModelScope.launch {
+            syncLock.withLock {
+                runCatching {
+                    val email = currentEmail()
+                    if (email.isBlank()) return@runCatching
+                    repo.adoptOwner(email)
+                    val token = teacherToken() ?: return@runCatching
+                    val remote = AppJson.decodeFromJsonElement(Progress.serializer(), YarisApi.rpc("progress_get", token) {})
+                    if (currentEmail() != email) return@runCatching // bu arada hesab dəyişib
+                    repo.update { it.with(mergeProgress(it.progress(), remote)) }
+                    val merged = AppJson.encodeToJsonElement(Progress.serializer(), state.value.progress())
+                    YarisApi.rpc("progress_set", token) { put("p_data", merged) }
+                }
+            }
+        }
+    }
+
     private val _authMessage = MutableStateFlow<String?>(null)
     val authMessage: StateFlow<String?> = _authMessage.asStateFlow()
     fun clearAuthMessage() { _authMessage.value = null }
@@ -99,18 +138,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private var tokenAt = 0L
-
     /** Müəllim əməliyyatları üçün etibarlı token; yoxdursa null. */
-    suspend fun teacherToken(): String? {
-        if (accessToken.isNotBlank() && System.currentTimeMillis() - tokenAt < 50 * 60_000) return accessToken
+    suspend fun teacherToken(): String? = tokenLock.withLock {
+        if (accessToken.isNotBlank() && System.currentTimeMillis() - tokenAt < 50 * 60_000) return@withLock accessToken
         val refresh = state.value.refreshToken
-        if (refresh.isBlank()) return accessToken.ifBlank { null }
-        val (access, next) = az.cografiya.ai.data.YarisApi.refresh(refresh) ?: return null
+        if (refresh.isBlank()) return@withLock accessToken.ifBlank { null }
+        val (access, next) = az.cografiya.ai.data.YarisApi.refresh(refresh) ?: return@withLock null
         accessToken = access
         tokenAt = System.currentTimeMillis()
         repo.update { it.copy(refreshToken = next) }
-        return access
+        access
     }
 
     fun setDarkMode(dark: Boolean?) = repo.update { it.copy(darkMode = dark) }
@@ -131,7 +168,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val r = az.cografiya.ai.data.SupabaseAuth.deleteAccount(accessToken, state.value.refreshToken)
         if (r.isSuccess) {
             accessToken = ""
+            accountEmail = ""
             _sessionEntered.value = false
+            repo.forgetOwner()
             repo.update { UserState() }
         }
         return r
@@ -140,6 +179,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Hesabdan çıxış: giriş ekranı yenidən açılır. */
     fun signOut() {
         accessToken = ""
+        accountEmail = ""
         _sessionEntered.value = false
         repo.update { it.copy(entered = false, username = "", email = "", refreshToken = "") }
     }
@@ -211,6 +251,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
         _session.value = null
         AppStats.testDone()
+        syncProgress()
         onFinished(result.id)
     }
 
