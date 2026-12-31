@@ -17,6 +17,10 @@ import java.io.File
 class CrashApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        // Compose state saxlayan obyektlər ilk kadrdan əvvəl yaradılmalıdır. Arxa planda və ya
+        // kompozisiya zamanı yaranarsa, oxunanda "Reading a state that was created..." xətası verir.
+        az.cografiya.ai.logic.Cfg.minApk
+        az.cografiya.ai.data.AssetSync.version
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             runCatching {
