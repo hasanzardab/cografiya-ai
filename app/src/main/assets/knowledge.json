@@ -3301,57 +3301,6 @@
    "section": "Tədqiqat metodları"
   },
   {
-   "id": "inkisaf-merhelesi-cedvel",
-   "title": "Coğrafiyanın inkişaf mərhələləri (cədvəllər)",
-   "category": "umumi",
-   "blocks": [
-    {
-     "type": "h",
-     "text": "Qədim dövr"
-    },
-    {
-     "type": "table",
-     "headers": [
-      "Alim / səyyah",
-      "Xidməti"
-     ],
-     "rows": [
-      [
-       "---",
-       "---"
-      ],
-      [
-       "Aristotel (e.ə. IV əsr)",
-       "Yerin kürə şəklində olduğunu sübutlarla əsaslandırdı."
-      ],
-      [
-       "Eratosfen (e.ə. III əsr)",
-       "Yerin ölçülərini hesabladı, “coğrafiya” terminini işlətdi və “Coğrafiya” adlı əsər yazdı."
-      ],
-      [
-       "Mallosslu Krates (e.ə. II əsr)",
-       "İlk qlobusu düzəltdi."
-      ],
-      [
-       "Hipparx (e.ə. II əsr)",
-       "Enlik və uzunluqdan istifadəni inkişaf etdirdi, iqlimin Günəş şüalarının düşmə bucağı ilə əlaqəsini araşdırdı."
-      ],
-      [
-       "Strabon (e.ə. I – eramızın I əsri)",
-       "“Coğrafiya” əsərində məlum ölkələri, o cümlədən Kür, Araz və Xəzər dənizini təsvir etdi."
-      ],
-      [
-       "Ptolemey (II əsr)",
-       "“Coğrafiya” əsərində paralel və meridian toru əsasında xəritələr və minlərlə məntəqənin koordinatlarını verdi."
-      ]
-     ]
-    }
-   ],
-   "group": "cografi-bilikler",
-   "section": "İnkişaf mərhələsi",
-   "readMin": 10
-  },
-  {
    "id": "movzu1",
    "title": "Yerin illik hərəkəti ",
    "category": "kosmos",
@@ -3525,7 +3474,8 @@
    "group": "kainat",
    "section": "Yerin Günəş və öz oxu ətrafında hərəkəti",
    "readMin": 15,
-   "summary": "Yerin Günəş və öz oxu ətrafında hərəkəti"
+   "summary": "Yerin Günəş və öz oxu ətrafında hərəkəti",
+   "image": "https://img.cografiya.org/articles/yerin_orbitdeki_hereketi.jpg"
   }
  ]
 }

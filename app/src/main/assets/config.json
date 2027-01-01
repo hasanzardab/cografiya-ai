@@ -3,7 +3,8 @@
   "minVersionPlay": 0,
   "announcement": {},
   "home": {
-    "hidden": []
+    "hidden": [],
+    "custom": []
   },
   "games": {
     "titles": {},
