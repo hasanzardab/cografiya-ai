@@ -38,7 +38,7 @@ jobs:
         run: |
           cp app/build/outputs/apk/debug/*.apk cografiya.org.apk
           TAG="build-${{ github.run_number }}"
-          NOTES="$(git log -1 --pretty=%s)"
+          NOTES="Təkmilləşdirmələr aparıldı"
           if gh release view "$TAG" >/dev/null 2>&1; then
             # Eyni build yenidən işə salınıbsa (Re-run), mövcud release-in APK-sını yeniləyirik
             gh release upload "$TAG" cografiya.org.apk --clobber
@@ -54,5 +54,5 @@ jobs:
         run: |
           TAG="build-${{ github.run_number }}"
           gh release create "$TAG" cografiya.org.apk --repo hasanzardab/cografiya-content \
-            --title "Versiya ${{ github.run_number }}" --notes "$(git log -1 --pretty=%s)" --latest \
+            --title "Versiya ${{ github.run_number }}" --notes "Təkmilləşdirmələr aparıldı" --latest \
             || gh release upload "$TAG" cografiya.org.apk --repo hasanzardab/cografiya-content --clobber
