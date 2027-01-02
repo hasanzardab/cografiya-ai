@@ -172,7 +172,7 @@
    "section": "Litosfer",
    "category": "litosfer",
    "grade": "7-ci sinif",
-   "readMin": 3,
+   "readMin": 6,
    "summary": "Süxurlar mənşəyinə görə maqmatik, çökmə və metamorfik qruplara bölünür.",
    "blocks": [
     {
@@ -203,6 +203,84 @@
     {
      "type": "p",
      "text": "Süxurlar **minerallardan** ibarətdir. Süxur layları üst-üstə yatdıqda **alt laylar adətən daha qədimdir**."
+    },
+    {
+     "type": "h",
+     "text": "Maqmatik süxurlar"
+    },
+    {
+     "type": "p",
+     "text": "Yer qabığında ən çox yayılan süxurlardır."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Növ",
+      "Necə yaranır",
+      "Xüsusiyyət",
+      "Nümunələr"
+     ],
+     "rows": [
+      [
+       "İntruziv (daxili)",
+       "Maqma dərinlikdə yavaş soyuyub kristallaşır",
+       "Bərk, məsaməsiz",
+       "Qranit, qabbro"
+      ],
+      [
+       "Effuziv (püskürmə)",
+       "Maqma Yer səthində soyuyur",
+       "Məsaməli, nisbətən az sıx",
+       "Bazalt, pemza, vulkan tufu"
+      ]
+     ],
+     "caption": "Maqmatik süxurların növləri"
+    },
+    {
+     "type": "h",
+     "text": "Çökmə süxurlar"
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Qırıntı:** aşınmış süxur hissəcikləri külək, çay, dalğa və buzlaqlarla daşınıb toplanır (qum, qumdaşı, gil, çınqıl, çaydaşı).",
+      "**Kimyəvi:** suda həll olmuş maddələrin çökməsindən yaranır (xörək duzu, kalium duzu, fosforit, dolomit, gips).",
+      "**Üzvi:** bitki və heyvan qalıqlarından yaranır (neft, təbii qaz, daş və qonur kömür, torf, yanar şist, təbaşir, əhəngdaşı)."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Metamorfik süxurlar"
+    },
+    {
+     "type": "p",
+     "text": "Maqmatik və çökmə süxurlar **yüksək təzyiq və temperatur** altında dəyişərək metamorfik süxura çevrilir."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "İlkin süxur",
+      "Metamorfik süxur"
+     ],
+     "rows": [
+      [
+       "Əhəngdaşı",
+       "Mərmər"
+      ],
+      [
+       "Gil",
+       "Gilli şist"
+      ],
+      [
+       "Qumdaşı",
+       "Kvarsit"
+      ],
+      [
+       "Qranit",
+       "Qneys"
+      ]
+     ],
+     "caption": "Süxurların çevrilməsi"
     }
    ]
   },
@@ -3476,6 +3554,324 @@
    "readMin": 15,
    "summary": "Yerin Günəş və öz oxu ətrafında hərəkəti",
    "image": "https://img.cografiya.org/articles/yerin_orbitdeki_hereketi.jpg"
+  },
+  {
+   "id": "tektonik-herekatler-vulkanlar-zelzeleler",
+   "group": "litosfer",
+   "title": "Tektonik hərəkətlər. Vulkanlar, zəlzələlər və qeyzerlər",
+   "section": "Litosfer",
+   "category": "litosfer",
+   "readMin": 9,
+   "summary": "Yer qabığının hərəkətləri qırılma və qırışıqlıqlar, vulkanizm, zəlzələ və qeyzerlərlə bağlıdır.",
+   "blocks": [
+    {
+     "type": "term",
+     "term": "Tektonik hərəkətlər",
+     "definition": "Yer qabığının üfüqi və şaquli istiqamətdə yerdəyişməsi."
+    },
+    {
+     "type": "p",
+     "text": "Qədim tektonik proseslər **paleotektonik**, Neogen və Antropogen dövrlərindəki hərəkətlər isə **neotektonik** adlanır. Daxili qüvvələrin yaratdığı relyef formalarına **morfostruktur** deyilir."
+    },
+    {
+     "type": "h",
+     "text": "Qırılmalar"
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Horst:** faylar boyu yuxarı qalxmış sahə.",
+      "**Qraben:** faylar boyu aşağı çökmüş sahə.",
+      "**Fay:** süxurların bir tərəfinin şaquli qalxması və ya çökməsi; pillə şəkillisi **pilləli fay** adlanır."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Qırışıqlıqlar"
+    },
+    {
+     "type": "p",
+     "text": "Laylar qırılmadan əyilir. Yuxarı qabarmış hissə **antiklinal**, aşağı bükülmüş hissə **sinklinal** adlanır."
+    },
+    {
+     "type": "h",
+     "text": "Vulkanizm"
+    },
+    {
+     "type": "p",
+     "text": "Maqmanın çatlarla Yer səthinə doğru hərəkəti **vulkanizm (maqmatizm)** adlanır. **Effuziv** vulkanizmdə maqma səthə çıxır, **intruziv** vulkanizmdə yer qabığında soyuyur."
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Boğaz:** maqmanın səthə qalxdığı kanal.",
+      "**Krater:** konusun təpəsindəki qıfvari çökəklik.",
+      "**Lava:** səthə çıxan maqma.",
+      "Qatı lava dik yamaclı **stratovulkan**, duru lava az meyilli **qalxanvari vulkan** yaradır."
+     ]
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Vulkanlar",
+      "Nümunələr"
+     ],
+     "rows": [
+      [
+       "Fəaliyyətdə olan",
+       "Orisaba, Fudziyama, Kotopaxi, Hekla, Etna, Vezuvi, Kilimancaro, Krakatau, Lyulyaylyako (6723 m)"
+      ],
+      [
+       "Sönmüş",
+       "Qızılboğaz, Böyük İşıqlı, Böyük Ağrıdağ, Elbrus (5642 m), Kazbek (5033 m), Çimboraso (6310 m), Savalan, Dəmavənd (5604 m)"
+      ]
+     ],
+     "caption": "Fəaliyyətinə görə vulkanlar"
+    },
+    {
+     "type": "h",
+     "text": "Zəlzələlər"
+    },
+    {
+     "type": "p",
+     "text": "Yer qabığındakı ani titrəyişlər **zəlzələ**dir. O, vulkanik və ya tektonik mənşəli olur və əsasən litosfer tavalarının sərhədlərində baş verir."
+    },
+    {
+     "type": "term",
+     "term": "Hiposentr",
+     "definition": "Yer qabığında və ya üst mantiyada yerləşən zəlzələ ocağı."
+    },
+    {
+     "type": "term",
+     "term": "Episentr",
+     "definition": "Hiposentrin Yer səthindəki proyeksiyası; dağıntı burada ən güclü olur."
+    },
+    {
+     "type": "term",
+     "term": "İzoseyslər",
+     "definition": "Təkan gücü eyni olan nöqtələri birləşdirən xətlər."
+    },
+    {
+     "type": "p",
+     "text": "Zəlzələ **seysmoqraf** ilə qeydə alınır. Ən çox Alp-Himalay qurşağında, Sakit okean sahillərində və orta okean silsilələrində baş verir. Yaponiya, Çin, İran, Türkiyə, İndoneziya, Haiti, Tacikistan və Azərbaycan seysmik fəaldır."
+    },
+    {
+     "type": "h",
+     "text": "Qeyzerlər və isti bulaqlar"
+    },
+    {
+     "type": "p",
+     "text": "**Qeyzer** qaynar su və buxarı fasilələrlə fontan kimi püskürən mənbədir; adı İslandiyadakı Geysir bulağından gəlir. Ən böyük qeyzer ABŞ-ın Yelloustoun milli parkındadır."
+    },
+    {
+     "type": "p",
+     "text": "Qeyzerlər İslandiya, İtaliya, Yeni Zelandiya, Kamçatka və Kuril adaları, Yaponiya, ABŞ və Mərkəzi Amerikada çoxdur. İsti su qızdırmada və **geotermal elektrik stansiyalarında** istifadə olunur."
+    },
+    {
+     "type": "p",
+     "text": "Temperaturu **37°C-dən yüksək** olan bulaqlar **termal bulaqlar**dır (məsələn, Kəlbəcərdə İstisu)."
+    }
+   ]
+  },
+  {
+   "id": "yerin-emele-gelmesi-geoloji-eralar",
+   "group": "litosfer",
+   "title": "Yerin əmələ gəlməsi. Geoloji eralar və dövrlər",
+   "section": "Yer qabığının inkişaf tarixi",
+   "category": "litosfer",
+   "readMin": 8,
+   "summary": "Yerin inkişafı planetar və geoloji mərhələlərə, geoloji tarix isə eon, era və dövrlərə bölünür.",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Planetar mərhələ"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Yer planet kimi formalaşdı, ağır elementlər nüvədə, yüngüllər üst qatlarda toplandı.",
+      "Radioaktiv parçalanma mantiyanı əritdi, güclü lava püskürmələri baş verdi (**Ay erası**).",
+      "Lava soyuyub **ilkin yer qabığını**, ayrılan qaz və buxar **ilkin atmosferi** yaratdı.",
+      "Uzun sürən yağışlar ilk Dünya okeanı **Pantalassanı** əmələ gətirdi; bununla planetar mərhələ bitdi."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Geoloji mərhələ"
+    },
+    {
+     "type": "p",
+     "text": "İlk okeandan bu günə qədərki **4–4,5 mlrd il**i əhatə edir."
+    },
+    {
+     "type": "term",
+     "term": "Nisbi yaş",
+     "definition": "Layların yatım ardıcıllığına və bitki-heyvan qalıqlarına görə müəyyən edilən yaş."
+    },
+    {
+     "type": "term",
+     "term": "Mütləq yaş",
+     "definition": "Radioaktiv elementlərin (uran, torium, radium) parçalanmasına görə hesablanan, süxurun yaranmasından keçən vaxt."
+    },
+    {
+     "type": "p",
+     "text": "Daşlaşmış qalıqları **paleontologiya** öyrənir. Geoloji tarix **Kriptozoy** (gizli həyat) və **Fanerozoy** (aşkar həyat) eonlarına bölünür."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Era",
+      "Dövrlər",
+      "Mühüm hadisələr",
+      "Faydalı qazıntılar"
+     ],
+     "rows": [
+      [
+       "Arxey (2000 mln ildən artıq)",
+       "AR",
+       "Qədim qırışıqlıq, güclü vulkanizm, bakteriyalar və ibtidai təkhüceyrəlilər",
+       "Dəmir və polimetal filizləri, qranit"
+      ],
+      [
+       "Proterozoy (2000 mln ilə yaxın)",
+       "PR",
+       "Qırışıqlığın davamı, yosunlar, ilk onurğasızlar",
+       "Dəmir filizi, mis, boksit, qrafit"
+      ],
+      [
+       "Paleozoy (345 mln il)",
+       "Kembri, Ordovik, Silur, Devon, Daş kömür, Perm",
+       "Pangeyanın parçalanması; ilk balıqlar və quru bitkiləri, suda-quruda yaşayanlar, iynəyarpaqlılar, ayıdöşəyilər",
+       "Boksit, daş duz, daş kömür, neft, gips, fosforit, apatit, civə, dəmir, manqan, polimetal"
+      ],
+      [
+       "Mezozoy (170 mln il)",
+       "Trias, Yura, Təbaşir",
+       "Müasir materik və okeanların yaranması; məməlilər, quşlar, örtülütoxumlular; dinozavrların yox olması",
+       "Neft, qaz, yanar şist, təbaşir, daş kömür, fosforit, daş duz, qızıl, qalay, gümüş, qurğuşun"
+      ],
+      [
+       "Kaynozoy (65 mln il)",
+       "Paleogen, Neogen, Antropogen",
+       "Cavan dağlar, Tetisin parçalanması, dördüncü dövr buzlaşması, müasir relyef, insanın yaranması",
+       "Qızıl, platin və almaz səpintiləri, boksit, fosforit, kəhrəba, qonur kömür, neft, qaz"
+      ]
+     ],
+     "caption": "Geoxronoloji cədvəl"
+    }
+   ]
+  },
+  {
+   "id": "qedim-quru-ve-su-saheleri",
+   "group": "litosfer",
+   "title": "Qədim quru və su sahələri",
+   "section": "Yer qabığının inkişaf tarixi",
+   "category": "litosfer",
+   "readMin": 4,
+   "summary": "Pangeya Lavrasiya və Qondvanaya, sonra müasir materiklərə parçalanmışdır.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Materiklərin üfüqi hərəkəti fikrini **1912-ci ildə Alfred Vegener** irəli sürmüşdür. XX əsrin 60-cı illərindəki tədqiqatlar onu təsdiqlədi: litosfer tavaları astenosfer üzərində hərəkət edir."
+    },
+    {
+     "type": "term",
+     "term": "Pangeya",
+     "definition": "200–250 mln il əvvəl mövcud olmuş, Pantalassa okeanı ilə əhatələnmiş vahid materik."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Vaxt",
+      "Vəziyyət"
+     ],
+     "rows": [
+      [
+       "250 mln il əvvəl",
+       "Vahid Pangeya"
+      ],
+      [
+       "200 mln il əvvəl",
+       "Şimalda Lavrasiya, cənubda Qondvana, arada Tetis okeanı"
+      ],
+      [
+       "135 mln il əvvəl",
+       "Müasir materik və okeanlar formalaşmağa başlayır"
+      ],
+      [
+       "65 mln il əvvəl",
+       "Materiklər bir-birindən daha da aralanır"
+      ]
+     ],
+     "caption": "Materiklərin parçalanması"
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Lavrasiya:** Avrasiya və Şimali Amerikaya bölündü.",
+      "**Qondvana:** Cənubi Amerika, Afrika, Avstraliya və Antarktidaya bölündü.",
+      "Hindistan və Ərəbistan şimala hərəkət edib Avrasiyaya birləşdi, Tetis okeanı kiçildi.",
+      "Aralıq, Qara, Xəzər dənizləri və Aral gölü Tetisin qalıqları sayılır."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "litosfer-tavalari",
+   "group": "litosfer",
+   "title": "Litosfer tavaları",
+   "section": "Yer qabığının inkişaf tarixi",
+   "category": "litosfer",
+   "readMin": 5,
+   "summary": "Litosfer tavaları bir-birindən uzaqlaşır və ya toqquşur; sərhədlərdə seysmik qurşaqlar yaranır.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "**Endogen proseslər** nəticəsində litosfer dərin çatlarla tavalara bölünmüşdür. Tavaların uzaqlaşdığı sərhədlər **divergent**, toqquşduğu sərhədlər **konvergent** adlanır."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Tavalar",
+      "Xüsusiyyət"
+     ],
+     "rows": [
+      [
+       "Sakit okean",
+       "Böyük tava, yalnız okean tipli qabıq"
+      ],
+      [
+       "Afrika, Avrasiya, Şimali Amerika, Cənubi Amerika, Hind-Avstraliya, Antarktida",
+       "Böyük tavalar, həm materik, həm okean qabığı"
+      ],
+      [
+       "Ərəbistan, Filippin, Kokos, Karib, Naska",
+       "Kiçik tavalar"
+      ]
+     ],
+     "caption": "Litosfer tavaları"
+    },
+    {
+     "type": "h",
+     "text": "Sərhəd tipləri"
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Okean–okean uzaqlaşması:** çatlar, vulkanizm, orta okean silsilələri və rift dərələri.",
+      "**Okean–materik toqquşması (subduksiya):** dərin okean novları, adalar qövsü, dağ sistemləri (And dağları).",
+      "**Materik–materik toqquşması:** iri dağ sistemləri (Alp-Himalay qurşağı)."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Okean çökəklikləri çox vaxt adalar qövsünə paralel olur: Aleut, Kuril-Kamçatka və Marian. Tavaların hərəkəti nəticəsində Sakit okeanın sahəsi kiçilir."
+    },
+    {
+     "type": "p",
+     "text": "Əsas seysmik qurşaqlar: Alp-Himalay, Kordilyer-And, Sakit okeanın Asiya sahilləri və orta okean silsilələri."
+    }
+   ]
   }
  ]
 }
