@@ -105,7 +105,8 @@
      ],
      "caption": "Saat qurşaqlarının xülasəsi"
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/World_Time_Zones_Map.png?width=960"
   },
   {
    "id": "miqyas",
@@ -163,7 +164,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Topographic_map_example.png?width=960"
   },
   {
    "id": "suxurlar",
@@ -282,7 +284,8 @@
      ],
      "caption": "Süxurların çevrilməsi"
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rockcycle.jpg?width=960"
   },
   {
    "id": "avropanin-cografi-movqeyi-ve-sahil-xetleri",
@@ -381,7 +384,8 @@
      "type": "p",
      "text": "Təbiətinin ümumi xüsusiyyətlərinə görə bu qitə Qərbi və Şərqi Avropaya bölünür. Qərbi Avropada Şimali, Orta və Cənubi Avropa regionları ayrılır. Bu regionların hər birinin qısa səciyyəsi ilə tanış olacağıq."
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/avropa/avropa-cografi-movqe-xerite.jpg"
   },
   {
    "id": "simali-avropa",
@@ -456,7 +460,8 @@
      "type": "p",
      "text": "Şimali Avropa ölkələrinin ərazisi təsərrüfatın inkişafı üçün lazım olan bir çox faydalı qazıntılarla (dəmir filizi, mis, neft, uran və s.) zəngindir. Çayların hidroenerji ehtiyatları, zəngin meşələr, dəniz və okeanların balıq və quş sərvətləri də mühüm əhəmiyyətə malikdir."
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/avropa/simali-avropa-fiordlar-foto.jpg"
   },
   {
    "id": "orta-avropa",
@@ -545,7 +550,8 @@
      "type": "p",
      "text": "Almaniya Qərbi Avropada mərkəzi mövqe tutur. İqtisadi cəhətdən inkişaf etmiş ölkədir. Paytaxtı Berlin şəhəridir."
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/avropa/orta-avropa-xerite.jpg"
   },
   {
    "id": "cenubi-avropa",
@@ -614,7 +620,8 @@
      "type": "p",
      "text": "Pireney yarımadasında İspaniya və Portuqaliya dövlətləri, feodal xüsusiyyətlərini saxlamış kiçik Andorra knyazlığı yerləşir. Siyasi xəritədə uzunboğaz çəkməni xatırladan Apennin yarımadasında isə qədim İtaliya dövləti yerləşir. Burada da mikrodövlətlər — San-Marino və Roma şəhərinin bir məhəlləsini tutan Vatikan vardır. Balkan yarımadasında Yunanıstanla Bosniya və Herseqovina, Makedoniya, Serbiya, Çernoqoriya, Sloveniya, Xorvatiya, Albaniya və Bolqarıstan dövlətləri yerləşir. Asiyada yerləşən Türkiyə dövlətinin bir hissəsi bu yarımadadadır."
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/avropa/cenubi-avropa-yarimadalar-xerite.jpg"
   },
   {
    "id": "serqi-avropa",
@@ -755,7 +762,8 @@
      "type": "p",
      "text": "Ukrayna Respublikası əlverişli coğrafi mövqeyi ilə diqqəti cəlb edir. Qara dəniz, Dunay və Dnepr çayları ona dünyanın bir sıra ölkələri ilə əlaqə saxlamağa imkan verir. Ukrayna ərazisindən Qafqaza, Rusiyaya və Qərbi Avropaya mühüm avtomobil və dəmir yol xətləri, boru kəmərləri keçir. Zəngin təbii ehtiyatları, əlverişli torpaq-iqlim şəraiti təsərrüfatın inkişafı üçün geniş imkanlar yaratmışdır."
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/avropa/serqi-avropa-platformasi-xerite.jpg"
   },
   {
    "id": "avrasiya-sahil-xetleri-okean-ve-denizler",
@@ -834,7 +842,8 @@
      "type": "p",
      "text": "Sakit və Hind okeanları güclü tropik qasırğa və tayfunların yarandığı ərazilərdir. Güclü tayfunlar sahil zonası əhalisinə və təsərrüfatına böyük ziyan vurur."
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/avrasiya/avrasiya-sahil-xetti-xerite.jpg"
   },
   {
    "id": "avrasiya-materikinin-tedqiqi",
@@ -917,7 +926,8 @@
      "alt": "Hacı Zeynalabdin Şirvani",
      "caption": "Hacı Zeynalabdin Şirvani"
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/avrasiya/marko-polo-marsrutu-xerite.jpg"
   },
   {
    "id": "avrasiyanin-geoloji-qurulushu",
@@ -1014,7 +1024,8 @@
      "type": "p",
      "text": "Qədim buzlaşmalar Alp, Qafqaz, Tyanşan, Pamir, Himalay və başqa dağ sistemlərində də baş vermişdir."
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/avrasiya/pangeya-lavrasya-hondvana-sxem.jpg"
   },
   {
    "id": "avrasiyanin-relyefi-ve-faydali-qazintilari",
@@ -1127,7 +1138,8 @@
      "type": "p",
      "text": "Avrasya materiki bir sıra nadir və qiymətli əlvan metallarla da zəngindir. Burada xüsusi sink-qalay-volfram qurşağı ayrılır. Bu materialların zəngin olduğu Cənub-Şərqi Asiyada Böyük Çin düzənliyindən, Hind-Çin yarımadasından Zond adalarına qədər uzanan ərazi «qalay-volfram» qurşağına daxildir. Materikdə, həmçinin almaz, qızıl, mis, boksit, manqan və s. metalların zəngin yataqları mövcuddur."
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/avrasiya/avrasiya-fiziki-xerite.jpg"
   },
   {
    "id": "avrasiyanin-iqlimi",
@@ -1248,7 +1260,8 @@
      "alt": "Avrasiyada illik yağıntıların paylanması xəritəsi",
      "caption": "İllik yağıntıların paylanması"
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/avrasiya/avrasiya-musson-kulekleri-sxem.jpg"
   },
   {
    "id": "avropa-ve-asiyanin-iqlimi",
@@ -1381,7 +1394,8 @@
      ],
      "caption": "Avropanın və Asiyanın iqlim xüsusiyyətləri"
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/World_K%C3%B6ppen_Map.png?width=960"
   },
   {
    "id": "avrasiyanin-iqlim-qurshaqlari-ve-iqlim-tipleri",
@@ -1468,7 +1482,8 @@
      "alt": "Şəkil 50. Avrasiyanın iqlim qrafikləri: Naryan-Mar, Moskva, Yakutsk, Tokio, Kazalinsk, Tehran, Bağdad, Ər-Riyad, Kalkutta, Banqkok, Mədrəs, Medan",
      "caption": "Şəkil 50. Avrasiyanın iqlim qrafikləri"
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/avrasiya/sekil-49-iqlim-qurshaqlari-ve-sahleri-xerite.jpg"
   },
   {
    "id": "avrasiyanin-daxili-sulari",
@@ -1665,7 +1680,8 @@
      "type": "p",
      "text": "Daxili suların böyük təsərrüfat əhəmiyyəti vardır. Bununla bərabər, materikin, xüsusilə Avropanın çay və gölləri həddindən artıq çirklənmişdir. Bu, insanın təsərrüfat fəaliyyəti, xüsusilə sənayenin inkişafı ilə əlaqədardır. Daxili su hövzələrinin mühafizəsi çox mühüm problem kimi insanların qarşısında durur."
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/avrasiya/sekil-51-cay-hovzeleri-xerite.jpg"
   },
   {
    "id": "avrasiyanin-tebii-zonalari",
@@ -1820,7 +1836,8 @@
      "type": "p",
      "text": "Avropanın təbiətini olduğu kimi qoruyub saxlamaq yalnız qoruq və milli parklarda mümkün olmuşdur."
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/avrasiya/sekil-54-tebii-zonalar-xerite.jpg"
   },
   {
    "id": "etnos-ve-etnogenez",
@@ -2045,7 +2062,8 @@
      "type": "p",
      "text": "Azərbaycan Respublikası hökuməti insan haqları və milli azlıqların müdafiəsi ilə bağlı 50-dən çox beynəlxalq konvensiyaya qoşulmuşdur. Ölkə prezidenti tərəfindən 1992-ci ildə “Azərbaycan Respublikasında yaşayan milli azlıq, azsaylı xalq və etnik qrupların hüquq və azadlıqlarının qorunması, dil və mədəniyyətlərinin inkişafı üçün dövlət yardımı haqqında” fərman imzalanmışdır. Bundan başqa, konstitusiyada milli siyasətin əsas müddəalarından biri kimi etnik mənsubiyyətindən və dinindən asılı olmayaraq bütün vətəndaşların bərabərliyinin təmin edildiyi qeyd olunmuşdur."
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_the_World_8000px.jpg?width=960"
   },
   {
    "id": "ufuqun-cehetleri-azimut",
@@ -2150,7 +2168,8 @@
      "type": "p",
      "text": "**Nümunə.** Turistlər A məntəqəsindən B məntəqəsinə 90° azimutla 5 km getdilər. Geri qayıtmaq üçün 90° + 180° = **270°** azimutla, yəni qərb istiqamətində getməlidirlər."
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Reinel_compass_rose.svg?width=960"
   },
   {
    "id": "relyefin-tesviri-horizontallar",
@@ -2229,7 +2248,8 @@
      "type": "p",
      "text": "**Profil** Yer səthinin müəyyən hissəsinin şaquli kəsiyinin təsviridir. Ondan relyef formalarının öyrənilməsində, yamacların meylliyinin və torpaq qatlarının yatım formalarının təyinində istifadə olunur. Profil qurmaq üçün xəritədə A–B xətti çəkilir, onun horizontallarla kəsişdiyi nöqtələrin hündürlükləri şaquli şkalada qeyd olunur və nöqtələr hamar xətlə birləşdirilir."
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Topographic_map_example.png?width=960"
   },
   {
    "id": "plan-ve-planaalma",
@@ -2286,7 +2306,8 @@
      "type": "p",
      "text": "Tərtib məqsədinə görə **topoqrafik plan** xüsusilə seçilir. Topoqrafik plan 1:2000 və daha böyük miqyaslarda hazırlanır. Kiçik ərazilər təsvir olunduğu üçün plan mükəmməl dəqiqliklə verilir. Ondan mühəndis qurğularının və texniki layihələrin hazırlanmasında və tikintisində, faydalı qazıntıların çıxarılmasında, şəhər təsərrüfatı işlərində istifadə olunur."
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Topographic_map_example.png?width=960"
   },
   {
    "id": "derece-toru-cografi-koordinatlar",
@@ -2425,7 +2446,8 @@
      "type": "p",
      "text": "**Nümunə 2.** Bakıdan 0° azimutda (şimal) 7770 km məsafədə yerləşən A məntəqəsinin koordinatları: 1° meridian qövsü 111 km olduğundan 7770 : 111 = 70°. Bakı 40° şm.e.-dədir, 40° + 70° = 110° alınır. Enlik 90°-dən böyük ola bilməz, deməli yol qütbdən keçir: 110° − 90° = 20° qütbdən sonrakı məsafədir, enlik 90° − 20° = **70° şm.e.** Qütbdən keçdiyi üçün uzunluq əks tərəfə keçir: 180° − 50° = **130° q.u.** Cavab: A məntəqəsi 70° şm.e., 130° q.u.-da yerləşir."
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Latitude_and_longitude_graticule_on_a_sphere.svg?width=960"
   },
   {
    "id": "cografiya-xeritelerinin-tesnifati",
@@ -2513,7 +2535,8 @@
      "type": "p",
      "text": "Müxtəlif məzmunlu xəritələrin toplusu **atlas** adlanır. Üzərində coğrafi obyektlərin təsvir edilmədiyi rəngsiz xəritələr isə **kontur xəritələr** adlanır."
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Physical_Map_of_Europe.jpg?width=960"
   },
   {
    "id": "kartoqrafik-tesvir-usullari",
@@ -2618,7 +2641,8 @@
      "type": "p",
      "text": "Ərazinin öyrənilməsində xəritələrlə yanaşı **xəritə-sxemlərdən** də istifadə edilir. Xəritə-sxem sadələşdirilmiş və ümumiləşdirilmiş, şərti işarəli coğrafi tasvirdir; onda coğrafi məlumatların aydın və anlaşıqlı üsulla göstərilməsinə çalışılır."
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/World_K%C3%B6ppen_Map.png?width=960"
   },
   {
    "id": "kartoqrafik-proyeksiyalar",
@@ -2726,7 +2750,8 @@
      "type": "p",
      "text": "**Həlli.** İki məntəqə eyni meridian üzərindədir: 40° + 20° = 60° fərq. Həqiqi məsafə 60 · 111 = 6660 km. Miqyasa görə xəritədə məsafə 50 sm · 100 km = 5000 km (1 sm = 100 km). Məsafə təhrifi: 6660 − 5000 = **1660 km**."
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mercator_projection_SW.jpg?width=960"
   },
   {
    "id": "kartoqrafik-tedqiqat-usullari",
@@ -2801,7 +2826,8 @@
      "type": "p",
      "text": "Müasir texnologiyalar coğrafi məlumatların sürətlə alınmasına, işlənilməsinə və proqnozlaşdırılmasına imkan verir. Bu sahədə **Coğrafi İnformasiyalar Sistemi (CİS)** böyük əhəmiyyətə malikdir. CİS vasitəsilə kompüterdə xüsusi proqrama və statistik materiallara əsasən kompleks rəqəmsal xəritələr tərtib edilir. İnsanlar obyekt, hadisə və prosesləri öyrənmək, onları daha aydın təsvir etmək və ya nümayiş etdirmək üçün modellər yaradır; coğrafiyada müxtəlif modellərdən istifadə olunur, məsələn üçölçülü xəritə — sahənin üçölçülü təsvirini verir."
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Physical_Map_of_Europe.jpg?width=960"
   },
   {
    "id": "insan-inkisafi-indeksi",
@@ -2918,7 +2944,8 @@
      ],
      "caption": "İnsan İnkişafı İndeksi, 2022"
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/articles/iii.jpg"
   },
   {
    "id": "kartoqrafik-tesvirlerin-elementleri-miqyas",
@@ -3090,7 +3117,8 @@
       "**X.s.** – xəritədəki sahə, ölçü vahidi: sm²"
      ]
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Topographic_map_example.png?width=960"
   },
   {
    "id": "qlobus-yerin-kicildilmis-modeli",
@@ -3159,7 +3187,8 @@
      "type": "p",
      "text": "Qlobusda eyni anda Yerin yarısı görünür, meridianlar və paralellər hər yerdə bir-birinə perpendikulyar çəkilir. Üzərində fiziki və siyasi xəritə təsvir olunur."
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/articles/qlobus.jpg"
   },
   {
    "id": "cografiya-elminin-inkisaf-merheleleri",
@@ -3251,7 +3280,8 @@
      "type": "p",
      "text": "Azərbaycan ərazisinin öyrənilməsi tarixi qədim dövrlərə gedib çıxır. Antik dövr alimlərindən Herodotun, Plutarxın, Ptolemeyin, xüsusilə Strabonun əsərlərində Azərbaycan haqqında geniş məlumat verilmişdir. XI–XII əsrlərdə böyük **Nizami** öz poemalarında təbiət hadisələrinə, o cümlədən 1139-cu il Gəncə zəlzələsinə aid məlumatlar vermişdir. XIV–XV əsrlərdə **Əbdül Rəşid Bakuvinin**, XVIII əsrdə səyyah və coğrafiyaşünas **Hacı Zeynalabdin Şirvaninin**, sonrakı dövrlərdə isə **Abbasqulu ağa Bakıxanovun**, **İsmayıl bəy Qutqaşınlının**, **Həsən bəy Zərdabinin**, **Qafur Rəşad Mirzəzadənin** və **Məhəmmədhəsən Baharlının** xidmətləri xüsusi qeyd edilməlidir."
     }
-   ]
+   ],
+   "image": "https://img.cografiya.org/articles/qedim-xeriteler.jpg"
   },
   {
    "id": "kainat-gunes-sistemi",
@@ -3361,7 +3391,8 @@
    "grade": "6",
    "readMin": 4,
    "summary": "Kainat, qalaktikalar, Günəş, planetlər, peyklər və kiçik səma cisimləri haqqında sadə və yenilənmiş məlumat.",
-   "group": "kainat"
+   "group": "kainat",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Solar_system.svg?width=960"
   },
   {
    "id": "cografiya-elminin-saheleri",
@@ -3376,7 +3407,8 @@
    "group": "cografi-bilikler",
    "readMin": 8,
    "summary": "Coğrafiya elminin sahələri",
-   "section": "Tədqiqat metodları"
+   "section": "Tədqiqat metodları",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_the_World_8000px.jpg?width=960"
   },
   {
    "id": "movzu1",
@@ -3671,7 +3703,8 @@
      "type": "p",
      "text": "Temperaturu **37°C-dən yüksək** olan bulaqlar **termal bulaqlar**dır (məsələn, Kəlbəcərdə İstisu)."
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Strokkur%2C_%C3%81rea_geot%C3%A9rmica_de_Geysir%2C_Su%C3%B0urland%2C_Islandia%2C_2014-08-16%2C_DD_090.JPG?width=960"
   },
   {
    "id": "yerin-emele-gelmesi-geoloji-eralar",
@@ -3759,7 +3792,8 @@
      ],
      "caption": "Geoxronoloji cədvəl"
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Geological_time_spiral.png?width=960"
   },
   {
    "id": "qedim-quru-ve-su-saheleri",
@@ -3814,7 +3848,8 @@
       "Aralıq, Qara, Xəzər dənizləri və Aral gölü Tetisin qalıqları sayılır."
      ]
     }
-   ]
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pangaea_continents.svg?width=960"
   },
   {
    "id": "litosfer-tavalari",
@@ -3871,7 +3906,393 @@
      "type": "p",
      "text": "Əsas seysmik qurşaqlar: Alp-Himalay, Kordilyer-And, Sakit okeanın Asiya sahilləri və orta okean silsilələri."
     }
-   ]
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Plates_tect2_en.svg/960px-Plates_tect2_en.svg.png"
+  },
+  {
+   "id": "dagemelegelme-merheleleri",
+   "group": "litosfer",
+   "title": "Dağəmələgəlmə mərhələləri",
+   "section": "Yer qabığının inkişaf tarixi",
+   "category": "litosfer",
+   "readMin": 5,
+   "summary": "Yerin geoloji tarixində beş əsas qırışıqlıq mərhələsi ayrılır.",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "Mərhələ",
+      "Vaxt",
+      "Dağlar və yaylalar"
+     ],
+     "rows": [
+      [
+       "Baykal",
+       "Arxey – Ordovik",
+       "Baykalətrafı dağlar; digərləri hamarlanıb platformaların bünövrəsinə çevrilib"
+      ],
+      [
+       "Kaledon",
+       "Silur, Devon",
+       "Tyan-Şan, Altay, Sayan və Appalaçın şimalı, Skandinaviya (Qalxepiggen, 2469 m), Kap, Əjdaha, Kalaxari, Braziliya və Ərəbistan yaylaları"
+      ],
+      [
+       "Hersin",
+       "Daş kömür, Perm",
+       "Tyan-Şanın cənubu (Qələbə piki, 7439 m), Altay, Sayan, Appalaçın cənubu (Mitçell, 2037 m), Ural, Böyük və Kiçik Xinqan, Böyük Suayrıcı (Kostyuşko, 2228 m)"
+      ],
+      [
+       "Mezozoy (Kimmeri)",
+       "Trias, Yura, Təbaşir",
+       "Kordilyer (Denali, 6190 m), Qayalı, Kaskad, Böyük Hövzə, Meksika yaylası, Syerra-Madre, Kolorado və Kolumbiya platoları, Kunlun, Tibet, Verxoyansk, Çerski, Sixote-Alin"
+      ],
+      [
+       "Alp (Kaynozoy)",
+       "Paleogen, Neogen, Antropogen",
+       "And (Akonkaqua, 6960 m), Sahil dağları, Pireney, Apennin, Balkan, Alp (Monblan, 4807 m), Karpat, Sudet, Pont, Tavr, Anadolu (Ağrıdağ, 5165 m), Qafqaz (Elbrus, 5642 m), Qarabağ vulkanik yaylası, Elburs (Dəmavənd, 5610 m), Zaqros, Kopetdağ, İran yaylası, Hindiquş, Himalay (Comolunqma, 8848 m), Qaraqorum (Çoqori, 8611 m), Pamir (Konqur, 7719 m; İ. Somoni, 7495 m), Atlas (Tubkal, 4165 m), Kilimancaro (5895 m), orta okean silsilələri"
+      ]
+     ],
+     "caption": "Dağəmələgəlmə mərhələləri"
+    },
+    {
+     "type": "p",
+     "text": "Tyan-Şan, Altay və Sayan Kaynozoyda yenidən qalxmışdır. Belə dağlar **cavanlaşmış (yenidən fəallaşan) dağlar** adlanır."
+    }
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Everest_North_Face.jpg?width=960"
+  },
+  {
+   "id": "faydali-qazintilar",
+   "group": "litosfer",
+   "title": "Faydalı qazıntılar",
+   "section": "Yer qabığının inkişaf tarixi",
+   "category": "litosfer",
+   "readMin": 5,
+   "summary": "Faydalı qazıntılar filiz, qeyri-filiz və yanar qruplara bölünür.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "İnsanın istifadə etdiyi yeraltı sərvətlər **faydalı qazıntılar (mineral ehtiyatlar)** adlanır. Onlar **tükənən** sərvətlərdir."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Qrup",
+      "Alt qrup",
+      "Nümunələr"
+     ],
+     "rows": [
+      [
+       "Filiz",
+       "Qara metal",
+       "Dəmir, manqan, xrom"
+      ],
+      [
+       "Filiz",
+       "Əlvan metal",
+       "Alüminium, mis, qalay"
+      ],
+      [
+       "Qeyri-filiz",
+       "Kimya xammalı",
+       "Kükürd, apatit, fosforit, kalium duzu"
+      ],
+      [
+       "Qeyri-filiz",
+       "Tikinti materialları",
+       "Əhəngdaşı, gips, mərmər, qum, çınqıl"
+      ],
+      [
+       "Qeyri-filiz",
+       "Qiymətli daşlar",
+       "Sapfir, yaqut, zümrüd, kəhrəba"
+      ],
+      [
+       "Yanar",
+       "—",
+       "Neft, daş kömür, təbii qaz, torf, yanar şist"
+      ]
+     ],
+     "caption": "Faydalı qazıntıların təsnifatı"
+    },
+    {
+     "type": "h",
+     "text": "Yayılması"
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Filiz** (əsasən maqmatik): dağlarda və denudasion düzənliklərdə.",
+      "**Dəmir:** Ural, Skandinaviya, Braziliya, Qərbi Avstraliya, Dekan.",
+      "**Boksit:** Braziliya, Qərbi Avstraliya, Qviana.",
+      "**Mis:** And dağları, Mərkəzi Afrika. **Qalay və volfram:** Cənub-Şərqi Asiya. **Qızıl:** CAR, ABŞ.",
+      "**Apatit və fosforit:** Şimali Afrika, Florida, Şərqi Avropa, Böyük Çin düzənliyi.",
+      "**Neft və qaz** (çökmə): İran körfəzi, Qərbi Sibir, Şimal və Xəzər dənizləri, Qvineya və Meksika körfəzləri.",
+      "**Daş kömür:** Appalaç, Şərqi Avropa düzənliyi, Orta Sibir yaylası, Cənubi Afrika, Şərqi Avstraliya, Çin."
+     ]
+    }
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rockcycle.jpg?width=960"
+  },
+  {
+   "id": "geosinklinallar-ve-platformalar",
+   "group": "litosfer",
+   "title": "Geosinklinal qurşaqlar və platformalar",
+   "section": "Yer qabığının inkişaf tarixi",
+   "category": "litosfer",
+   "readMin": 5,
+   "summary": "Geosinklinallar hərəkətli qırışıqlıq qurşaqları, platformalar isə sabit qədim sahələrdir.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "**Geosinklinallar** litosfer tavalarının toqquşduğu və ayrıldığı, mütəhərrik və seysmik fəal qurşaqlardır."
+    },
+    {
+     "type": "h",
+     "text": "İnkişaf mərhələləri"
+    },
+    {
+     "type": "list",
+     "items": [
+      "**I:** yer qabığı enir, çökmə süxurlarla dolur, süxurlar qismən metamorfikləşir.",
+      "**II:** enmə davam edir, vulkanizm artır.",
+      "**III:** enmə dağəmələgəlmə ilə əvəz olunur.",
+      "**IV:** daxili proseslər zəifləyir, dağlar dağılıb düzənliyə çevrilir."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Platformalar"
+    },
+    {
+     "type": "p",
+     "text": "Litosfer tavalarının mərkəzindəki sabit sahələrdir. Aşağıda **kristallik bünövrə**, üstdə **çökmə qat** yerləşir."
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Sipər (qalxan):** çökmə qat yoxdur və ya nazikdir.",
+      "**Əyilmə:** çökmə qat qalındır.",
+      "Bünövrədə filiz, əyilmələrdə çökmə mənşəli qazıntılar (neft, qaz) üstünlük təşkil edir."
+     ]
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Platforma",
+      "Bünövrənin yaşı",
+      "Nümunələr"
+     ],
+     "rows": [
+      [
+       "Qədim",
+       "Arxey, Proterozoy",
+       "Şərqi Avropa, Afrika-Ərəbistan, Antarktida, Sibir"
+      ],
+      [
+       "Cavan",
+       "Paleozoy",
+       "Turan, Qərbi Sibir"
+      ]
+     ],
+     "caption": "Platformaların yaşı"
+    }
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Plates_tect2_en.svg?width=960"
+  },
+  {
+   "id": "qurunun-daglari",
+   "group": "litosfer",
+   "title": "Relyef və qurunun dağları",
+   "section": "Yer səthinin relyefi",
+   "category": "litosfer",
+   "readMin": 4,
+   "summary": "Relyef daxili və xarici qüvvələrin birgə təsiri ilə yaranır.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "**Relyef** yer səthinin nahamarlıqlarıdır. Onu **geomorfologiya** öyrənir. Əsasən endogen qüvvələrin yaratdığı iri formalar **morfostruktur**, ekzogen qüvvələrin yaratdığı kiçik formalar **morfoskulptur** adlanır."
+    },
+    {
+     "type": "p",
+     "text": "Quruda iki əsas forma var: **dağlar** və **düzənliklər**. Dağlar qurunun 40%-dən çoxunu tutur."
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Vulkanik:** adətən konusvari (Elbrus, Kazbek, Savalan, Etna, Vezuvi, Kamerun, Kotopaxi).",
+      "**Tektonik:** Alp-Himalay, And-Kordilyer."
+     ]
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Dağlar",
+      "Mütləq hündürlük"
+     ],
+     "rows": [
+      [
+       "Alçaq",
+       "1000 m-ə qədər"
+      ],
+      [
+       "Orta",
+       "1000–2000 m"
+      ],
+      [
+       "Yüksək",
+       "2000 m-dən yuxarı"
+      ]
+     ],
+     "caption": "Hündürlüyə görə"
+    },
+    {
+     "type": "p",
+     "text": "**Cavan dağlar** hündür və kəskin parçalanmışdır. **Qədim dağlar** xarici qüvvələrlə aşınıb alçalmışdır."
+    }
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Everest_North_Face.jpg?width=960"
+  },
+  {
+   "id": "qurunun-duzenlikleri",
+   "group": "litosfer",
+   "title": "Qurunun düzənlikləri",
+   "section": "Yer səthinin relyefi",
+   "category": "litosfer",
+   "readMin": 4,
+   "summary": "Düzənliklər mənşəyinə və hündürlüyünə görə fərqlənir.",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "**Denudasion:** süxurların aşınıb aparılması ilə yaranır (Qərbi Avstraliya, Braziliya, Dekan, Orta Sibir, Qobi, Kolorado). Aşınmadan qalan **şahid dağlar** ola bilər (Əhəqqar, Tibesti, Darfur).",
+      "**Akkumulyativ:** çökək sahələrdə süxurların toplanması ilə yaranır (Amazon, Missisipi, Qərbi Sibir, Turan, La-Plata, Böyük Çin, Kür-Araz)."
+     ]
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Düzənlik",
+      "Hündürlük"
+     ],
+     "rows": [
+      [
+       "Ovalıq",
+       "200 m-ə qədər"
+      ],
+      [
+       "Yüksəklik",
+       "200–500 m"
+      ],
+      [
+       "Yayla",
+       "500 m-dən yuxarı"
+      ]
+     ],
+     "caption": "Hündürlüyə görə"
+    },
+    {
+     "type": "p",
+     "text": "Düzənliklərdə seysmiklik adətən zəifdir. Lakin geosinklinal zonadakı Kür-Araz, Kolxida və Padan ovalıqları seysmik fəaldır."
+    }
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Elevation.jpg?width=960"
+  },
+  {
+   "id": "okean-dibinin-relyefi",
+   "group": "litosfer",
+   "title": "Okean dibinin relyefi",
+   "section": "Yer səthinin relyefi",
+   "category": "litosfer",
+   "readMin": 5,
+   "summary": "Okean dibi şelf, materik yamacı və ətəyi, okean yatağı, silsilələr və novlardan ibarətdir.",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "Hissə",
+      "Dərinlik",
+      "Xüsusiyyət"
+     ],
+     "rows": [
+      [
+       "Şelf (materik dayazlığı)",
+       "200 m-ə qədər",
+       "Hamar, az meyilli, çökmə süxurlu"
+      ],
+      [
+       "Materik yamacı",
+       "200–1500 m",
+       "Meyilli, çökmə qat nazik"
+      ],
+      [
+       "Materik ətəyi",
+       "1500–3000 m",
+       "Çökmə qat qalın; materik və okean qabığının təması"
+      ],
+      [
+       "Okean yatağı (abissal düzənliklər)",
+       "3000–6000 m və artıq",
+       "Okean dibinin əsas hissəsi, sualtı vulkanik dağlar"
+      ]
+     ],
+     "caption": "Okean dibinin hissələri"
+    },
+    {
+     "type": "p",
+     "text": "**Orta okean silsilələri** divergent sərhədlərdə uzanır, 2000–3000 m və daha çox yüksəlir; bəzən su üzərinə çıxır (İslandiya, Azor adaları). Oxu boyunca **rift dərələri** yerləşir, burada süxurlar daha cavandır."
+    },
+    {
+     "type": "p",
+     "text": "**Novlar** konvergent sərhədlərdə yaranır, eni 20–50 km, dərinliyi 6000 m-dən artıqdır: Marian (11022 m), Filippin (10265 m)."
+    }
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Elevation.jpg?width=960"
+  },
+  {
+   "id": "ekzogen-prosesler",
+   "group": "litosfer",
+   "title": "Ekzogen proseslər. Aşınma və çayların işi",
+   "section": "Yer səthinin relyefi",
+   "category": "litosfer",
+   "readMin": 5,
+   "summary": "Xarici qüvvələr süxurları parçalayır, daşıyır və toplayır.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "**Aşınma** süxurların xarici qüvvələrlə parçalanmasıdır."
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Fiziki:** quru iqlimdə, sutkalıq temperatur fərqi böyük olanda.",
+      "**Kimyəvi:** rütubətli iqlimdə.",
+      "**Üzvi:** canlıların təsiri ilə."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "**Denudasiya** süxurların parçalanıb daşınması, **akkumulyasiya** toplanmasıdır."
+    },
+    {
+     "type": "h",
+     "text": "Çayların işi"
+    },
+    {
+     "type": "p",
+     "text": "Çayın süxurları yuyub aparması **eroziya**dır. Dağlarda **dərinlik eroziyası**, düzənlikdə **yan eroziya** üstünlük təşkil edir."
+    },
+    {
+     "type": "list",
+     "items": [
+      "**V-şəkilli dərə:** bərk süxurlu dağlıq ərazilər (Böyük və Kiçik Qafqaz, Naxçıvan).",
+      "**Kanyon:** dərin və dar dərə (Koloradodakı Böyük Kanyon, təxminən 2000 m).",
+      "**U-şəkilli dərə:** alçaq dağlıq və düzənlik ərazilər.",
+      "**Meandr:** düzənlik çayının döngələri (Kür-Araz ovalığında Kür)."
+     ]
+    }
+   ],
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Canyon_Mather_Point_2013.jpg?width=960"
   }
  ]
 }
